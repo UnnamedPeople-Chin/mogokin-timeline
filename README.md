@@ -1,0 +1,36 @@
+<div align="center">
+
+  <h1>MOGOKIN Project Timeline &amp; Progress Tracker</h1>
+
+  <p><strong>PBL-202601-07 (Politeknik Negeri Semarang) · Public Engineering Timeline, Module Matrix &amp; Team Contribution Ledger.</strong></p>
+
+  <p>
+    <a href="https://unnamedpeople-chin.github.io/mogokin-timeline/"><img src="https://img.shields.io/badge/Live_Timeline-GitHub_Pages-0F5132?style=for-the-badge&logo=github&logoColor=white" alt="Live Timeline on GitHub Pages" /></a>
+    <a href="https://git.informatikapolines.id/kai/mogokin-web-laravel/releases/tag/v1.6.0"><img src="https://img.shields.io/badge/Backend_Live-v1.6.0-16A34A?style=for-the-badge&logo=laravel&logoColor=white" alt="Backend v1.6.0 Live" /></a>
+    <a href="https://git.informatikapolines.id/kai/mogokin-mobile-flutter/releases/tag/v1.6.0"><img src="https://img.shields.io/badge/Mobile_APK-v1.6.0%2B13-16A34A?style=for-the-badge&logo=flutter&logoColor=white" alt="Mobile v1.6.0+13 Release" /></a>
+    <img src="https://img.shields.io/badge/UAS_Progress-97%25-22C55E?style=for-the-badge" alt="UAS Functional Progress 97%" />
+  </p>
+
+</div>
+
+---
+
+## Live Preview (`v1.6.0` / `v1.6.0+13` per 2 Desember 2026)
+
+Open the live page at **[unnamedpeople-chin.github.io/mogokin-timeline](https://unnamedpeople-chin.github.io/mogokin-timeline/)**:
+
+<p align="center">
+  <img src="docs/timeline-preview.png" alt="MOGOKIN Public Timeline Preview (2 Desember 2026)" width="100%" style="border-radius: 12px;" />
+</p>
+
+---
+
+## What Is Tracked Here
+- **Team Commit & PR Ledger**: Real `git shortlog -sne main` counts and merged Pull Requests for all 4 PBL members across both `mogokin-web-laravel` (`270` commits) and `mogokin-mobile-flutter` (`397` commits).
+- **7 RPP Module Matrix (M1 to M7)**: End-to-end completion status across Backend API, Mobile Flutter, and Web Admin SPA layers (`97%` functional progress, `0` open issues on Backend).
+- **Chronological Release & Audit History**: Daily milestones from initial API integration (`27 Okt`) through UTS evaluation fixes, Azure 24/7 Dokploy deployment (`v0.31.7`), and `v1.6.0` / `v1.6.0+13` production releases (`2 Des 2026`).
+
+## Ecosystem Repositories & Links
+- **Backend API & Web Admin SPA (`v1.6.0`):** [kai/mogokin-web-laravel](https://git.informatikapolines.id/kai/mogokin-web-laravel)
+- **Mobile Flutter App (`v1.6.0+13`):** [kai/mogokin-mobile-flutter](https://git.informatikapolines.id/kai/mogokin-mobile-flutter) &middot; [GitHub Mirror](https://github.com/UnnamedPeople-Chin/mogokin-app)
+- **Live Web Admin & API (Azure):** [mogokin-api.indonesiacentral.cloudapp.azure.com](https://mogokin-api.indonesiacentral.cloudapp.azure.com/admin/login)
