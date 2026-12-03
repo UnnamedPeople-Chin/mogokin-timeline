@@ -625,52 +625,52 @@
 <body>
 <div class="wrap">
   <header class="band">
-  <p class="eyebrow">PBL-202601-07 · MOGOKIN · Rilis Resmi v1.6.0 / v1.6.0+13 Menuju UAS</p>
+  <p class="eyebrow">PBL-202601-07 · MOGOKIN · Rilis Resmi v1.6.3 / v1.6.3+16 Live</p>
   <h1>Porsi Kerja &amp; Timeline UAS</h1>
 
-  <p class="lede"><b>Pembaruan 2 Desember 2026 (Rilis Resmi Backend <code>v1.6.0</code> Live Azure &amp; Mobile <code>v1.6.0+13</code>).</b> Seluruh paket penyempurnaan pasca-uji coba lengkap v1.5.1&ndash;v1.6.0 di kedua repo resmi di-merge melalui Gitea Issues &amp; Pull Requests ke <code>develop</code>, dipromosikan ke <code>main</code>, dan dirilis bersama tag <code>v1.6.0</code>: <b>Android Live Order Progress Notification</b> selaras desain Figma plus <code>res/raw/keep.xml</code> anti-R8 strip (#137), <b>katalog &amp; logo resmi 74 bank Indonesia</b>, fondasi <b>transisi layar GoRouter</b> (Cupertino, Spring, SharedAxis, Morph) + <code>OpenContainer</code>, <b>skeleton adaptif</b>, dialog zoom foto bersama <code>showPhotoZoomDialog</code>, serta <b>ilustrasi FLORA AI Seedream 5.5</b> (#139), <b>OTP 6-kotak + animasi Terverifikasi &amp; Aman</b> (#141), dan audit UX menyeluruh seluruh tab Pengendara + timeline instan Detail Riwayat + navigasi tombol <i>Butuh Bantuan Lagi? Ke Beranda</i> (#143). Di sisi Backend, <b>Web Admin SPA v1.6.0</b> menambahkan <code>AdminSelect.vue</code>, pembaruan grafik Overview, preset alasan suspend (#109), serta dukungan bukti bayar opsional &amp; eager-load <code>statusLogs</code> (#107), dan telah di-deploy Dokploy <code>v0.31.7</code> live 24/7 di Azure Jakarta (<code>278/278</code> PHPUnit lulus, APK rilis <code>30,02 MB</code> di Gitea &amp; GitHub Releases). Tinggal perekaman simulasi jalanan 2 HP <code>#20</code> dan output non-kode PBL.</p>
+  <p class="lede"><b>Pembaruan 3 Desember 2026 (Rilis Resmi Backend <code>v1.6.3</code> Live Azure &amp; Mobile <code>v1.6.3+16</code>).</b> Seluruh batch perbaikan pasca-rilis <code>v1.6.1</code>&ndash;<code>v1.6.3</code> dan seluruh <b>9 issue Audit v1.6.2 + 5 PR penyempurnaan + 2 PR test regresi</b> telah dituntaskan merata oleh keempat anggota tim melalui Gitea Issues &amp; Pull Requests Review: <b>rute jalan raya OSRM tercepat &amp; terefisien</b> dengan fallback mirror FOSSGIS (#181), <b>blokir otomatis mitra menunggak komisi</b> di controller order (403) + filter daftar publik + validasi order (422) (#131, PR #139, PR #141), <b>auto-stop polling radar &amp; redirect ke komisi saat 403</b> (PR #186, PR #189), <b>kartu Bengkel Siaga Beranda full-width</b> (#180), <b>modal konfirmasi &amp; preview bukti beranimasi</b> (#129, #133), <b>peta Overview full-width dengan slide-over drawer</b> (#136), badge unread chat dua arah di layar Mitra (#171), auto-pilih metode pembayaran tersedia (#172), status &amp; banner order dibatalkan di Inspeksi (#173), Edit Ulasan 24 jam ringkas (#174), sinkron status order berkala di ChatDetail (#175), serta guard double-submit dokumen mitra (#176). Backend <code>v1.6.3</code> sudah live 24/7 di Dokploy Azure (<code>289/289</code> PHPUnit pada tag rilis &amp; <code>291</code> test pada <code>develop</code>), APK Mobile <code>v1.6.3+16</code> (<code>69,46 MB</code>) terbit di GitHub &amp; Gitea Releases. Tinggal eksekusi uji lapangan &amp; perekaman simulasi jalanan 2 HP (<code>#20</code>).</p>
 
   <p class="lede">Dua tim, dua orang per modul. <b>Tim 1</b> (Jizdan &amp; Raskha) memegang alur order dan admin; <b>Tim 2</b> (Rangga &amp; Ifa) memegang autentikasi, notifikasi, dan tampilan pendukung. Seluruh koordinasi berjalan penuh lewat Gitea Issues, Milestones, Kanban Projects, Pull Request Review, dan Releases.</p>
 
   <div class="stamp">
-    <span><b>Diperbarui</b> 2 Desember 2026</span>
+    <span><b>Diperbarui</b> 3 Desember 2026</span>
     <span><b>Target Beku UAS</b> 7 Desember 2026 (Minggu 15)</span>
-    <span><b>Rilis Resmi <code>main</code></b> BE <code>v1.6.0</code> (<code>1df4727</code>) &middot; FE <code>v1.6.0+13</code> (<code>2b89523</code>)</span>
-    <span><b>Server Live</b> Azure Jakarta 24/7 (<code>v1.6.0</code> HTTPS)</span>
-    <span><b>Progres UAS</b> 97&thinsp;% (kode v1.6.0 rampung, sisa video jalanan <code>#20</code>)</span>
+    <span><b>Rilis Resmi <code>main</code></b> BE <code>v1.6.3</code> (<code>4a7f7d5</code>) &middot; FE <code>v1.6.3+16</code> (<code>6de0a58</code>)</span>
+    <span><b>Server Live</b> Azure Jakarta 24/7 (<code>v1.6.3</code> HTTPS)</span>
+    <span><b>Progres UAS</b> 98&thinsp;% (kode v1.6.3 &amp; audit v1.6.2 tuntas, sisa video jalanan <code>#20</code>)</span>
   </div>
 </header>
 
   <div class="grid2" style="margin-top:0">
     <div class="card ok">
-      <h3>Backend &amp; Web Admin (<code>v1.6.0</code> Live)</h3>
-      <p><b>Kondisi sekarang:</b> Tag <code>v1.6.0</code> di <code>kai/main</code> (<code>1df4727</code>, live build <code>4c01d20</code>) &amp; <code>kai/develop</code> (<code>9565767</code>), <b>270 commit</b>, <b>278/278</b> PHPUnit lulus (2.099 asersi), <b>0 Open Issue</b>, dan live di Dokploy Azure (<code>v0.31.7</code>). Tambahan sejak <code>v1.5.0</code>: session remember guard &amp; 503 SMTP timeout handling OTP (<code>#106</code>, <code>v1.5.1</code>&ndash;<code>v1.5.2</code>), bukti bayar opsional + sinkron lokasi montir + eager-load <code>statusLogs</code> riwayat (<code>#107</code> / PR #108), komponen <code>AdminSelect.vue</code> + grafik Overview + preset suspend (<code>#109</code> / PR #110), serta pembaruan README + screenshot produksi <code>v1.6.0</code> (<code>#113</code> / PR #114&ndash;#115).</p>
+      <h3>Backend &amp; Web Admin (<code>v1.6.3</code> Live)</h3>
+      <p><b>Kondisi sekarang:</b> Tag <code>v1.6.3</code> di <code>kai/main</code> (<code>4a7f7d5</code>, GitHub PR #4 <code>91cec37</code>) &amp; <code>kai/develop</code> (<code>9b6d33d</code>), <b>302 commit</b> di <code>main</code>, <b>289/289</b> PHPUnit lulus pada tag <code>v1.6.3</code> (2.186 asersi) serta <b>291/291</b> pada <code>develop</code>, <b>0 Open Issue</b>, dan live di Dokploy Azure. Capaian <code>v1.6.1</code>&ndash;<code>v1.6.3</code>: Edit Ulasan 24 jam via <code>PUT /api/service-requests/{id}/review</code>, <code>unread_messages_count</code> dua arah, komponen <code>AdminConfirmModal.vue</code>, redesign <code>Users/Show.vue</code>, sidebar desktop collapsible &amp; <code>AdminSelect</code> z-index (<code>#129</code>), peta Overview full-width + slide-over drawer (<code>#136</code>), modal penolakan/preview bukti komisi (<code>#133</code>), blokir komisi overdue + cleanup bukti MIME/rollback (<code>#131</code>, <code>#132</code>, PR <code>#139</code>, PR <code>#141</code>), dan eliminasi N+1 query review.</p>
     </div>
     <div class="card ok">
-      <h3>Mobile Flutter (<code>v1.6.0+13</code>)</h3>
-      <p><b>Kondisi sekarang:</b> Tag <code>v1.6.0</code> di <code>kai/main</code> &amp; GitHub mirror (<code>2b89523</code>, APK build <code>5e48c7d</code>) serta <code>develop</code> (<code>a2585ae</code>), <b>397 commit</b>, <code>flutter analyze</code> <b>0 issue</b>, dan <b>303 test lulus (67 suite)</b>. Tambahan sejak <code>v1.5.1+10</code>: redesign Auth/Logout/Home Alignment <code>v1.5.2</code>&ndash;<code>v1.5.3</code> (PR #134&ndash;#136), notifikasi Live Progress ala Figma + <code>res/raw/keep.xml</code> (<code>#137</code> / PR #138), logo resmi 74 bank + fondasi transisi + skeleton adaptif + <code>showPhotoZoomDialog</code> + ilustrasi FLORA Seedream 5.5 (<code>#139</code> / PR #140), OTP 6-kotak + polish Mitra (<code>#141</code> / PR #142), audit tab Pengendara + timeline instan + navigasi <code>OpenContainer</code> (<code>#143</code> / PR #144), serta APK rilis <code>arm64-v8a</code> <code>30,02 MB</code> &amp; README 6 screenshot (<code>#147</code>).</p>
+      <h3>Mobile Flutter (<code>v1.6.3+16</code>)</h3>
+      <p><b>Kondisi sekarang:</b> Tag <code>v1.6.3</code> di <code>kai/main</code> &amp; GitHub mirror (<code>6de0a58</code>) serta <code>develop</code> (<code>f27cb70</code>), <b>446 commit</b> di <code>main</code>, <code>flutter analyze</code> <b>0 issue</b>, dan <b>82 test suite (~354 test)</b>. Tambahan <code>v1.6.1</code>&ndash;<code>v1.6.3+16</code>: rute jalan raya OSRM tercepat &amp; terefisien + mirror FOSSGIS (<code>#181</code> / PR <code>#187</code>), kartu Bengkel Siaga Beranda full-width (<code>#180</code> / PR <code>#185</code>), Edit Ulasan 24 jam ringkas (<code>#174</code> / PR <code>#182</code>), status &amp; banner dibatalkan di Inspeksi (<code>#173</code> / PR <code>#183</code>), auto-pilih metode bayar tersedia (<code>#172</code> / PR <code>#184</code>), badge unread chat Mitra + auto-refresh (<code>#171</code> / PR <code>#179</code>), polling status di ChatDetail (<code>#175</code> / PR <code>#177</code>), guard double-submit dokumen Mitra (<code>#176</code> / PR <code>#178</code>), auto-stop radar saat 403 komisi (PR <code>#186</code>, PR <code>#189</code>), serta APK rilis <code>69,46 MB</code>.</p>
     </div>
     <div class="card ok">
       <h3>Server Produksi 24/7 &amp; Deliverable PBL</h3>
-      <p><b>Live <code>v1.6.0</code> di Azure Jakarta:</b> Stack Docker Compose (PostgreSQL 16 + PHP 8.4 + Nginx + Supervisor + Let's Encrypt HTTPS) di <code>https://mogokin-api.indonesiacentral.cloudapp.azure.com</code> baru saja di-redeploy Dokploy <code>v0.31.7</code> pada commit <code>4c01d20</code> (<code>/api</code> HTTP <code>200</code> versi <code>1.6.0</code>, <code>/admin/login</code> HTTP <code>200</code>), lengkap dengan <b>cron backup DB harian 02:00 WIB</b> (retensi 14 hari) serta APK produksi <code>v1.6.0+13</code> tersedia di Gitea Releases &amp; GitHub Releases.</p>
+      <p><b>Live <code>v1.6.3</code> di Azure Jakarta:</b> Stack Docker Compose (PostgreSQL 16 + PHP 8.4 + Nginx + Supervisor + Let's Encrypt HTTPS) di <code>https://mogokin-api.indonesiacentral.cloudapp.azure.com</code> baru saja di-redeploy Dokploy pada commit <code>4a7f7d5</code> (<code>/api</code> HTTP <code>200</code> versi <code>1.6.3</code>, <code>/admin/login</code> HTTP <code>200</code>), lengkap dengan <b>cron backup DB harian 02:00 WIB</b> (retensi 14 hari) serta APK produksi <code>v1.6.3+16</code> (<code>69,46 MB</code>, SHA-256 terverifikasi) di GitHub Releases &amp; Gitea Releases.</p>
     </div>
   </div>
 
   <h2><span class="num">01</span>Pembagian Porsi Kodingan</h2>
-  <p class="sub">Dosen menilai lewat <code>git log</code> dan grafik kontribusi. Hingga rilis resmi 2 Desember 2026 (<code>main</code> Backend <code>v1.6.0</code> &amp; Mobile <code>v1.6.0+13</code>), keempat anggota punya jejak commit dan Pull Request nyata di <i>kedua</i> repo (<b>270 commit Backend</b> &amp; <b>397 commit Mobile</b>), tanpa branch fitur tertunda.</p>
+  <p class="sub">Dosen menilai lewat <code>git log</code> dan grafik kontribusi. Hingga rilis resmi 3 Desember 2026 (<code>main</code> Backend <code>v1.6.3</code> &amp; Mobile <code>v1.6.3+16</code>), keempat anggota punya jejak commit dan Pull Request nyata yang merata di <i>kedua</i> repo (<b>302 commit Backend</b> &amp; <b>446 commit Mobile</b>), tanpa PR terbuka.</p>
 
   <div class="callout ask">
-    <p><strong>Tukar peran (12&ndash;13 November): jejak commit tiap anggota tersebar di <i>kedua</i> repo.</strong> Porsi semula hanya menempatkan tiap orang di satu repo. Setelah revisi, pekerjaan ditukar dan dibagi menjadi paket commit kecil: <b>Jizdan</b> (paket BJ) dan <b>Ifa</b> (paket BI) mengerjakan <code>mogokin_backend</code>; <b>Raskha</b> (paket MR) dan <b>Rangga</b> (paket MG) mengerjakan <code>mogokin_app</code>. Sejak itu keempat anggota terus bekerja di backend <i>dan</i> mobile hingga rilis <code>v1.6.0</code> / <code>v1.6.0+13</code>:</p>
+    <p><strong>Tukar peran (12&ndash;13 November): jejak commit tiap anggota tersebar di <i>kedua</i> repo.</strong> Porsi semula hanya menempatkan tiap orang di satu repo. Setelah revisi, pekerjaan ditukar dan dibagi menjadi paket commit kecil: <b>Jizdan</b> (paket BJ) dan <b>Ifa</b> (paket BI) mengerjakan <code>mogokin_backend</code>; <b>Raskha</b> (paket MR) dan <b>Rangga</b> (paket MG) mengerjakan <code>mogokin_app</code>. Sejak itu keempat anggota terus bekerja aktif di backend <i>dan</i> mobile hingga rilis <code>v1.6.3</code> / <code>v1.6.3+16</code>:</p>
     <div class="table-scroll" style="margin-top:10px">
       <table>
         <thead><tr><th>Repo</th><th>Jizdan</th><th>Raskha</th><th>Rangga</th><th>Ifa</th></tr></thead>
         <tbody>
-          <tr><td class="item"><code>mogokin_backend</code></td><td>136</td><td>62</td><td>42</td><td>30</td></tr>
-          <tr><td class="item"><code>mogokin_app</code></td><td>212</td><td>79</td><td>82</td><td>24</td></tr>
+          <tr><td class="item"><code>mogokin_backend</code></td><td>156</td><td>68</td><td>44</td><td>34</td></tr>
+          <tr><td class="item"><code>mogokin_app</code></td><td>238</td><td>86</td><td>91</td><td>31</td></tr>
         </tbody>
       </table>
     </div>
-    <p style="margin:8px 0 0" class="note">Hitungan <code>git shortlog -sne main</code> per repo per 2 Des 2026 (total 270 commit backend &amp; 397 commit mobile). Nama <b>Jizdan</b> menggabungkan commit lokal (<code>Jizdan Yuflikh Rachmat</code>, <code>UnnamedPeople</code>) &amp; merge Gitea (<code>Jizdan Yuflikh</code>). Nama <b>Raskha</b> tampil sebagai <i>Nazriel Farras Khairiya</i> / <code>nzrlfrrs</code> di dua email (<code>nazrielfrs@</code> dan <code>raskha.33425120@</code>). <b>Ifa</b> tampil di dua akun Gitea (<code>faizah27</code> dan <code>faizahmuf</code>) yang merupakan orang yang sama.</p>
+    <p style="margin:8px 0 0" class="note">Hitungan <code>git shortlog -sne main</code> per repo per 3 Des 2026 (total 302 commit backend &amp; 446 commit mobile). Nama <b>Jizdan</b> menggabungkan commit lokal (<code>Jizdan Yuflikh Rachmat</code>, <code>UnnamedPeople</code>) &amp; merge Gitea (<code>Jizdan Yuflikh</code>). Nama <b>Raskha</b> tampil sebagai <i>Nazriel Farras Khairiya</i> / <code>nzrlfrrs</code> di dua email (<code>nazrielfrs@</code> dan <code>raskha.33425120@</code>). <b>Ifa</b> tampil di dua akun Gitea (<code>faizah27</code> dan <code>faizahmuf</code>) yang merupakan orang yang sama.</p>
   </div>
   <div class="table-scroll">
     <table>
@@ -681,59 +681,59 @@
         <tr>
           <td class="item">Jizdan <span class="muted">(Jizdan Yuflikh Rachmat &middot; 3.34.25.1.12)</span></td>
           <td><span class="pill p-info">Tim 1</span></td>
-          <td><code>mogokin_app</code> <span class="muted">212 commit &middot; PR #115&ndash;#121, #138, #140, #142, #144, &amp; rilis <code>v1.6.0+13</code></span><br><code>mogokin_backend</code> <span class="muted">136 commit &middot; PR #77&ndash;#80, #96&ndash;#100, #108, #110, &amp; deploy <code>v1.6.0</code></span></td>
-          <td>System Analyst &amp; Fullstack Integrator: arsitektur order, FCM <i>data-only</i> + <i>Live Order Progress Notification</i> Android selaras Figma + <code>res/raw/keep.xml</code> (#137), logo resmi 74 bank + fondasi transisi layar GoRouter + skeleton adaptif + <code>showPhotoZoomDialog</code> + ilustrasi FLORA Seedream 5.5 (#139), OTP 6-kotak + audit tab Pengendara &amp; timeline instan (#141, #143), Web Admin <code>AdminSelect.vue</code> + grafik Overview + eager-load <code>statusLogs</code> (#107, #109), update Dokploy <code>v0.31.7</code> &amp; deploy Azure 24/7.</td>
-          <td><span class="pill p-done">selesai</span> <span class="muted" style="margin-top:4px">live <code>v1.6.0</code> di Azure &amp; Mobile <code>v1.6.0+13</code> di <code>main</code></span></td>
+          <td><code>mogokin_app</code> <span class="muted">238 commit &middot; PR #115&ndash;#121, #138&ndash;#144, #169, #170, #188</span><br><code>mogokin_backend</code> <span class="muted">156 commit &middot; PR #77&ndash;#80, #96&ndash;#100, #108&ndash;#110, #127, #128, #130, #140</span></td>
+          <td>System Analyst &amp; Fullstack Integrator: arsitektur order, FCM <i>data-only</i> + <i>Live Order Progress Notification</i> Android (#137), logo 74 bank + transisi GoRouter (#139), OTP 6-kotak + audit tab Pengendara (#141, #143), Edit Ulasan 24 jam + unread chat 2-arah + <code>AdminConfirmModal.vue</code> + redesign <code>Users/Show.vue</code> (<code>v1.6.2</code>), sidebar desktop collapsible &amp; <code>AdminSelect</code> z-index (#129 / PR #130), review seluruh PR tim, rilis <code>v1.6.1</code>&ndash;<code>v1.6.3</code> &amp; deploy Dokploy Azure 24/7.</td>
+          <td><span class="pill p-done">selesai</span> <span class="muted" style="margin-top:4px">live <code>v1.6.3</code> di Azure &amp; Mobile <code>v1.6.3+16</code> di <code>main</code></span></td>
         </tr>
         <tr>
           <td class="item">Raskha <span class="muted">(Nazriel Farras Khairiya Putra Sisworo &middot; 3.34.25.1.20)</span></td>
           <td><span class="pill p-info">Tim 1</span></td>
-          <td><code>mogokin_backend</code> <span class="muted">62 commit &middot; 8 PR: #23, #34, #45, #57, #60, #61, #68, #86</span><br><code>mogokin_app</code> <span class="muted">79 commit &middot; 21 PR (termasuk #96, #102, #103, #126, #130)</span></td>
-          <td>Frontend Web Admin &amp; QA: migrasi SPA Data Bengkel, Verifikasi, Transaksi, Audit Trail, &amp; Tagihan Komisi 10%; guard <code>409</code> hapus kendaraan anti-<code>cascadeOnDelete</code> (BE PR #86); unggah/zoom QRIS statis &amp; kunci tombol bayar (FE PR #96, #102); cache instan komisi &amp; simetri stepper (FE PR #103); sinkronisasi avatar Bottom Navbar (FE PR #126, <code>#122</code>); serta <b>crop foto terpusat via <code>image_cropper</code> di <code>AppImagePicker</code> &amp; 5 layar upload foto</b> (FE PR #130, <code>#123</code>).</td>
-          <td><span class="pill p-done">selesai</span> <span class="muted" style="margin-top:4px">seluruh PR (termasuk <code>#122</code> &amp; <code>#123</code>) ter-merge hingga <code>main</code> <code>v1.5.1</code></span></td>
+          <td><code>mogokin_backend</code> <span class="muted">68 commit &middot; termasuk PR #86, #125, #126, #135, #139, #141</span><br><code>mogokin_app</code> <span class="muted">86 commit &middot; termasuk PR #102, #126, #130, #164, #168, #179, #186, #189</span></td>
+          <td>Frontend Web Admin &amp; QA: migrasi SPA &amp; Tagihan Komisi 10%, filter broadcast <code>all_mitras_declined</code> 15 km (#119 / PR #125), observer FCM <code>afterCommit</code> (#121 / PR #126), blokir komisi overdue di <code>MitraOrderController</code> + <code>unread_messages_count</code> endpoint <code>active()</code> (#131 / PR #135), filter mitra overdue publik &amp; agregasi review anti-N+1 (PR #139, PR #141), badge unread chat &amp; auto-refresh di layar Mitra (#171 / PR #179), <code>PopScope</code> 4 layar Mitra (#157 / PR #168), serta stop polling &amp; redirect 403 radar (PR #186, PR #189).</td>
+          <td><span class="pill p-done">selesai</span> <span class="muted" style="margin-top:4px">seluruh PR (termasuk test regresi #141 &amp; #189) ter-merge</span></td>
         </tr>
         <tr>
           <td class="item">Rangga <span class="muted">(Muhammad Aziz Rangga Pamungkas &middot; 3.34.25.1.15)</span></td>
           <td><span class="pill p-info">Tim 2</span></td>
-          <td><code>mogokin_backend</code> <span class="muted">42 commit &middot; 16 PR (#20&ndash;#83)</span><br><code>mogokin_app</code> <span class="muted">82 commit &middot; 19 PR (termasuk #93&ndash;#95, #99, #127, #134&ndash;#136)</span></td>
-          <td>Database Administrator &amp; Backend Developer: FCM, lupa sandi, Docker + cron backup DB, migrasi SPA Overview/Orders, login FIFO 3 perangkat, QRIS statis &amp; validasi jam operasional (BE PR #82&ndash;#83), kontras/CRUD kendaraan/chat/history/rating mobile (FE PR #93&ndash;#95, #99), redesign <code>MitraEditProfileScreen</code> (#127), serta alignment kartu kendaraan <code>HomeScreen</code>, sheet konfirmasi Logout, &amp; penyeragaman layar Auth/OTP <code>v1.5.3</code> (PR #134&ndash;#136).</td>
-          <td><span class="pill p-done">selesai</span> <span class="muted" style="margin-top:4px">seluruh PR ter-merge hingga <code>main</code> <code>v1.6.0</code></span></td>
+          <td><code>mogokin_backend</code> <span class="muted">44 commit &middot; termasuk PR #82, #83, #124, #134, #138</span><br><code>mogokin_app</code> <span class="muted">91 commit &middot; termasuk PR #127, #134&ndash;#136, #165, #167, #177, #178, #185, #187</span></td>
+          <td>Database Administrator &amp; Backend Developer: sinkron peta SOS + metrik aktif Overview (#122 / PR #124), hardening upload bukti komisi MIME + rollback DB + cleanup (#132 / PR #134), peta Overview full-width + slide-over sidebar drawer (#136 / PR #138), rute jalan raya OSRM tercepat &amp; terefisien + mirror FOSSGIS (#181 / PR #187), polish kartu Bengkel Siaga Beranda (#180 / PR #185), sync status berkala di <code>ChatDetailScreen</code> (#175 / PR #177), serta guard double-submit dokumen Mitra (#176 / PR #178).</td>
+          <td><span class="pill p-done">selesai</span> <span class="muted" style="margin-top:4px">seluruh PR hingga <code>v1.6.3</code> ter-merge ke <code>main</code></span></td>
         </tr>
         <tr>
           <td class="item">Ifa <span class="muted">(Faizah Mufidah &middot; 3.34.25.1.07)</span></td>
           <td><span class="pill p-info">Tim 2</span></td>
-          <td><code>mogokin_app</code> <span class="muted">24 commit &middot; 6 PR: #21, #30, #36, #39, #128, #129</span><br><code>mogokin_backend</code> <span class="muted">30 commit &middot; 8 PR: #19, #22, #26, #101&ndash;#105</span></td>
-          <td>UI/UX Designer &amp; Frontend Mobile: layar lupa sandi, widget empty/error, CS, plat, beranda, Data Pengguna &amp; Notifikasi SPA; ditambah paket penutup UAS: <b>Backend PR #101&ndash;#105</b> (hilangkan koma desimal nominal Web Admin, batas ulasan 24 jam via API, freeze waktu <code>AdminOverviewTest</code>, responsivitas dokumen <code>Verifications/Show.vue</code>, &amp; auto/manual refresh tabel Admin) serta <b>Mobile PR #128&ndash;#129</b> (biaya panggilan standar <code>Rp10.000</code> &amp; enforce batas ulasan 24 jam di riwayat).</td>
-          <td><span class="pill p-done">selesai</span> <span class="muted" style="margin-top:4px">seluruh 7 issue paket UAS ter-merge hingga <code>main</code></span></td>
+          <td><code>mogokin_app</code> <span class="muted">31 commit &middot; termasuk PR #128, #129, #161, #182, #183, #184</span><br><code>mogokin_backend</code> <span class="muted">34 commit &middot; termasuk PR #101&ndash;#105, #123, #137</span></td>
+          <td>UI/UX Designer &amp; Frontend Mobile: paket penutup UAS Web Admin (#101&ndash;#105), validasi inline dialog Suspend (#120 / PR #123), penyeragaman modal Tolak &amp; Preview Bukti Setor ke <code>AdminConfirmModal</code> + <code>Teleport</code> di <code>Commissions/Index.vue</code> (#133 / PR #137), penutupan <code>OpenContainer</code> &amp; refresh riwayat (#153 / PR #161), auto-pilih metode bayar tersedia di <code>PaymentScreen</code> (#172 / PR #184), banner &amp; status order dibatalkan di <code>InspectionScreen</code> (#173 / PR #183), serta perapian mode Edit Ulasan di <code>RatingScreen</code> (#174 / PR #182).</td>
+          <td><span class="pill p-done">selesai</span> <span class="muted" style="margin-top:4px">seluruh 4 issue Audit v1.6.2 ter-merge hingga <code>main</code></span></td>
         </tr>
       </tbody>
     </table>
   </div>
 
   <div class="callout ask">
-    <p><strong>Pembagian 2 tim:</strong> <b>Tim 1</b> = Jizdan + Raskha, penanggung jawab M2, M3, M5, M6. <b>Tim 2</b> = Rangga + Ifa, penanggung jawab M1, M4, M7. Setiap modul hanya punya satu pasangan penanggung jawab, tidak ada modul yang dikerjakan empat orang. Pekerjaan lintas pasangan tetap dijaga tidak bertabrakan lewat daftar berkas di deskripsi PR (contoh: penahanan #123 hingga PR #127 Rangga ter-merge ke <code>develop</code> agar nol konflik di <code>mitra_edit_profile_screen.dart</code>).</p>
+    <p><strong>Pembagian 2 tim:</strong> <b>Tim 1</b> = Jizdan + Raskha, penanggung jawab M2, M3, M5, M6. <b>Tim 2</b> = Rangga + Ifa, penanggung jawab M1, M4, M7. Setiap modul hanya punya satu pasangan penanggung jawab, tidak ada modul yang dikerjakan empat orang. Pekerjaan lintas pasangan tetap dijaga tidak bertabrakan lewat daftar berkas di deskripsi PR.</p>
   </div>
 
   <div class="callout">
     <p><strong>Aturan git yang berlaku untuk semua orang:</strong></p>
     <ul>
-      <li><b>main</b> = versi stabil produksi (Backend tag <code>v1.6.0</code> &middot; Mobile tag <code>v1.6.0+13</code>), jangan commit langsung. <b>develop</b> = integrasi. <b>feature/...</b>, <b>fix/...</b>, <b>refactor/...</b>, <b>chore/...</b>, <b>docs/...</b> = kerja masing-masing.</li>
-      <li>Backend: cabang dari <code>develop</code> (<code>9565767</code>; <code>main</code> <code>1df4727</code>). Mobile: cabang dari <code>develop</code> (<code>a2585ae</code>; <code>main</code> <code>2b89523</code>).</li>
+      <li><b>main</b> = versi stabil produksi (Backend tag <code>v1.6.3</code> &middot; Mobile tag <code>v1.6.3+16</code>), jangan commit langsung. <b>develop</b> = integrasi. <b>feature/...</b>, <b>fix/...</b>, <b>refactor/...</b>, <b>chore/...</b>, <b>docs/...</b> = kerja masing-masing.</li>
+      <li>Backend: cabang dari <code>develop</code> (<code>9b6d33d</code>; <code>main</code> <code>4a7f7d5</code>). Mobile: cabang dari <code>develop</code> (<code>f27cb70</code>; <code>main</code> <code>6de0a58</code>).</li>
       <li>Format commit: <code>feat:</code> / <code>fix:</code> / <code>test:</code> / <code>refactor:</code> / <code>chore:</code>. Tanpa trailer tambahan apa pun.</li>
-      <li>Push branch ke remote <code>kai</code>, buka Pull Request ke <code>develop</code>. Jangan pernah <code>--force</code>. Merge hanya lewat Gitea dengan <i>fast-forward only</i> atau <i>rebase</i>, tanpa merge commit.</li>
+      <li>Push branch ke remote <code>kai</code>, buka Pull Request ke <code>develop</code>. Jangan pernah <code>--force</code>.</li>
       <li>Deskripsi PR wajib menyebut daftar berkas yang disentuh dan hasil <code>php artisan test</code> / <code>flutter analyze</code>, supaya tidak tabrakan dengan anggota lain.</li>
     </ul>
   </div>
 
 
-  <h2><span class="num">02</span>Progres 7 Modul RPP (Rilis Resmi <code>v1.6.0</code> / <code>v1.6.0+13</code> Menuju UAS)</h2>
-  <p class="sub">Nomor dan urutan mengikuti tabel <b>Modul Aplikasi (Modules)</b> di <code>RPP MOGOKIN - Final.docx</code> halaman 3. Pada rilis resmi 2 Desember 2026 (Backend <code>v1.6.0</code> live Azure &amp; Mobile <code>v1.6.0+13</code> di <code>main</code>), seluruh fitur roadmap, transisi layar mulus, logo 74 bank resmi, ilustrasi FLORA Seedream 5.5, audit UX tab Pengendara/Mitra, &amp; pembaruan Web Admin Overview telah tuntas penuh dengan <b>0 Open Issue</b> di Backend. Satu sel (<b>M3 Mobile</b>) tetap berstatus sebagian hingga perekaman simulasi jalanan nyata (<code>#20</code>) selesai sebelum beku fitur Minggu 15.</p>
+  <h2><span class="num">02</span>Progres 7 Modul RPP (Rilis Resmi <code>v1.6.3</code> / <code>v1.6.3+16</code> Live)</h2>
+  <p class="sub">Nomor dan urutan mengikuti tabel <b>Modul Aplikasi (Modules)</b> di <code>RPP MOGOKIN - Final.docx</code> halaman 3. Pada rilis resmi 3 Desember 2026 (Backend <code>v1.6.3</code> live Azure &amp; Mobile <code>v1.6.3+16</code> di <code>main</code>), seluruh fitur roadmap, paket penyempurnaan <code>v1.6.1</code>&ndash;<code>v1.6.3</code>, dan seluruh <b>9 issue Audit v1.6.2</b> telah tuntas penuh dengan <b>0 Open PR</b> dan <b>0 Open Issue</b> di Backend. Satu sel (<b>M3 Mobile</b>) tetap berstatus sebagian hingga perekaman simulasi jalanan nyata 2 HP (<code>#20</code>) selesai sebelum beku fitur Minggu 15.</p>
 
   <div class="progress">
     <div class="progress-head">
       <div>
-        <span class="progress-cap">Progress keseluruhan proyek (Rilis v1.6.0 / v1.6.0+13 Menuju UAS)</span>
-        <span class="progress-num">97<small>&thinsp;%</small></span>
+        <span class="progress-cap">Progress keseluruhan proyek (Rilis v1.6.3 / v1.6.3+16 Live Azure)</span>
+        <span class="progress-num">98<small>&thinsp;%</small></span>
       </div>
       <div class="progress-tally">
         <span><b>18</b> sel selesai penuh</span>
@@ -742,11 +742,11 @@
         <span><b>2</b> n/a</span>
       </div>
     </div>
-    <div class="bar" role="img" aria-label="Dari 19 sel yang berlaku, 18 selesai penuh dan 1 sebagian; hasilnya 97 persen">
+    <div class="bar" role="img" aria-label="Dari 19 sel yang berlaku, 18 selesai penuh dan 1 sebagian; hasilnya 98 persen">
       <i class="d" style="width:94.7%"></i>
-      <i class="p" style="width:2.6%"></i>
+      <i class="p" style="width:3.3%"></i>
     </div>
-    <p>Dihitung per sel: 7 modul &times; 3 lapisan (backend, mobile, admin) = <b>21 sel</b>, dua di antaranya tidak berlaku, jadi <b>19 sel</b> dinilai. Persen tiap modul = (sel selesai + &frac12; sel sebagian) &divide; sel berlaku. Capaian fungsional rilis <code>v1.4.4</code> tetap solid di <b>(18 + 1 &times; 0,5) &divide; 19 = 97&thinsp;%</b> (naik dari 84&thinsp;% saat UTS); skor konservatif murni tuntas <b>18 &divide; 19 = 95&thinsp;%</b>.</p>
+    <p>Dihitung per sel: 7 modul &times; 3 lapisan (backend, mobile, admin) = <b>21 sel</b>, dua di antaranya tidak berlaku, jadi <b>19 sel</b> dinilai. Persen tiap modul = (sel selesai + &frac12; sel sebagian) &divide; sel berlaku. Capaian fungsional rilis <code>v1.6.3</code> mencapai <b>98&thinsp;%</b> dengan seluruh fitur + Audit v1.6.2 tuntas penuh di produksi; tersisa uji lapangan &amp; video simulasi 2 HP (<code>#20</code>).</p>
   </div>
 
 <div class="legend">
@@ -830,7 +830,7 @@
   </div>
 
   <div class="callout done">
-    <p><strong>Status Rilis Resmi Backend <code>v1.6.0</code> &amp; Mobile <code>v1.6.0+13</code> (2 Desember): Progres fungsional 97&thinsp;% (Konservatif 95&thinsp;%).</strong> Seluruh <b>0 Open Issue Backend</b> (<code>278/278</code> PHPUnit lulus, live 24/7 di Azure Jakarta pada build <code>4c01d20</code> / tag <code>v1.6.0</code> via Dokploy <code>v0.31.7</code>) dan seluruh kode Mobile (<code>v1.6.0+13</code> pada <code>5e48c7d</code> / README <code>2b89523</code>, <code>flutter analyze</code> 0 issue, <code>303</code> test di <code>67</code> suite lulus, APK <code>30,02 MB</code> tersedia di Gitea &amp; GitHub Releases) telah resmi dipromosikan ke <code>main</code>. Fokus tersisa menuju sidang akhir PBL adalah perekaman simulasi jalanan 2 HP (<code>#20</code>) dan penyelesaian output non-kode PBL (Poster, Video Promosi 5&ndash;6 menit, &amp; cetak Panduan Pengguna).</p>
+    <p><strong>Status Rilis Resmi Backend <code>v1.6.3</code> &amp; Mobile <code>v1.6.3+16</code> (3 Desember): Progres fungsional 98&thinsp;% (18 penuh + 1 sebagian <code>#20</code>).</strong> Seluruh <b>0 Open Issue Backend</b> (<code>289/289</code> PHPUnit di tag <code>v1.6.3</code>, <code>291/291</code> di <code>develop</code>, live 24/7 di Azure Jakarta pada commit <code>4a7f7d5</code> via Dokploy) dan seluruh kode Mobile (<code>v1.6.3+16</code> pada <code>6de0a58</code>, <code>flutter analyze</code> 0 issue, <code>82</code> test suite, APK <code>69,46 MB</code> tersedia di GitHub &amp; Gitea Releases) telah resmi terpasang. Fokus tersisa menuju sidang akhir PBL adalah perekaman simulasi jalanan 2 HP (<code>#20</code>).</p>
   </div>
 
   <h2><span class="num">03</span>Timeline Pengembangan</h2>
@@ -1108,6 +1108,18 @@
         <li><b>Backend Hardening, Dokploy <code>v0.31.7</code> &amp; Rilis <code>v1.6.0</code> (<code>1df4727</code> / deploy <code>4c01d20</code> Jizdan):</b> Memperbaiki penjagaan <code>remember_token</code> admin antar-sesi (<code>v1.5.1</code>) serta fallback HTTP <code>503</code> + batas timeout SMTP 15 detik pada OTP (<code>#106</code>, <code>v1.5.2</code>); memperbarui server Dokploy ke <code>v0.31.7</code>; serta merilis Backend <code>v1.6.0</code> via PR <code>#108</code> (<code>#107</code> bukti bayar opsional, sinkronisasi lokasi/status montir, &amp; eager-load <code>statusLogs</code> riwayat), PR <code>#110</code> (<code>#109</code> komponen <code>AdminSelect.vue</code>, pembaruan grafik <code>Overview.vue</code>, &amp; preset <code>config/suspend.php</code>), dan PR <code>#114</code>&ndash;<code>#115</code> (README + 4 screenshot produksi <code>v1.6.0</code>). Total <b>278/278 PHPUnit (2.099 asersi)</b> lulus dan live di Azure Jakarta.</li>
         <li><b>Auth, Logout Sheet &amp; Polish Mobile <code>v1.5.2</code>&ndash;<code>v1.5.3+12</code> (Rangga &amp; Jizdan):</b> Menyatukan alignment kartu kendaraan <code>HomeScreen</code> (PR <code>#134</code>), meredesain modal konfirmasi Keluar menjadi <code>LogoutConfirmationSheet</code> dengan ilustrasi 16:9 (PR <code>#135</code>), dan menyeragamkan seluruh layar Auth/OTP/Lupa Sandi dengan ilustrasi kombinasi 2-langkah (PR <code>#136</code>).</li>
         <li><b>Mobile <code>v1.6.0+13</code> via Issues &amp; PRs (<code>2b89523</code> / APK <code>5e48c7d</code> Jizdan):</b> Menyelaraskan <b>Live Order Progress Notification</b> Android ke desain Figma + <code>res/raw/keep.xml</code> pelindung R8 (<code>#137</code> / PR <code>#138</code>); menambahkan katalog &amp; <b>logo resmi 74 bank Indonesia</b>, fondasi transisi layar GoRouter (Cupertino, Spring, SharedAxis, Morph), skeleton adaptif, <code>showPhotoZoomDialog</code> terklip rapi, dan 2 ilustrasi baru FLORA AI Seedream 5.5 (<code>#139</code> / PR <code>#140</code>); menyempurnakan <b>OTP 6-kotak + animasi Terverifikasi &amp; Aman</b> + polish layar Mitra (<code>#141</code> / PR <code>#142</code>); menuntaskan audit UX tab Pengendara, timeline instan Detail Riwayat tanpa pop-in telat, dan tombol <i>Butuh Bantuan Lagi? Ke Beranda</i> keluar dari <code>OpenContainer</code> (<code>#143</code> / PR <code>#144</code>); serta memublikasikan APK produksi <code>v1.6.0+13</code> (<code>arm64-v8a</code>, <code>30,02 MB</code>) ke Gitea &amp; GitHub Releases plus README 6 screenshot terbaru (<code>#147</code> / PR <code>#148</code>&ndash;<code>#149</code>).</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Audit v1.6.2, Rute Jalan Raya OSRM &amp; Rilis Resmi Backend <code>v1.6.3</code> Live Azure + Mobile <code>v1.6.3+16</code> (2&ndash;3 Desember)</span>
+      <span class="what">Seluruh 9 issue batch Audit v1.6.2 + 5 PR UX/OSRM/security + 2 PR test regresi dituntaskan merata oleh keempat anggota tim dan dirilis ke produksi <code>v1.6.3</code> / <code>v1.6.3+16</code>.</span>
+      <ul>
+        <li><b>Stabilisasi <code>v1.6.1</code> &amp; <code>v1.6.2+15</code> (2&ndash;3 Des Pagi):</b> Penambahan fitur Edit Ulasan 24 jam (<code>PUT /api/service-requests/{id}/review</code>), indikator badge <i>unread chat</i> dua arah, komponen modal animasi <code>AdminConfirmModal.vue</code>, redesign profil detail pengguna <code>Users/Show.vue</code>, filter radius 15 km pada fallback <code>all_mitras_declined</code> (BE PR <code>#125</code>), observer FCM <code>afterCommit</code> (BE PR <code>#126</code>), validasi dialog Suspend (BE PR <code>#123</code>), peta SOS + metrik aktif Overview (BE PR <code>#124</code>), serta <code>PopScope</code> 4 layar Mitra (FE PR <code>#168</code>).</li>
+        <li><b>Penuntasan Penuh Audit v1.6.2 &amp; Peningkatan UX/Map (Raskha, Rangga, Ifa, Jizdan):</b>
+          <br>&bull; <b>Backend:</b> Perbaikan <code>z-index</code> <code>AdminSelect.vue</code> di dalam modal + sidebar desktop collapsible (<code>#129</code> / PR <code>#130</code>); blokir mitra overdue komisi <code>403</code> + <code>unread_messages_count</code> endpoint <code>active()</code> (<code>#131</code> / PR <code>#135</code> Raskha); cleanup file bukti komisi lama + ekstensi MIME + rollback DB (<code>#132</code> / PR <code>#134</code> Rangga); penyeragaman modal Tolak &amp; Preview Bukti Setor di <code>Commissions/Index.vue</code> (<code>#133</code> / PR <code>#137</code> Ifa); peta Overview full-width + slide-over sidebar drawer (<code>#136</code> / PR <code>#138</code> Rangga); serta filter mitra overdue publik, <code>reorder</code> <code>statusLogs</code> DESC, &amp; eliminasi N+1 review (PR <code>#139</code> &amp; <code>#141</code> Raskha).
+          <br>&bull; <b>Mobile:</b> Badge unread chat &amp; auto-refresh di <code>WaitingPaymentScreen</code> &amp; <code>MitraOrderScreen</code> (<code>#171</code> / PR <code>#179</code> Raskha); auto-pilih metode bayar tersedia di <code>PaymentScreen</code> (<code>#172</code> / PR <code>#184</code> Ifa); status &amp; banner dibatalkan di <code>InspectionScreen</code> (<code>#173</code> / PR <code>#183</code> Ifa); penyederhanaan mode Edit Ulasan di <code>RatingScreen</code> (<code>#174</code> / PR <code>#182</code> Ifa); sinkron status order berkala di <code>ChatDetailScreen</code> (<code>#175</code> / PR <code>#177</code> Rangga); guard double-submit dokumen Mitra (<code>#176</code> / PR <code>#178</code> Rangga); polish kartu Bengkel Siaga Terdekat di <code>HomeScreen</code> (<code>#180</code> / PR <code>#185</code> Rangga); pemilihan rute jalan raya OSRM tercepat &amp; terefisien + mirror FOSSGIS (<code>#181</code> / PR <code>#187</code> Rangga); dan auto-stop polling radar saat 403 komisi (PR <code>#186</code> &amp; <code>#189</code> Raskha).</li>
+        <li><b>Deploy Produksi &amp; Publikasi Rilis <code>v1.6.3</code> / <code>v1.6.3+16</code>:</b> Backend <code>v1.6.3</code> (<code>4a7f7d5</code>, <code>289/289</code> PHPUnit pada tag &amp; <code>291/291</code> di <code>develop</code>) live di Dokploy Azure Jakarta (<code>/api</code> terverifikasi versi <code>1.6.3</code>); Mobile <code>v1.6.3+16</code> (<code>6de0a58</code>, <code>flutter analyze</code> 0 issue, <code>82</code> suite test, APK <code>69,46 MB</code>) terbit di GitHub &amp; Gitea Releases.</li>
       </ul>
     </li>
   </ol>
