@@ -7,7 +7,7 @@
   <p>
     <a href="https://unnamedpeople-chin.github.io/mogokin-timeline/"><img src="https://img.shields.io/badge/Live_Timeline-GitHub_Pages-0F5132?style=for-the-badge&logo=github&logoColor=white" alt="Live Timeline on GitHub Pages" /></a>
     <a href="https://github.com/nzrlfrrs/MOGOKIN_backend/releases/tag/v1.6.5"><img src="https://img.shields.io/badge/Backend_Live-v1.6.5-16A34A?style=for-the-badge&logo=laravel&logoColor=white" alt="Backend v1.6.5 Live" /></a>
-    <a href="https://github.com/UnnamedPeople-Chin/mogokin-app/releases/tag/v1.6.5"><img src="https://img.shields.io/badge/Mobile_APK-v1.6.5%2B18-16A34A?style=for-the-badge&logo=flutter&logoColor=white" alt="Mobile v1.6.5+18 Release" /></a>
+    <a href="https://github.com/UnnamedPeople-Chin/mogokin-app/releases/tag/v1.6.6"><img src="https://img.shields.io/badge/Mobile_APK-v1.6.6%2B19-16A34A?style=for-the-badge&logo=flutter&logoColor=white" alt="Mobile v1.6.6+19 Release" /></a>
     <img src="https://img.shields.io/badge/UAS_Progress-98%25-22C55E?style=for-the-badge" alt="UAS Functional Progress 98%" />
   </p>
 
@@ -15,7 +15,7 @@
 
 ---
 
-## Live Preview (`v1.6.5` / `v1.6.5+18` per 4 Desember 2026)
+## Live Preview (`v1.6.5` / `v1.6.6+19` per 4 Desember 2026)
 
 Open the live page at **[unnamedpeople-chin.github.io/mogokin-timeline](https://unnamedpeople-chin.github.io/mogokin-timeline/)**:
 
@@ -26,11 +26,11 @@ Open the live page at **[unnamedpeople-chin.github.io/mogokin-timeline](https://
 ---
 
 ## What Is Tracked Here
-- **Team Commit & PR Ledger**: Real `git shortlog -sne main` counts and merged Pull Requests for all 4 PBL members across both `mogokin-web-laravel` (`318` commits on `main`) and `mogokin-mobile-flutter` (`472` commits on `main`).
+- **Team Commit & PR Ledger**: Real `git shortlog -sne main` counts and merged Pull Requests for all 4 PBL members across both `mogokin-web-laravel` (`318` commits on `main`) and `mogokin-mobile-flutter` (`480` commits on `main`).
 - **7 RPP Module Matrix (M1 to M7)**: End-to-end completion status across Backend API, Mobile Flutter, and Web Admin SPA layers (`98%` functional progress, `0` open issues across both repos, `0` open PRs across both repos).
-- **Chronological Release & Audit History**: Daily milestones from initial API integration (`27 Okt`) through UTS evaluation fixes, Azure 24/7 Dokploy deployment, Audit v1.6.2 closure, post-simulation fixes (`v1.6.4`–`v1.6.5`), and `v1.6.5` / `v1.6.5+18` production releases (`4 Des 2026`).
+- **Chronological Release & Audit History**: Daily milestones from initial API integration (`27 Okt`) through UTS evaluation fixes, Azure 24/7 Dokploy deployment, Audit v1.6.2 closure, post-simulation fixes (`v1.6.4`-`v1.6.5`), and `v1.6.5` / `v1.6.6+19` production releases (`4 Des 2026`).
 
 ## Ecosystem Repositories & Links
 - **Backend API & Web Admin SPA (`v1.6.5`):** [kai/mogokin-web-laravel](https://git.informatikapolines.id/kai/mogokin-web-laravel) &middot; [GitHub Repo](https://github.com/nzrlfrrs/MOGOKIN_backend)
-- **Mobile Flutter App (`v1.6.5+18`):** [kai/mogokin-mobile-flutter](https://git.informatikapolines.id/kai/mogokin-mobile-flutter) &middot; [GitHub Repo](https://github.com/UnnamedPeople-Chin/mogokin-app)
+- **Mobile Flutter App (`v1.6.6+19`):** [kai/mogokin-mobile-flutter](https://git.informatikapolines.id/kai/mogokin-mobile-flutter) &middot; [GitHub Repo](https://github.com/UnnamedPeople-Chin/mogokin-app)
 - **Live Web Admin & API (Azure):** [mogokin-api.indonesiacentral.cloudapp.azure.com](https://mogokin-api.indonesiacentral.cloudapp.azure.com/admin/login)
