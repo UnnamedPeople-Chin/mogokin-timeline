@@ -3,98 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  var _s = localStorage.getItem("mogokin-timeline-scheme");
+  if (_s === "light" || _s === "dark") {
+    document.querySelector('meta[name="color-scheme"]').content = _s;
+  }
+} catch (_) {}
+</script>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<title>Timeline MOGOKIN — PBL-202601-07</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>MOGOKIN | Akses Cepat, Porsi Kerja &amp; Timeline UAS (PBL-202601-07)</title>
 <style>
-  /* ---------------------------------------------------------------
-     Token. Satu sumber warna, satu sumber jarak. Tidak ada nilai
-     sihir yang tersebar di komponen.
-     --------------------------------------------------------------- */
   :root {
-    --paper: #FAFAF9;
+    color-scheme: light dark;
+    --paper: #F8FAFC;
     --card: #FFFFFF;
-    --sunken: #F4F5F4;
-    --ink: #16211C;
-    --ink-2: #4A5751;
-    --ink-3: #78857F;
-    --line: #E3E6E4;
-    --line-2: #D2D7D4;
+    --sunken: #F1F5F9;
+    --ink: #0B1B33;
+    --ink-2: #475569;
+    --ink-3: #64748B;
+    --line: #E2E8F0;
+    --line-2: #CBD5E1;
 
-    --brand: #0F5132;
-    --brand-weak: #E7F0EA;
+    --brand: #DC2626;
+    --brand-hover: #B91C1C;
+    --brand-weak: #FEF2F2;
+    --brand-border: #FECACA;
+    --brand-ink: #FFFFFF;
 
-    --ok: #166534;
-    --ok-weak: #E9F4EC;
-    --warn: #92400E;
-    --warn-weak: #FBF1E2;
-    --info: #1E40AF;
-    --info-weak: #E8EEFB;
-    --danger: #9F1239;
-    --danger-weak: #FBE9EE;
+    --ok: #15803D;
+    --ok-weak: #DCFCE7;
+    --ok-border: #BBF7D0;
+    --warn: #B45309;
+    --warn-weak: #FEF3C7;
+    --warn-border: #FDE68A;
+    --info: #1D4ED8;
+    --info-weak: #DBEAFE;
+    --info-border: #BFDBFE;
+    --teal: #0F766E;
+    --teal-weak: #CCFBF1;
+    --teal-border: #99F6E4;
+    --danger: #BE123C;
+    --danger-weak: #FFE4E6;
+    --danger-border: #FECDD3;
+
+    --shadow-xs: 0 1px 2px rgba(11, 27, 51, 0.05);
+    --shadow-sm: 0 4px 12px -2px rgba(11, 27, 51, 0.07), 0 1px 3px rgba(11, 27, 51, 0.04);
 
     --r-sm: 6px;
-    --r: 10px;
-    --r-lg: 14px;
+    --r: 12px;
+    --r-lg: 16px;
 
     --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
     --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
 
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-    --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color-scheme: light;
+    --sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --paper: #101413;
-      --card: #171C1A;
-      --sunken: #1D2321;
-      --ink: #E8EDEA;
-      --ink-2: #A6B2AC;
-      --ink-3: #7C8983;
-      --line: #283029;
-      --line-2: #364039;
-      --brand: #6EBE93;
-      --brand-weak: #17281F;
-      --ok: #7DD3A0;
-      --ok-weak: #14281C;
-      --warn: #E8B567;
-      --warn-weak: #2A2214;
-      --info: #93B4F5;
-      --info-weak: #16203A;
-      --danger: #F791A9;
-      --danger-weak: #2E1620;
-      color-scheme: dark;
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+      --paper: #0B111C;
+      --card: #121A28;
+      --sunken: #182234;
+      --ink: #F1F5F9;
+      --ink-2: #B6C3D4;
+      --ink-3: #8898AD;
+      --line: #233046;
+      --line-2: #31415C;
+
+      --brand: #F87171;
+      --brand-hover: #EF4444;
+      --brand-weak: #2C151B;
+      --brand-border: #5E232D;
+      --brand-ink: #0B111C;
+
+      --ok: #4ADE80;
+      --ok-weak: #0D291A;
+      --ok-border: #1A4D31;
+      --warn: #FBBF24;
+      --warn-weak: #2B210C;
+      --warn-border: #523D12;
+      --info: #93C5FD;
+      --info-weak: #13223F;
+      --info-border: #233D6E;
+      --teal: #2DD4BF;
+      --teal-weak: #0E2B2A;
+      --teal-border: #194E4B;
+      --danger: #FB7185;
+      --danger-weak: #33141E;
+      --danger-border: #632235;
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-sm: 0 6px 18px -4px rgba(0, 0, 0, 0.38);
     }
   }
-  :root[data-theme="dark"] {
-    --paper: #101413;
-    --card: #171C1A;
-    --sunken: #1D2321;
-    --ink: #E8EDEA;
-    --ink-2: #A6B2AC;
-    --ink-3: #7C8983;
-    --line: #283029;
-    --line-2: #364039;
-    --brand: #6EBE93;
-    --brand-weak: #17281F;
-    --ok: #7DD3A0;
-    --ok-weak: #14281C;
-    --warn: #E8B567;
-    --warn-weak: #2A2214;
-    --info: #93B4F5;
-    --info-weak: #16203A;
-    --danger: #F791A9;
-    --danger-weak: #2E1620;
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
+    --paper: #0B111C;
+    --card: #121A28;
+    --sunken: #182234;
+    --ink: #F1F5F9;
+    --ink-2: #B6C3D4;
+    --ink-3: #8898AD;
+    --line: #233046;
+    --line-2: #31415C;
+
+    --brand: #F87171;
+    --brand-hover: #EF4444;
+    --brand-weak: #2C151B;
+    --brand-border: #5E232D;
+    --brand-ink: #0B111C;
+
+    --ok: #4ADE80;
+    --ok-weak: #0D291A;
+    --ok-border: #1A4D31;
+    --warn: #FBBF24;
+    --warn-weak: #2B210C;
+    --warn-border: #523D12;
+    --info: #93C5FD;
+    --info-weak: #13223F;
+    --info-border: #233D6E;
+    --teal: #2DD4BF;
+    --teal-weak: #0E2B2A;
+    --teal-border: #194E4B;
+    --danger: #FB7185;
+    --danger-weak: #33141E;
+    --danger-border: #632235;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-sm: 0 6px 18px -4px rgba(0, 0, 0, 0.38);
   }
 
-  /* --------------------------------------------------------------- */
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Logo & icon branching for light vs dark scheme */
+  .logo-img { display: block; object-fit: contain; }
+  .logo-dark, .icon-sun { display: none; }
+  .logo-light, .icon-moon { display: block; }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .logo-light,
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .icon-moon { display: none; }
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .logo-dark,
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .icon-sun { display: block; }
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .logo-light,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-moon { display: none; }
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .logo-dark,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-sun { display: block; }
+
   *, *::before, *::after { box-sizing: border-box; }
 
-  html { -webkit-text-size-adjust: 100%; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-block-start: 76px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
 
   body {
     margin: 0;
@@ -107,142 +182,563 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  .wrap {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 var(--s5) var(--s8);
+  /* Sticky Top Navigation ----------------------------------------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-xs);
   }
-  @media (max-width: 600px) {
-    .wrap { padding-inline: var(--s4); }
+  .topbar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 10px var(--s5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s4);
+  }
+  @media (max-width: 640px) {
+    .topbar-inner { padding: 10px var(--s4); gap: var(--s2); }
   }
 
-  /* Tipografi isi ------------------------------------------------ */
-  p { margin: 0 0 var(--s3); color: var(--ink-2); max-width: 74ch; }
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .brand-link:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 4px;
+    border-radius: var(--r-sm);
+  }
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 30px;
+  }
+  .brand-wordmark {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .brand-dot { color: var(--brand); }
+  .brand-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-3);
+    background: var(--sunken);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    padding: 2px 7px;
+  }
+  @media (max-width: 480px) {
+    .brand-tag { display: none; }
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  @media (hover: hover) {
+    .nav-links a:hover {
+      background: var(--sunken);
+      color: var(--ink);
+    }
+  }
+  .nav-links a:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  @media (max-width: 820px) {
+    .nav-links { display: none; }
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0 11px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    background: var(--sunken);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+  }
+  .icon-btn.icon-only { padding: 0; width: 36px; }
+  @media (hover: hover) {
+    .icon-btn:hover {
+      border-color: var(--line-2);
+      color: var(--ink);
+      background: var(--card);
+    }
+  }
+  .icon-btn:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  @media (max-width: 480px) {
+    .print-label { display: none; }
+    .print-btn { padding: 0; width: 36px; }
+  }
+
+  /* Mobile jump strip */
+  .mobile-jump {
+    display: none;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-jump-inner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px var(--s4);
+    min-width: max-content;
+  }
+  .mobile-jump a {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: var(--sunken);
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  @media (max-width: 820px) {
+    .mobile-jump { display: block; }
+  }
+
+  /* Main Container ------------------------------------------------ */
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: var(--s5) var(--s5) var(--s8);
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: var(--s4) var(--s4) var(--s7); }
+  }
+
+  /* Typography ---------------------------------------------------- */
+  p { margin: 0 0 var(--s3); color: var(--ink-2); max-width: 74ch; text-wrap: pretty; }
   p:last-child { margin-bottom: 0; }
   strong, b { color: var(--ink); font-weight: 600; }
   em { font-style: italic; }
 
   code {
     font-family: var(--mono);
-    font-size: .86em;
+    font-size: 0.85em;
     background: var(--sunken);
     border: 1px solid var(--line);
     border-radius: var(--r-sm);
-    padding: .1em .38em;
+    padding: 0.1em 0.38em;
     color: var(--ink);
     word-break: break-word;
   }
 
   a { color: var(--info); text-underline-offset: 2px; }
 
-  /* Kepala -------------------------------------------------------- */
-  header.band {
-    border-bottom: 1px solid var(--line);
+  /* Hero Card ----------------------------------------------------- */
+  header.hero {
     background: var(--card);
-    margin: 0 calc(-1 * var(--s5)) var(--s7);
-    padding: var(--s6) var(--s5) var(--s5);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--brand);
+    border-radius: var(--r-lg);
+    padding: var(--s6);
+    margin-bottom: var(--s5);
+    box-shadow: var(--shadow-sm);
   }
-  @media (max-width: 600px) {
-    header.band { margin-inline: calc(-1 * var(--s4)); padding-inline: var(--s4); }
+  @media (max-width: 640px) {
+    header.hero { padding: var(--s4); }
   }
 
-  .eyebrow {
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin-bottom: var(--s5);
+  }
+  .hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-logo-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 46px;
+    background: var(--sunken);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  .hero-brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hero-brand-code {
+    font-family: var(--mono);
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: .14em;
-    text-transform: uppercase;
     color: var(--brand);
-    margin: 0 0 var(--s3);
+    background: var(--brand-weak);
+    border: 1px solid var(--brand-border);
+    padding: 1px 7px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+  }
+  .hero-brand-sub {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  .live-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ok);
+    background: var(--ok-weak);
+    border: 1px solid var(--ok-border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    white-space: nowrap;
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    flex-shrink: 0;
   }
 
   h1 {
-    font-size: clamp(25px, 3.6vw, 33px);
-    line-height: 1.2;
-    letter-spacing: -.021em;
+    font-size: clamp(24px, 3.6vw, 34px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
     margin: 0 0 var(--s3);
+    color: var(--ink);
     text-wrap: balance;
   }
 
-  .lede { color: var(--ink-2); font-size: 15px; margin-bottom: var(--s3); }
+  .lede {
+    color: var(--ink-2);
+    font-size: 14.5px;
+    margin-bottom: var(--s3);
+    max-width: 76ch;
+  }
+
+  /* 4-Metric KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s3);
+    margin-top: var(--s5);
+    padding-top: var(--s5);
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 760px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi-item {
+    background: var(--sunken);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    min-width: 0;
+  }
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .kpi-val.accent { color: var(--brand); }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin-top: 4px;
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-top: 2px;
+    font-family: var(--mono);
+  }
 
   .stamp {
     display: flex;
     flex-wrap: wrap;
     gap: var(--s2) var(--s5);
-    margin-top: var(--s5);
+    margin-top: var(--s4);
     padding-top: var(--s4);
     border-top: 1px solid var(--line);
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--ink-3);
   }
   .stamp span { display: inline-flex; align-items: baseline; gap: 6px; }
   .stamp b { color: var(--ink-2); font-weight: 600; }
 
-  /* Judul bagian -------------------------------------------------- */
+  /* Section Headings ---------------------------------------------- */
   h2 {
     font-size: 20px;
+    font-weight: 700;
     line-height: 1.3;
-    letter-spacing: -.012em;
+    letter-spacing: -0.015em;
     margin: var(--s7) 0 var(--s2);
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: var(--s3);
+    color: var(--ink);
     text-wrap: balance;
   }
   h2 .num {
     font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
     color: var(--brand);
     background: var(--brand-weak);
+    border: 1px solid var(--brand-border);
     border-radius: var(--r-sm);
-    padding: 2px 7px;
+    padding: 2px 8px;
     flex: none;
-    letter-spacing: 0;
+    letter-spacing: 0.02em;
   }
-  h2:first-of-type { margin-top: 0; }
-
   .sub {
     color: var(--ink-3);
     font-size: 14px;
-    margin: 0 0 var(--s5);
+    margin: 0 0 var(--s4);
     max-width: 74ch;
   }
 
-  h3.group {
-    font-size: 15px;
-    font-weight: 600;
-    margin: var(--s5) 0 var(--s2);
+  /* Shortcut Hub (Section 00) ------------------------------------- */
+  .shortcut-section {
+    margin-top: var(--s6);
+  }
+  .shortcut-section h2 {
+    margin-top: 0;
+  }
+  .shortcut-group-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: var(--s4) 0 var(--s2);
+  }
+
+  .shortcut-primary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s3);
+  }
+  @media (max-width: 900px) {
+    .shortcut-primary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .shortcut-primary-grid { grid-template-columns: 1fr; }
+  }
+
+  .shortcut-secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s3);
+  }
+  @media (max-width: 820px) {
+    .shortcut-secondary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .shortcut-secondary-grid { grid-template-columns: 1fr; }
+  }
+
+  .shortcut-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: var(--shadow-xs);
+    min-width: 0;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  }
+  @media (hover: hover) {
+    .shortcut-card:hover {
+      border-color: var(--line-2);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+  }
+  .shortcut-card:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .shortcut-card.is-primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+  }
+  .shortcut-card.is-primary .sc-title { color: #FFFFFF; }
+  .shortcut-card.is-primary .sc-meta { color: rgba(255, 255, 255, 0.86); }
+  .shortcut-card.is-primary .sc-icon {
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+  @media (hover: hover) {
+    .shortcut-card.is-primary:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+    }
+  }
+
+  .sc-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--sunken);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .sc-icon.is-admin { background: var(--info-weak); border-color: var(--info-border); color: var(--info); }
+  .sc-icon.is-figma { background: var(--danger-weak); border-color: var(--danger-border); color: var(--danger); }
+  .sc-icon.is-drive { background: var(--ok-weak); border-color: var(--ok-border); color: var(--ok); }
+  .sc-icon.is-gitea { background: var(--teal-weak); border-color: var(--teal-border); color: var(--teal); }
+  .sc-icon.is-github { background: var(--sunken); border-color: var(--line-2); color: var(--ink); }
+
+  .sc-body {
+    min-width: 0;
+    flex: 1;
+  }
+  .sc-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    display: block;
+  }
+  .sc-meta {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ink-3);
+    margin-top: 2px;
+    display: block;
+    overflow-wrap: break-word;
+  }
+
+  /* Status Summary Cards (3 columns) ------------------------------ */
+  .grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s4);
+    margin: var(--s5) 0 0;
+  }
+  @media (max-width: 860px) {
+    .grid3 { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: var(--s4) var(--s5);
+    box-shadow: var(--shadow-xs);
+  }
+  .card-head {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: var(--s2);
-    flex-wrap: wrap;
+    margin-bottom: var(--s2);
   }
-  h3.group .box {
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    padding: 2px 8px;
-    border-radius: var(--r-sm);
-    border: 1px solid var(--line-2);
-    background: var(--sunken);
-    color: var(--ink-3);
+  .card h3 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
   }
-  h3.group.backend .box { border-color: var(--info); color: var(--info); background: var(--info-weak); }
-  h3.group.mobile .box { border-color: var(--ok); color: var(--ok); background: var(--ok-weak); }
+  .card p { margin: 0; font-size: 13.5px; color: var(--ink-2); max-width: none; }
 
-  /* Kotak catatan -------------------------------------------------- */
+  /* Callouts ------------------------------------------------------ */
   .callout {
     background: var(--card);
     border: 1px solid var(--line);
-    border-left: 3px solid var(--danger);
+    border-left: 3px solid var(--brand);
     border-radius: var(--r);
     padding: var(--s4) var(--s5);
     margin: var(--s4) 0;
+    box-shadow: var(--shadow-xs);
   }
   .callout > p { max-width: none; }
-  .callout strong { color: var(--danger); }
+  .callout strong { color: var(--brand); }
   .callout.done { border-left-color: var(--ok); }
   .callout.done strong { color: var(--ok); }
   .callout.warn { border-left-color: var(--warn); }
@@ -258,31 +754,36 @@
   .callout ul li { margin-bottom: var(--s1); }
   .callout ul li::marker { color: var(--ink-3); }
 
-  /* Tabel ---------------------------------------------------------- */
+  /* Tables -------------------------------------------------------- */
   .table-scroll {
     overflow-x: auto;
     border: 1px solid var(--line);
     border-radius: var(--r);
     background: var(--card);
     margin: var(--s4) 0;
+    box-shadow: var(--shadow-xs);
     -webkit-overflow-scrolling: touch;
+  }
+  .table-scroll:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
   }
   table {
     border-collapse: collapse;
     width: 100%;
-    min-width: 680px;
+    min-width: 660px;
     font-size: 14px;
   }
   th, td {
-    text-align: left;
+    text-align: start;
     padding: var(--s3) var(--s4);
     border-bottom: 1px solid var(--line);
     vertical-align: top;
   }
   th {
     font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .08em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-3);
     background: var(--sunken);
@@ -290,17 +791,16 @@
     border-bottom-color: var(--line-2);
   }
   tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:hover { background: var(--sunken); }
-  /* Kolom kedua (PJ / anggota) diberi lantai lebar supaya "Rangga + Ifa"
-     tidak pecah satu kata per baris. */
+  @media (hover: hover) {
+    tbody tr:hover { background: var(--sunken); }
+  }
   td:nth-child(2) { min-width: 104px; }
   @media (max-width: 720px) {
     td:nth-child(2) { min-width: 0; }
   }
-  td { color: var(--ink-2); }
+  td { color: var(--ink-2); font-variant-numeric: tabular-nums; }
   td.item { color: var(--ink); font-weight: 600; min-width: 132px; }
   td.note { color: var(--ink-3); font-size: 13px; }
-  /* Kolom penanggung jawab cukup untuk "Tim 2" + dua nama, tidak lebih. */
   td.note:first-of-type { min-width: 92px; }
   .muted {
     display: block;
@@ -311,37 +811,34 @@
     line-height: 1.5;
   }
 
-  /* Label keadaan -------------------------------------------------- */
+  /* Status Pills -------------------------------------------------- */
   .pill {
     display: inline-block;
     padding: 2px 8px;
     border-radius: var(--r-sm);
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11.5px;
+    font-weight: 700;
     white-space: nowrap;
     border: 1px solid transparent;
     line-height: 1.5;
   }
-  .p-done { background: var(--ok-weak); color: var(--ok); border-color: var(--ok); }
-  .p-part { background: var(--warn-weak); color: var(--warn); border-color: var(--warn); }
-  .p-none { background: var(--danger-weak); color: var(--danger); border-color: var(--danger); }
+  .p-done { background: var(--ok-weak); color: var(--ok); border-color: var(--ok-border); }
+  .p-part { background: var(--warn-weak); color: var(--warn); border-color: var(--warn-border); }
+  .p-none { background: var(--danger-weak); color: var(--danger); border-color: var(--danger-border); }
   .p-na { background: var(--sunken); color: var(--ink-3); border-color: var(--line-2); }
-  .p-info { background: var(--info-weak); color: var(--info); border-color: var(--info); }
-
-  /* Kode singkat di depan label, supaya tabel tetap rapat saat dicetak.
-     Keadaan n/a sengaja tanpa kode: labelnya sendiri sudah berarti
-     "tidak berlaku", jadi awalan tambahan hanya mengulang. */
+  .p-info { background: var(--info-weak); color: var(--info); border-color: var(--info-border); }
   .p-done::before { content: "S · "; }
   .p-part::before { content: "SB · "; }
   .p-none::before { content: "BM · "; }
 
-  /* Bilah progres -------------------------------------------------- */
+  /* Progress Card ------------------------------------------------- */
   .progress {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--r);
     padding: var(--s5);
     margin: 0 0 var(--s4);
+    box-shadow: var(--shadow-xs);
   }
   .progress-head {
     display: flex;
@@ -353,21 +850,21 @@
   .progress-cap {
     display: block;
     font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .08em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-3);
     margin-bottom: var(--s1);
   }
   .progress-num {
     font-size: 38px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1;
-    letter-spacing: -.035em;
+    letter-spacing: -0.035em;
     font-variant-numeric: tabular-nums;
     color: var(--ink);
   }
-  .progress-num small { font-size: 16px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
+  .progress-num small { font-size: 16px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
   .progress-tally {
     display: flex;
     flex-wrap: wrap;
@@ -378,7 +875,7 @@
   .progress-tally b { color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .bar {
     display: flex;
-    height: 8px;
+    height: 9px;
     margin: var(--s4) 0 var(--s3);
     border-radius: 999px;
     overflow: hidden;
@@ -392,7 +889,7 @@
 
   .legend {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: var(--s2) var(--s5);
     margin: 0 0 var(--s4);
     font-size: 13px;
@@ -401,24 +898,63 @@
   .legend > div { display: flex; align-items: baseline; gap: var(--s2); }
   .legend .pill { flex: none; }
 
-  /* Lini masa harian ----------------------------------------------- */
+  /* Timeline Section & Order Toggle ------------------------------- */
+  .timeline-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin-top: var(--s7);
+    margin-bottom: var(--s2);
+  }
+  .timeline-head-row h2 {
+    margin: 0;
+  }
+  .order-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  @media (hover: hover) {
+    .order-toggle:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+  }
+  .order-toggle:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
   ol.days {
     list-style: none;
     margin: 0;
     padding: 0 0 0 var(--s5);
-    border-left: 1px solid var(--line-2);
+    border-left: 2px solid var(--line);
   }
   ol.days > li {
     position: relative;
-    padding: 0 0 var(--s6) 0;
+    padding: 0 0 var(--s5) 0;
   }
   ol.days > li::before {
     content: "";
     position: absolute;
-    left: calc(-1 * var(--s5) - 4.5px);
-    top: 8px;
-    width: 8px;
-    height: 8px;
+    left: calc(-1 * var(--s5) - 6px);
+    top: 7px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: var(--paper);
     border: 2px solid var(--line-2);
@@ -433,21 +969,20 @@
   .when {
     display: block;
     font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: .07em;
+    font-weight: 700;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--ink-3);
-    margin-bottom: 2px;
+    margin-bottom: 3px;
   }
   ol.days > li.key .when { color: var(--brand); }
   .what {
     display: block;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--ink);
     margin-bottom: var(--s2);
     max-width: 74ch;
     overflow-wrap: break-word;
-    overflow-wrap: anywhere;
   }
   ol.days ul {
     margin: var(--s2) 0 0;
@@ -458,210 +993,350 @@
   ol.days ul li { margin-bottom: var(--s2); }
   ol.days ul li::marker { color: var(--ink-3); }
   ol.days ul li b { color: var(--ink); font-weight: 600; }
-  ol.days ul ul { margin-top: var(--s1); }
   .note { color: var(--ink-3); font-size: 13px; }
 
-  /* Blok kode ------------------------------------------------------ */
-  .prompt {
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    background: var(--card);
-    margin: var(--s4) 0 0;
-    overflow: hidden;
-  }
-  .prompt-head {
+  /* Footer -------------------------------------------------------- */
+  footer.site-footer {
+    margin-top: var(--s7);
+    padding-top: var(--s5);
+    border-top: 1px solid var(--line);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--s3);
-    padding: var(--s3) var(--s4);
-    background: var(--sunken);
-    border-bottom: 1px solid var(--line);
-  }
-  .prompt-head span { font-weight: 600; font-size: 14px; color: var(--ink); }
-  .prompt-head em {
-    display: block;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 12px;
-    color: var(--ink-3);
-  }
-  .copy {
-    font: inherit;
     font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-2);
-    background: var(--card);
-    border: 1px solid var(--line-2);
-    border-radius: var(--r-sm);
-    padding: 5px 12px;
-    cursor: pointer;
-    white-space: nowrap;
-    flex: none;
-    transition: border-color .15s, color .15s;
-  }
-  .copy:hover { border-color: var(--brand); color: var(--brand); }
-  .copy:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
-
-  pre {
-    margin: 0;
-    padding: var(--s4);
-    overflow-x: auto;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 1.7;
-    max-height: 460px;
-    white-space: pre;
-    color: var(--ink-2);
-  }
-  pre code { font: inherit; background: none; border: 0; padding: 0; color: inherit; }
-
-  /* Kartu dua kolom ------------------------------------------------ */
-  .grid2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: var(--s4);
-    margin: var(--s4) 0;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    padding: var(--s4) var(--s5);
-  }
-  .card h3 {
-    margin: 0 0 var(--s2);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .card p { margin: 0; font-size: 13.5px; color: var(--ink-2); max-width: none; }
-  .card.risk { border-left: 3px solid var(--warn); }
-  .card.ask { border-left: 3px solid var(--info); }
-  .card.ok { border-left: 3px solid var(--ok); }
-
-  /* Lampiran ------------------------------------------------------- */
-  details.appendix {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    margin-top: var(--s3);
-  }
-  details.appendix > summary {
-    cursor: pointer;
-    padding: var(--s3) var(--s5);
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s3);
-    list-style: none;
-    border-radius: var(--r);
-  }
-  details.appendix > summary::-webkit-details-marker { display: none; }
-  details.appendix > summary::after {
-    content: "Buka";
-    font-size: 12px;
-    font-weight: 500;
     color: var(--ink-3);
-    flex: none;
   }
-  details.appendix[open] > summary::after { content: "Tutup"; }
-  details.appendix[open] > summary { border-bottom: 1px solid var(--line); border-radius: var(--r) var(--r) 0 0; }
-  details.appendix > summary:hover { background: var(--sunken); }
-  details.appendix > summary:focus-visible { outline: 2px solid var(--info); outline-offset: -2px; }
-  .appendix-body { padding: var(--s4) var(--s5); }
-  .appendix-body > p:first-child { margin-top: 0; }
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-2);
+  }
+  .footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2) var(--s4);
+  }
+  .back-top {
+    font-weight: 600;
+    color: var(--brand);
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .back-top:hover { text-decoration: underline; }
+  }
 
-  /* Cetak ---------------------------------------------------------- */
+  /* Print Styles -------------------------------------------------- */
   @media print {
-    :root, :root:not([data-theme="light"]) {
+    :root {
+      color-scheme: light !important;
       --paper: #FFFFFF;
       --card: #FFFFFF;
-      --sunken: #F5F6F5;
-      --ink: #16211C;
-      --ink-2: #414D47;
-      --ink-3: #6A766F;
-      --line: #D8DDDA;
-      --line-2: #BFC7C2;
-      --brand: #0F5132;
-      --brand-weak: #EDF3EF;
-      color-scheme: light;
+      --sunken: #F8FAFC;
+      --ink: #0B1B33;
+      --ink-2: #334155;
+      --ink-3: #64748B;
+      --line: #CBD5E1;
+      --line-2: #94A3B8;
+      --brand: #DC2626;
+      --brand-weak: #FEF2F2;
     }
-    body { font-size: 10pt; background: #FFF; }
-    @page { size: A4; margin: 14mm 12mm; }
+    body { font-size: 9.5pt; background: #FFF; }
+    @page { size: A4; margin: 12mm; }
+    .topbar, .mobile-jump, .order-toggle, .back-top { display: none !important; }
     .wrap { max-width: none; padding: 0; }
-    header.band { margin: 0 0 16pt; padding: 0 0 12pt; background: transparent; }
-    .copy { display: none !important; }
-    .prompt-head { justify-content: flex-start; }
-    pre {
-      max-height: none;
-      overflow: visible;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      font-size: 8.4pt;
-      line-height: 1.5;
-    }
-    pre code { white-space: inherit; }
-    .table-scroll { overflow: visible; border-color: var(--line); }
-    table { min-width: 0; font-size: 8.8pt; }
+    header.hero, .card, .callout, .progress, .shortcut-card, .table-scroll { box-shadow: none; }
+    .shortcut-card.is-primary { background: #FEF2F2; color: #0B1B33; border-color: #DC2626; }
+    .shortcut-card.is-primary .sc-title, .shortcut-card.is-primary .sc-meta { color: #0B1B33; }
+    .table-scroll { overflow: visible; }
+    table { min-width: 0; font-size: 8.5pt; }
     th, td { padding: 5px 7px; }
-    tbody tr:hover { background: transparent; }
     .callout, .card, .progress, ol.days > li, tbody tr { break-inside: avoid; }
     h1, h2, h3 { break-after: avoid; }
     thead { display: table-header-group; }
-    .grid2 { grid-template-columns: 1fr 1fr; }
-    details.appendix { border: 0; }
-    details.appendix > summary { padding-inline: 0; }
-    details.appendix > summary::after { display: none; }
-    .appendix-body { padding: 0; }
     a { color: inherit; text-decoration: none; }
-    code { border-color: var(--line); }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="band">
-  <p class="eyebrow">PBL-202601-07 · MOGOKIN · Rilis Resmi v1.6.9 / v1.6.7+20 Live</p>
-  <h1>Porsi Kerja &amp; Timeline UAS</h1>
 
-  <p class="lede"><b>Pembaruan 4 Desember 2026 (Rilis Resmi Batch 1: Backend <code>v1.6.9</code> Live Azure &amp; Mobile <code>v1.6.7+20</code>).</b> Seluruh revisi simulasi lapangan terbaru &amp; evaluasi Pak Suko telah tuntas: redesign korporat A4 landscape <b>Laporan Transaksi</b> Web Admin SPA (<code>/admin/transaksi</code> &amp; <code>/admin/transaksi/print</code>, 0px clipping di 1280px &amp; 1440px), perbaikan 4 bug simulasi Mobile (pemisahan foto keluhan pengendara vs foto inspeksi montir full-width, routing OSRM <code>routed-bike</code> non-tol + filter GPS/hysteresis anti-lonjakan tol, perataan kanan layar Pesanan Selesai, sembunyikan koordinat mentah &amp; nama file bukti bayar), pop-up order masuk instan lintas 4 tab Mitra + ketukan notifikasi langsung ke <code>/mitra/order-incoming</code>, tema gradien Mitra Teal-Emerald vs Pengendara Crimson, redesign <code>MitraCommissionScreen</code> berilustrasi FLORA AI, kanvas responsif <code>390dp</code> lintas perangkat, dan polish motion. Backend <code>v1.6.9</code> live 24/7 di Dokploy Azure dari sumber utama Gitea <code>kai</code> (<code>50ca8b2</code>, <code>297/297</code> PHPUnit lulus), dan APK Mobile <code>v1.6.7+20</code> (<code>71,24 MB</code>) terbit di GitHub Releases.</p>
+<nav class="topbar" aria-label="Navigasi utama">
+  <div class="topbar-inner">
+    <a class="brand-link" href="#top" aria-label="MOGOKIN beranda timeline">
+      <span class="brand-mark" aria-hidden="true">
+        <img class="logo-img logo-light" src="data:image/png;base64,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" alt="" width="28" height="23">
+        <img class="logo-img logo-dark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHQAAABgCAYAAADM3VaqAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAACU5JREFUeAHtnQesFEUcxr+HKJbYUYyosWIDjR07GBONJopiiyUiQuyKXWONorGLRuzGnqixRBGsESUay1Oxm1gIBkgQkab0Mn4fM5u3nO+427vd29nyS77M7t7W++/stP/MACUlJSUlJSUlJWirZydjTFcGG1OrIRqLqOltbW2L4Dl8xm4MNkT0Z5xLzeQzLkEW4IMOoF6jZlDLTDRmUZ9TV1ObwkN4Xz2oW6ivqHkRn3EpNZ16hzoCvsObHG7iYzZ1NDyC93Ma9ZeJj+vgK7y5QSZ+9DbvDw/gfRxKLTTxsoA6GSnSaRrKm1qVwc/UNoifP6meTHOWIiX4fOsz+IbaAvEzhc+2GVKiS5XteyMZY4oe1MVIl0FIxpiiJ1+YLZES1Qy6LZLlQj70mkgBXnctBpcgWXoiJaoZtK7iTBNsTh2OdDidSvqTuCpSogvS4260GMZOlTHPQY5J06BbKqeJ1nIk1Rs5Jk2DCpVzV0ELcNe5FjknbYPuQ+2L1qDy7+7IOWkbVNyOhGHsVCbvJhQAHwy6H//wnZEsfamDUAB8MKhIOm27BskXxbzAF4MOZCxNJPfpznsYCoIvBlVBPKnyoWJ/VxQEXwwqBjM29UCMuDpVr5rsksYng65OXYF4udCdtzD4ZFAxhLFqE8SAsR4SQ1AwfDPoOtSpiIcLqLVRMHwzqLii2aY1Ht8dBYydwkeDboTmjXEK1R0FxEeDiksZyxr6XPI4fbYvRUHx1aByDxmIxjgOtgG9kPhqUHElY1uk+3PObXEXfTKFzwbdgToW0RhAbY8C47NBxdnGdlGoCfdTBcJVKDi+G7Q/dUid+/ZDARqwa+G7QXV/l9faydjOVIVOOwPSMOh0RKM/DbZfjX3kytIf8TAbGSYNgw6nona9O8+5kfwPt/0axMM4ajwyTBoGVQy4D9FQbnevKr/tivictlvuKxw3aaWhd1GzIuyvHOyZVX67CPG4l/xIvYeMk4pB29rapjJ4GdE4jp/XFfrccH1HBqchHm7mfc1Hxkkzl6vca5S0dANqaMU2ua3E4ag9kXoDOSA1gzI26JP7BKKhiobl3RxdeBLiYXgeYqdIvSsEoqWlakk5wy0Phm1qa5Zp1GvICakalLFiMqKnpcczdvaC9UiIg/t5HzOQE3yoKYqalsqYbyEe9xIVoR5GjkjdoA2mpVsjHkby+n8jR/hSl3sjolcJNssC6jHkDC8M6sqlr6O1PMnrTkTO8Km1pZE63kbRdR5CDvHGoC62jERreJfX+x45xLf20NuQfFpqYNPsXOKVQVuUlr5NfYmc4qPHwo2wOdCkuIsvjkFO8c6grvYoqbRUMXMccoyvPkVqL00iLb01MwMVN4iXBnVp6YuIl4mwVYa5xmevP+V440xL7+CLkmTa7AXeGtSlpY8gHqZQz6MA+O6X+wA1Fc0zgi/IHBQArw1KI/zG4BU0x0zqGRQE32OoUFoaxauhkkf4YkxDQfDeoC4tfRqNoRfhQRSILMRQ0WhaOpovxCR4jDFmA412plFb4hhqNhMGdWlp1HKpvPhugyeoywa1J1XZM12jkbbDzlLRdHfILA2Z9jjsePHr1bn/GL4IP8AD3MQF98IO2dOF68sY/gPbqVkjna3uJIN3DWqzuLwrl79Fs5hkJuEJGIQG4bF31nmNxdRuaAAeN9Y0T7+Kc65r7FRj9fA1dS41wq0/TNXtrpq1QQ1V0aC3vNZoY5/wzfapF5kGAam3/41exHDjxFmwvQOG1nNwVjJFy3Fpaa0crz5ntyBlGKuGGTsRoD6p76MjqVCjw1PU8bDTjShSyYFcAzTrviuTCTX1vYtmMJ5+ct29KUc4cyXn/8xU6Uta5/nHmuZ5IrS8LBSONHaUs5VdfzVqKDU5dI66u19mbhxZZXT4gMogXVZllwc9aMAeHFrWy7WQupr3pYxRMPfaAbA9z5U+KkeuuebGuGLWY9znQ4ajqe2oC7iu35WMcJe2zxAF43EMdfenOV/mdXJuGbupZMTEE0OfoZaE1oeEzn8MNcVtH031oq43dmbDRdRNxo11yLCP6ZgOM4jp31BrIArGc4O6e7yImh867yTqQDSJiceg6iUXTGU5puKeF4f2O9htX4WaENo+itrQ/Tak4twybLRBnU0GDOrucyvqYurM4A+I4ZxjTfN84ULNANzbnXcvY2NhGKWpa1JHmxVfTnGnO66bsbMkB8yljoz6UJkwaBKYeAwa0O7OqcqEL6rsU22a6DnU7u74YaHtK42dmSq2ZJBgzIadqD2oxbDFqjBKDytz5dpPvesGuPWPQr+tdGDK0qDJ0u5Cpe3Kma4LO5pL4AqjHK3GiBgTOkaDgHRzYTD1ya+h3/XprjqdZWnQZAm8JDQ+xKPq9k99zeVP3fbXuf4cOlxtFDNHuWKXxnxYy22fFzqnXoCfaNQDOrtgYeYzSYmgilI+TZfTCDKkypXBBH6ncJuaBYNMjmLe+cZWJKiH+ly3ff3QOfV51mgwnc5hXsbQZOnrwk9g5zT/iRqFjqlHZCj1ugvP0KjppCe4MPhk9+rk3L93sq00aML0M7YaUn++Yqcq2SszQDJypXup9tO4Dy+59UNcqE/xDdTAam41pUGTRbnbvvzzlbM9DzaNDKMGbWV8NPBkpVfi4zzud2PHCz7RbVOM1QBZr1a7YGnQZNH/O0ILNILqYmWYf0O/j3cZoO+wYtcPNZ8F3gtKS/u45Vcaqqc2ZcVCHCwNLd9sXAsQwz2ocW676p5PMB2tM6r+03+/httXQ8vODZ1nvKkxp00ZQ5NBMVEZnp/dumLbHVpgDPsKdvRtjQGs3KxyvepNfhTVh78/peKNscWSF6iwAXu746JhyhjaLP3cuVTXHG67/YDaqcb1u1P3hI5bajpie02X1LIcmiwa2CrsmqnMz7c0jIox8kJQlZ7KoapAkOuJJq49Ch0VCnIkUxqqXucaE/i5WhcsDZosu8DW1YbRf36wUy3O5+c36MZRl7N5mYYmCI3xIYNjqD9g/Yr3hq1ImFjlEMXIcC62ap1tNcoYmjA06pv8xKpifg6XFzFs5/ovWLED1TDqY9iRQZ+FrczX4CHtiEhp0BZAQ1YOLyDfIOV2Vdcrf6KRIedquat04/qPaIBqMy3I5bBeD/WozHIDNnpJTM9e8xmNnQlK6avx+f8oKSkpKSkpKckk/wGVycToJhosMQAAAABJRU5ErkJggg==" alt="" width="28" height="23">
+      </span>
+      <span class="brand-wordmark">MOGOKIN<span class="brand-dot">.</span></span>
+      <span class="brand-tag">PBL-202601-07</span>
+    </a>
 
-  <p class="lede">Dua tim, dua orang per modul. <b>Tim 1</b> (Jizdan &amp; Raskha) memegang alur order dan admin; <b>Tim 2</b> (Rangga &amp; Ifa) memegang autentikasi, notifikasi, dan tampilan pendukung. Seluruh koordinasi berjalan penuh lewat Gitea &amp; GitHub Issues, Kanban Projects, Pull Request Review, dan Releases.</p>
+    <ul class="nav-links">
+      <li><a href="#akses-cepat">Akses Cepat</a></li>
+      <li><a href="#porsi-tim">Porsi Tim</a></li>
+      <li><a href="#modul-rpp">7 Modul RPP</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+    </ul>
 
-  <div class="stamp">
-    <span><b>Diperbarui</b> 4 Desember 2026</span>
-    <span><b>Target Beku UAS</b> 7 Desember 2026 (Minggu 15)</span>
-    <span><b>Rilis Resmi <code>main</code></b> BE <code>v1.6.9</code> (<code>50ca8b2</code>) &middot; FE <code>v1.6.7+20</code> (<code>8e9c764</code>)</span>
-    <span><b>Server Live</b> Azure Jakarta 24/7 (<code>v1.6.9</code> HTTPS &middot; Dokploy <code>v0.31.8</code>)</span>
-    <span><b>Progres UAS</b> 98&thinsp;% (Batch 1 v1.6.9 / v1.6.7+20 tuntas, siap Batch 2 dokumen &amp; roleplay UAS)</span>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn icon-only" id="theme-toggle" aria-label="Ganti tema terang atau gelap" title="Ganti tema terang/gelap">
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn print-btn" onclick="window.print()" aria-label="Cetak atau simpan sebagai PDF">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        <span class="print-label">Cetak / PDF</span>
+      </button>
+    </div>
   </div>
-</header>
+</nav>
 
-  <div class="grid2" style="margin-top:0">
-    <div class="card ok">
-      <h3>Backend &amp; Web Admin (<code>v1.6.9</code> Live)</h3>
-      <p><b>Kondisi sekarang:</b> Tag <code>v1.6.9</code> di Gitea <code>kai</code> &amp; GitHub <code>main</code> (<code>50ca8b2</code>) &amp; <code>develop</code> (<code>7cb0ea2</code>), <b>344 commit</b> di <code>main</code>, <b>297/297</b> PHPUnit lulus (<code>2.260</code> asersi), <b>0 Open Issue</b>, <b>0 Open PR</b>, dan live di Dokploy Azure <code>v0.31.8</code>. Tambahan <code>v1.6.8</code>&ndash;<code>v1.6.9</code>: redesign korporat A4 landscape <b>Laporan Transaksi</b> (<code>print.blade.php</code>) dengan kop resmi, 4 kartu KPI, badge metode pembayaran terformat, baris total, blok tanda tangan verifikasi, serta compact 10-kolom <code>Transactions/Index.vue</code> (terverifikasi 0px clipping di 1280px &amp; 1440px).</p>
-    </div>
-    <div class="card ok">
-      <h3>Mobile Flutter (<code>v1.6.7+20</code>)</h3>
-      <p><b>Kondisi sekarang:</b> Tag <code>v1.6.7</code> di Gitea <code>kai</code> &amp; GitHub <code>main</code> (<code>8e9c764</code>) &amp; <code>develop</code> (<code>b1f7702</code>), <b>485 commit</b> di <code>main</code>, <code>flutter analyze</code> <b>0 issue</b>, <b>91 test suite</b>, <b>0 Open Issue</b>, <b>0 Open PR</b>. Tambahan Batch 1 <code>v1.6.7+20</code>: pemisahan foto keluhan awal vs inspeksi montir full-width, routing OSRM <code>routed-bike</code> non-tol + filter akurasi GPS &amp; hysteresis anti-lonjakan tol, pop-up order masuk instan lintas 4 tab Mitra + ketukan notifikasi langsung ke <code>/mitra/order-incoming</code>, tema gradien Mitra Teal-Emerald vs Pengendara Crimson, redesign <code>MitraCommissionScreen</code> berilustrasi FLORA AI, skala kanvas responsif <code>390dp</code> lintas perangkat, dan polish motion; APK rilis <code>71,24 MB</code>.</p>
-    </div>
-    <div class="card ok">
-      <h3>Server Produksi 24/7 &amp; Deliverable PBL</h3>
-      <p><b>Live <code>v1.6.9</code> di Azure Jakarta:</b> Stack Docker Compose (PostgreSQL 16 + PHP 8.4 + Nginx + Supervisor + Let's Encrypt HTTPS, Dokploy <code>v0.31.8</code>) di <code>https://mogokin-api.indonesiacentral.cloudapp.azure.com</code> terhubung ke sumber utama <b>Gitea kampus</b> (<code>kai/mogokin-web-laravel</code>, branch <code>main</code>, commit <code>50ca8b2</code>; GitHub sebagai mirror cadangan), terverifikasi <code>/api</code> HTTP <code>200</code> versi <code>1.6.9</code>, <code>/up</code> HTTP <code>200</code>, Web Admin SPA <code>v1.6.9</code> aktif, <b>cron backup DB harian 02:00 WIB</b> (retensi 14 hari), serta APK rilis <code>v1.6.7+20</code> (<code>71,24 MB</code>, SHA-256 terverifikasi) di GitHub Releases.</p>
-    </div>
+<div class="mobile-jump" aria-label="Pintasan bagian halaman">
+  <div class="mobile-jump-inner">
+    <a href="#akses-cepat">Akses Cepat</a>
+    <a href="#porsi-tim">Porsi Tim</a>
+    <a href="#modul-rpp">7 Modul RPP</a>
+    <a href="#timeline">Timeline</a>
   </div>
+</div>
 
-  <h2><span class="num">01</span>Pembagian Porsi Kodingan</h2>
+<div class="wrap" id="top">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-brand">
+      <span class="hero-logo-box" aria-hidden="true">
+        <img class="logo-img logo-light" src="data:image/png;base64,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" alt="" width="38" height="31">
+        <img class="logo-img logo-dark" src="data:image/png;base64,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" alt="" width="38" height="31">
+      </span>
+      <div>
+        <div class="hero-brand-name">MOGOKIN<span class="brand-dot">.</span> <span class="hero-brand-code">PBL-202601-07</span></div>
+        <div class="hero-brand-sub">Politeknik Negeri Semarang &middot; D3 Teknik Informatika (IK-2B)</div>
+      </div>
+    </div>
+      <span class="live-chip">
+        <span class="live-dot" aria-hidden="true"></span>
+        Azure 24/7 Live &middot; BE v1.6.9 &middot; FE v1.6.7+20
+      </span>
+    </div>
+
+    <h1>Porsi Kerja, Akses Cepat &amp; Timeline UAS</h1>
+
+    <p class="lede"><b>Pembaruan 4 Desember 2026 (Rilis Resmi Batch 1: Backend <code>v1.6.9</code> Live Azure &amp; Mobile <code>v1.6.7+20</code>).</b> Seluruh revisi simulasi lapangan terbaru &amp; evaluasi Pak Suko telah tuntas: redesign korporat A4 landscape <b>Laporan Transaksi</b> Web Admin SPA (<code>/admin/transaksi</code> &amp; <code>/admin/transaksi/print</code>, 0px clipping di 1280px &amp; 1440px), perbaikan 4 bug simulasi Mobile (pemisahan foto keluhan pengendara vs foto inspeksi montir full-width, routing OSRM <code>routed-bike</code> non-tol + filter GPS/hysteresis anti-lonjakan tol, perataan kanan layar Pesanan Selesai, sembunyikan koordinat mentah &amp; nama file bukti bayar), pop-up order masuk instan lintas 4 tab Mitra + ketukan notifikasi langsung ke <code>/mitra/order-incoming</code>, tema gradien Mitra Teal-Emerald vs Pengendara Crimson, redesign <code>MitraCommissionScreen</code> berilustrasi FLORA AI, kanvas responsif <code>390dp</code> lintas perangkat, dan polish motion.</p>
+
+    <p class="lede">Dua tim, dua orang per modul. <b>Tim 1</b> (Jizdan &amp; Raskha) memegang alur order dan admin; <b>Tim 2</b> (Rangga &amp; Ifa) memegang autentikasi, notifikasi, dan tampilan pendukung. Seluruh koordinasi berjalan penuh lewat Gitea &amp; GitHub Issues, Kanban Projects, Pull Request Review, dan Releases.</p>
+
+    <div class="kpi-grid" aria-label="Ringkasan metrik proyek">
+      <div class="kpi-item">
+        <div class="kpi-val accent">98&thinsp;%</div>
+        <div class="kpi-label">Progres Fungsional UAS</div>
+        <div class="kpi-sub">18 penuh &middot; 1 sebagian</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">829</div>
+        <div class="kpi-label">Total Commit <code>main</code></div>
+        <div class="kpi-sub">344 BE &middot; 485 FE</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">297 / 91</div>
+        <div class="kpi-label">Automated Test Suites</div>
+        <div class="kpi-sub">297 PHPUnit &middot; 91 Flutter</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-val">0 / 0</div>
+        <div class="kpi-label">Open Issue &amp; PR</div>
+        <div class="kpi-sub">Sinkron Gitea &amp; GitHub</div>
+      </div>
+    </div>
+
+    <div class="stamp">
+      <span><b>Diperbarui</b> 4 Desember 2026</span>
+      <span><b>Target Beku UAS</b> 7 Desember 2026 (Minggu 15)</span>
+      <span><b>Rilis Resmi <code>main</code></b> BE <code>v1.6.9</code> (<code>50ca8b2</code>) &middot; FE <code>v1.6.7+20</code> (<code>8e9c764</code>)</span>
+      <span><b>Deploy Utama</b> Gitea <code>kai</code> &rarr; Dokploy Azure <code>v0.31.8</code></span>
+    </div>
+  </header>
+
+  <section class="shortcut-section" id="akses-cepat" aria-labelledby="heading-akses-cepat">
+    <h2 id="heading-akses-cepat"><span class="num">00</span>Akses Cepat &amp; Tautan Resmi Proyek</h2>
+    <p class="sub">Pintasan langsung ke seluruh artefak aktif MOGOKIN untuk dosen pembimbing, penguji, dan tim pengembang: aplikasi Android, Web Admin live, desain Figma, folder rekaman simulasi Google Drive, serta repositori Gitea dan GitHub.</p>
+
+    <div class="shortcut-group-label">Demo, Produksi &amp; Desain Utama</div>
+    <div class="shortcut-primary-grid">
+      <a class="shortcut-card is-primary" href="https://github.com/UnnamedPeople-Chin/mogokin-app/releases/download/v1.6.7/mogokin-v1.6.7%2B20-release.apk" target="_blank" rel="noopener noreferrer">
+        <span class="sc-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </span>
+        <span class="sc-body">
+          <span class="sc-title">Unduh APK v1.6.7+20</span>
+          <span class="sc-meta">71,24 MB &middot; Android Release &middot; API Azure</span>
+        </span>
+      </a>
+
+      <a class="shortcut-card" href="https://mogokin-api.indonesiacentral.cloudapp.azure.com/admin/login" target="_blank" rel="noopener noreferrer">
+        <span class="sc-icon is-admin" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18"/>
+            <path d="M9 21V9"/>
+          </svg>
+        </span>
+        <span class="sc-body">
+          <span class="sc-title">Web Admin Portal (Azure)</span>
+          <span class="sc-meta">Live v1.6.9 &middot; SPA Inertia + Vue 3</span>
+        </span>
+      </a>
+
+      <a class="shortcut-card" href="https://www.figma.com/design/O49bK7rqAGgCQ2A5ng9vdm/MOGOKIN?node-id=0-1" target="_blank" rel="noopener noreferrer">
+        <span class="sc-icon is-figma" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/>
+            <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/>
+            <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/>
+            <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/>
+            <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/>
+          </svg>
+        </span>
+        <span class="sc-body">
+          <span class="sc-title">Desain UI/UX Figma</span>
+          <span class="sc-meta">File Resmi MOGOKIN &middot; User &amp; Mitra</span>
+        </span>
+      </a>
+
+      <a class="shortcut-card" href="https://drive.google.com/drive/folders/1RGNTrlo4llruNVqOFL6RPFulBv8BNnAs?usp=drive_link" target="_blank" rel="noopener noreferrer">
+        <span class="sc-icon is-drive" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+        </span>
+        <span class="sc-body">
+          <span class="sc-title">Google Drive Simulasi</span>
+          <span class="sc-meta">Rekaman Video Admin, Mitra &amp; User</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="shortcut-group-label">Repositori, Rilis &amp; Endpoint Live</div>
+    <div class="shortcut-secondary-grid">
+      <a class="shortcut-card" href="https://git.informatikapolines.id/kai/mogokin-web-laravel" target="_blank" rel="noopener noreferrer">
+        <span class="sc-icon is-gitea" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/>
+          </svg>
+        </span>
+        <span class="sc-body">
+          <span class="sc-title">Gitea Backend (Utama)</span>
+          <span class="sc-meta">kai/mogokin-web-laravel &middot; 344 commit</span>
+        </span>
+      </a>
+
+      <a class="shortcut-card" href="https://git.informatikapolines.id/kai/mogokin-mobile-flutter" target="_blank" rel="noopener noreferrer">
+        <span class="sc-icon is-gitea" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+        </span>
+        <span class="sc-body">
+          <span class="sc-title">Gitea Mobile (Utama)</span>
+          <span class="sc-meta">kai/mogokin-mobile-flutter &middot; 485 commit</span>
+        </span>
+      </a>
+
+      <a class="shortcut-card" href="https://github.com/nzrlfrrs/MOGOKIN_backend/releases/tag/v1.6.9" target="_blank" rel="noopener noreferrer">
+        <span class="sc-icon is-github" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+        </span>
+        <span class="sc-body">
+          <span class="sc-title">GitHub Backend v1.6.9</span>
+          <span class="sc-meta">nzrlfrrs/MOGOKIN_backend &middot; Release Notes</span>
+        </span>
+      </a>
+
+      <a class="shortcut-card" href="https://github.com/UnnamedPeople-Chin/mogokin-app/releases/tag/v1.6.7" target="_blank" rel="noopener noreferrer">
+        <span class="sc-icon is-github" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+        </span>
+        <span class="sc-body">
+          <span class="sc-title">GitHub Mobile v1.6.7+20</span>
+          <span class="sc-meta">UnnamedPeople-Chin/mogokin-app &middot; APK</span>
+        </span>
+      </a>
+
+      <a class="shortcut-card" href="https://mogokin-api.indonesiacentral.cloudapp.azure.com/api" target="_blank" rel="noopener noreferrer">
+        <span class="sc-icon is-admin" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </span>
+        <span class="sc-body">
+          <span class="sc-title">Healthcheck API Live</span>
+          <span class="sc-meta">GET /api &middot; JSON HTTP 200 Versi 1.6.9</span>
+        </span>
+      </a>
+
+      <a class="shortcut-card" href="https://unnamedpeople-chin.github.io/mogokin-timeline/" target="_blank" rel="noopener noreferrer">
+        <span class="sc-icon is-drive" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </span>
+        <span class="sc-body">
+          <span class="sc-title">Timeline Publik (Pages)</span>
+          <span class="sc-meta">unnamedpeople-chin.github.io/mogokin-timeline</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="grid3">
+      <div class="card">
+        <div class="card-head">
+          <h3>Backend &amp; Web Admin</h3>
+          <span class="pill p-done">v1.6.9 Live</span>
+        </div>
+        <p>Tag <code>v1.6.9</code> di Gitea <code>kai</code> &amp; GitHub <code>main</code> (<code>50ca8b2</code>) &amp; <code>develop</code> (<code>7cb0ea2</code>), <b>344 commit</b> di <code>main</code>, <b>297/297</b> PHPUnit lulus (<code>2.260</code> asersi), <b>0 Open Issue</b>, <b>0 Open PR</b>. Redesign korporat A4 landscape <b>Laporan Transaksi</b> (<code>/admin/transaksi/print</code>) &amp; tabel 10 kolom compact (0px clipping di 1280px &amp; 1440px).</p>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>Mobile Flutter</h3>
+          <span class="pill p-done">v1.6.7+20</span>
+        </div>
+        <p>Tag <code>v1.6.7</code> di Gitea <code>kai</code> &amp; GitHub <code>main</code> (<code>8e9c764</code>) &amp; <code>develop</code> (<code>b1f7702</code>), <b>485 commit</b> di <code>main</code>, <code>flutter analyze</code> <b>0 issue</b>, <b>91 test suite</b> lulus. Rute OSRM <code>routed-bike</code> non-tol, pop-up order masuk instan lintas 4 tab Mitra, tema gradien Mitra Teal-Emerald, ilustrasi FLORA AI komisi, &amp; kanvas responsif <code>390dp</code>; APK <code>71,24 MB</code>.</p>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>Server Produksi 24/7</h3>
+          <span class="pill p-done">Azure HTTPS</span>
+        </div>
+        <p>Docker Compose (PostgreSQL 16 + PHP 8.4 + Nginx + Supervisor + Let's Encrypt HTTPS, Dokploy <code>v0.31.8</code>) terhubung ke sumber utama <b>Gitea kampus</b> (<code>kai/mogokin-web-laravel</code>, <code>50ca8b2</code>), <code>/api</code> HTTP <code>200</code> versi <code>1.6.9</code>, <b>cron backup DB harian 02:00 WIB</b> (retensi 14 hari), &amp; SHA-256 APK terverifikasi.</p>
+      </div>
+    </div>
+  </section>
+
+  <h2 id="porsi-tim"><span class="num">01</span>Pembagian Porsi Kodingan</h2>
   <p class="sub">Dosen menilai lewat <code>git log</code> dan grafik kontribusi. Hingga rilis resmi 4 Desember 2026 (<code>main</code> Backend <code>v1.6.9</code> &amp; Mobile <code>v1.6.7+20</code>), keempat anggota punya jejak commit dan Pull Request nyata yang merata di <i>kedua</i> repo (<b>344 commit Backend</b> &amp; <b>485 commit Mobile</b>), tanpa PR terbuka.</p>
 
   <div class="callout ask">
     <p><strong>Tukar peran (12&ndash;13 November): jejak commit tiap anggota tersebar di <i>kedua</i> repo.</strong> Porsi semula hanya menempatkan tiap orang di satu repo. Setelah revisi, pekerjaan ditukar dan dibagi menjadi paket commit kecil: <b>Jizdan</b> (paket BJ) dan <b>Ifa</b> (paket BI) mengerjakan <code>mogokin_backend</code>; <b>Raskha</b> (paket MR) dan <b>Rangga</b> (paket MG) mengerjakan <code>mogokin_app</code>. Sejak itu keempat anggota terus bekerja aktif di backend <i>dan</i> mobile hingga rilis <code>v1.6.9</code> / <code>v1.6.7+20</code>:</p>
-    <div class="table-scroll" style="margin-top:10px">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Ringkasan jumlah commit main per anggota di kedua repositori" style="margin-top:10px">
       <table>
         <thead><tr><th>Repo</th><th>Jizdan</th><th>Raskha</th><th>Rangga</th><th>Ifa</th></tr></thead>
         <tbody>
@@ -672,7 +1347,7 @@
     </div>
     <p style="margin:8px 0 0" class="note">Hitungan <code>git shortlog -sne main</code> per repo per 4 Des 2026 (total 344 commit backend &amp; 485 commit mobile). Nama <b>Jizdan</b> menggabungkan commit lokal (<code>Jizdan Yuflikh Rachmat</code>, <code>UnnamedPeople</code>), merge Gitea (<code>Jizdan Yuflikh</code>), &amp; merge GitHub (<code>Alexios Mercer</code>). Nama <b>Raskha</b> tampil sebagai <i>Nazriel Farras Khairiya</i> / <code>nzrlfrrs</code> di dua email (<code>nazrielfrs@</code> dan <code>raskha.33425120@</code>). <b>Ifa</b> tampil di dua akun (<code>faizah27</code> dan <code>faizahmuf</code>) yang merupakan orang yang sama.</p>
   </div>
-  <div class="table-scroll">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Rincian porsi kerja, repositori, dan status keempat anggota tim">
     <table>
       <thead>
         <tr><th>Nama</th><th>Tim</th><th>Repo &amp; PR ter-merge</th><th>Porsi</th><th>Status</th></tr>
@@ -725,8 +1400,7 @@
     </ul>
   </div>
 
-
-  <h2><span class="num">02</span>Progres 7 Modul RPP (Rilis Resmi <code>v1.6.9</code> / <code>v1.6.7+20</code> Live)</h2>
+  <h2 id="modul-rpp"><span class="num">02</span>Progres 7 Modul RPP (<code>v1.6.9</code> / <code>v1.6.7+20</code> Live)</h2>
   <p class="sub">Nomor dan urutan mengikuti tabel <b>Modul Aplikasi (Modules)</b> di <code>RPP MOGOKIN - Final.docx</code> halaman 3. Pada rilis resmi 4 Desember 2026 (Backend <code>v1.6.9</code> live Azure &amp; Mobile <code>v1.6.7+20</code> di <code>main</code>), seluruh fitur roadmap, Audit v1.6.2, rilis <code>v1.6.4</code>, seluruh <b>9 issue temuan simulasi lapangan Batch <code>v1.6.5</code></b>, serta <b>Batch 1 revisi simulasi &amp; polish <code>v1.6.8</code>&ndash;<code>v1.6.9</code> / <code>v1.6.7+20</code></b> telah tuntas penuh dengan <b>0 Open PR</b> dan <b>0 Open Issue</b> di kedua repo. Satu sel (<b>M3 Mobile</b>) tetap berstatus sebagian hingga rekaman akhir roleplay 2 HP UAS (<code>#20</code>) selesai.</p>
 
   <div class="progress">
@@ -756,10 +1430,10 @@
     <div><span class="pill p-na">n/a</span> modulnya memang tidak menyentuh lapisan itu.</div>
   </div>
 
-  <div class="table-scroll">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Matriks progres 7 modul RPP lintas Backend, Mobile, dan Web Admin">
     <table>
       <thead>
-        <tr><th>Modul</th><th>PJ</th><th>Backend</th><th>Mobile</th><th>Admin</th><th>Progress</th><th>Status v1.6.5 &amp; Sisa Menuju UAS</th></tr>
+        <tr><th>Modul</th><th>PJ</th><th>Backend</th><th>Mobile</th><th>Admin</th><th>Progress</th><th>Status v1.6.9 / v1.6.7+20 &amp; Sisa Menuju UAS</th></tr>
       </thead>
       <tbody>
         <tr>
@@ -833,296 +1507,18 @@
     <p><strong>Status Rilis Resmi Backend <code>v1.6.9</code> &amp; Mobile <code>v1.6.7+20</code> (4 Desember): Progres fungsional 98&thinsp;% (18 penuh + 1 sebagian <code>#20</code>).</strong> Seluruh <b>0 Open Issue</b> &amp; <b>0 Open PR</b> di kedua repo (Backend <code>297/297</code> PHPUnit / <code>2.260</code> asersi live 24/7 di Azure Jakarta pada commit <code>50ca8b2</code> via Dokploy <code>v0.31.8</code> dari Gitea <code>kai</code>; Mobile <code>v1.6.7+20</code> pada <code>8e9c764</code>, <code>flutter analyze</code> 0 issue, <code>91</code> test suite, APK <code>71,24 MB</code> SHA-256 terverifikasi di GitHub Releases) telah resmi terpasang &amp; tersinkron 100&thinsp;% antara Gitea <code>kai</code> dan GitHub. Fokus berikutnya adalah Batch 2: 12 Swimlane Activity Diagram + Scenario/Integration Testing, skrip roleplay UAS, dan 4 deliverable PBL.</p>
   </div>
 
-  <h2><span class="num">03</span>Timeline Pengembangan</h2>
-  <p class="sub">Perjalanan pengerjaan proyek dari integrasi API awal, pengujian alur utuh di HP fisik, hingga penuntasan seluruh revisi evaluasi UTS.</p>
+  <div class="timeline-head-row" id="timeline">
+    <h2><span class="num">03</span>Timeline Pengembangan</h2>
+    <button type="button" class="order-toggle" id="timeline-order-toggle" aria-pressed="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 6h13M3 12h9M3 18h5M18 6v12M15 15l3 3 3-3"/>
+      </svg>
+      <span id="timeline-order-label">Urutan: Terbaru Dulu</span>
+    </button>
+  </div>
+  <p class="sub">Perjalanan lengkap proyek dari integrasi API awal (27 Okt), uji HP fisik, evaluasi UTS, migrasi Azure 24/7, hingga penuntasan Batch 1 revisi simulasi lapangan <code>v1.6.9</code> / <code>v1.6.7+20</code> menuju sidang UAS.</p>
 
-  <ol class="days">
-    <li class="key">
-      <span class="when">Selasa, 27 Oktober</span>
-      <span class="what">Integrasi lapisan data alur order mobile ke backend.</span>
-      <ul>
-        <li><b>Layanan Order Selesai:</b> Seluruh fungsi pemesanan di Flutter (buat order, lacak montir, bayar, rating, riwayat) resmi terhubung ke API backend, bukan lagi data tiruan (mock).</li>
-        <li><b>Audit &amp; Pembersihan:</b> Menutup celah DTO dan bug respons API agar aplikasi tidak macet saat data kosong atau jaringan bermasalah.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Rabu, 28 Oktober</span>
-      <span class="what">Integrasi profil dan operasional mitra bengkel ke aplikasi.</span>
-      <ul>
-        <li><b>Endpoint Pengaturan Mitra:</b> Fitur simpan rekening bank, jam operasional 7 hari, sakelar darurat 24 jam, dan ulasan rating selesai di backend dan langsung dihubungkan ke UI Flutter.</li>
-        <li><b>Dashboard Pendapatan:</b> Rekap bagi hasil mitra 90% tampil dinamis sesuai data transaksi riil dari server.</li>
-        <li><b>Uji Alur Simulasi (11 Langkah):</b> Seluruh skenario dari order dibuat, diterima mitra, inspeksi, hingga pembayaran QRIS berhasil diuji otomatis tembus ke server tunnel.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Kamis, 29 Oktober</span>
-      <span class="what">Pengujian alur penuh di HP fisik Redmi Note 9 Pro 100% lolos.</span>
-      <ul>
-        <li><b>Uji Perangkat Fisik Nyata:</b> 11 skenario alur dijalankan langsung di perangkat fisik tanpa mock melawan backend publik via Cloudflare Tunnel.</li>
-        <li><b>Sinkronisasi Sempurna:</b> Transaksi di aplikasi mobile tercatat presisi di dashboard web admin dengan perhitungan bagi hasil 10% platform / 90% mitra tanpa selisih.</li>
-        <li><b>Merge ke Main:</b> Branch alur order resmi di-merge ke branch utama repo dan dipush ke remote penilaian Gitea kampus.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Jumat, 30 Oktober</span>
-      <span class="what">Pembekuan fitur dan penggabungan modul pendukung.</span>
-      <ul>
-        <li><b>Lupa Sandi &amp; UI States:</b> Alur reset sandi terintegrasi, tombol lupa sandi aktif, serta penambahan komponen status kosong (Empty State) dan penanganan galat.</li>
-        <li><b>Verifikasi Integritas:</b> Memastikan seluruh fungsi tetap memanggil API asli dan tidak ada kode lama yang sengaja atau tidak sengaja kembali ke data tiruan.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Sabtu, 31 Oktober</span>
-      <span class="what">Pengujian menyeluruh backend dan finalisasi rilis tahap satu.</span>
-      <ul>
-        <li><b>Test Suite Lulus Penuh:</b> 142/142 skenario uji backend (704 asersi) lolos pengujian database native PostgreSQL.</li>
-        <li><b>Keamanan &amp; Alur Auth:</b> Fitur reset sandi OTP aman (kadaluarsa 10 menit, pencabutan token aktif, dan OTP sekali pakai).</li>
-        <li><b>Tag Rilis:</b> Repo backend resmi ditandai rilis <code>v1.0-uts</code>.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Minggu&ndash;Senin, 1&ndash;2 November</span>
-      <span class="what">Penyempurnaan tampilan antarmuka (UI) pasca-review.</span>
-      <ul>
-        <li><b>Peningkatan UI Mobile:</b> Perbaikan tata letak layar lacak montir, kartu rincian estimasi, dan pembaruan struktur halaman profil pengguna agar lebih ergonomis.</li>
-        <li><b>Koreksi Masalah Layar:</b> Mengembalikan opsi &ldquo;Masalah Lainnya&rdquo; pada detail pesanan dan perbaikan penanganan sesi login.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Rabu, 4 November</span>
-      <span class="what">Integrasi layanan notifikasi dan arsip tampilan.</span>
-      <ul>
-        <li><b>Layanan FCM (Firebase Cloud Messaging):</b> Arsitektur pengirim notifikasi selesai di backend beserta pusat riwayat notifikasi di dashboard admin.</li>
-        <li><b>Dokumentasi UI:</b> Pengambilan 121 tangkapan layar tampilan antarmuka lengkap untuk keperluan laporan dan presentasi.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Kamis, 5 November</span>
-      <span class="what">Daftar bengkel dinamis dan sinkronisasi data riwayat.</span>
-      <ul>
-        <li><b>Daftar Bengkel Real-time:</b> Layar pemilihan bengkel mengambil data mitra aktif langsung dari backend, dilengkapi indikator muat dan penanganan saat bengkel kosong.</li>
-        <li><b>Kelengkapan Riwayat Pesanan:</b> Kartu riwayat order pengendara menampilkan rincian jenis servis dan status pembayaran lunas yang sinkron dengan backend.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Jumat, 6 November</span>
-      <span class="what">Modul manajemen pengguna di web admin.</span>
-      <ul>
-        <li><b>Kelola Pengguna Admin:</b> Admin dapat memfilter pengguna berdasarkan peran (pengendara, mitra, admin), mencari data, dan mengaktifkan/menonaktifkan akun.</li>
-        <li><b>Verifikasi Database:</b> Penyelarasan role sistem di seluruh controller, blade template, dan database. 164 tes backend lolos.</li>
-      </ul>
-    </li>
-
-    <li>
-      <span class="when">Sabtu&ndash;Minggu, 7&ndash;8 November</span>
-      <span class="what">Peta rute jalan raya asli (OSRM) dan evaluasi pra-UTS.</span>
-      <ul>
-        <li><b>Rute Jalan Raya Nyata:</b> Jalur lacak montir menggunakan rute jalan OSRM (mengikuti belokan jalan, bukan garis lurus melayang), animasi motor montir, dan stepper progres 4 tahap.</li>
-        <li><b>Inventarisasi Progres:</b> Menetapkan capaian fungsional realistis 84% dengan mencatat bug non-kritis yang akan disempurnakan pada tahap UAS.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Revisi UTS Selesai (Tag <code>vUTS-final</code>)</span>
-      <span class="what">Penyelesaian seluruh poin evaluasi dan masukan dosen penguji.</span>
-      <ul>
-        <li><b>Pemilihan Montir Manual:</b> Pengguna dapat memilih bengkel/montir yang diinginkan langsung dari daftar, tidak lagi dipilihkan otomatis oleh sistem.</li>
-        <li><b>Simulasi Penerimaan Mitra:</b> Mitra memiliki opsi menerima atau menolak pesanan darurat lengkap dengan dialog alasan penolakan.</li>
-        <li><b>Suspend Pengguna dengan Catatan:</b> Penonaktifan akun oleh admin mewajibkan pengisian alasan suspend yang tercatat di database beserta nama admin pemroses.</li>
-        <li><b>Perbaikan Zona Waktu:</b> Penyeragaman tipe waktu pembayaran dan status sehingga jam transaksi di riwayat aplikasi tepat waktu lokal (WIB).</li>
-        <li><b>Uji Alur di HP Fisik:</b> Simulasi alur penuh dua order uji di HP Redmi Note 9 Pro sukses dari pemesanan hingga rating bintang 5.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Tukar Peran &amp; Penutupan Revisi (12&ndash;13 November)</span>
-      <span class="what">Pemerataan jejak kontribusi tim dan pemolesan pengalaman pengguna.</span>
-      <ul>
-        <li><b>Distribusi Commit Merata:</b> Anggota bertukar repo pengerjaan lewat branch fitur terpisah, sehingga seluruh anggota tim memiliki riwayat commit nyata di backend maupun mobile.</li>
-        <li><b>Penyederhanaan Model Bisnis:</b> Fitur penarikan saldo dompet dihapus total dari backend dan mobile sesuai kesepakatan model bisnis direct-payment.</li>
-        <li><b>Peta Radar Asli &amp; Bottom Sheet:</b> Radar order mitra memakai peta OpenStreetMap asli; panel informasi bawah dapat ditarik naik-turun (draggable) tanpa mengganggu geseran peta.</li>
-        <li><b>Layar Tunggu Halus:</b> Menambahkan layar splash/loading saat aplikasi memeriksa sesi login agar tidak terjadi kedip ke layar login.</li>
-        <li><b>Dokumen Demo Dosen:</b> Menyusun panduan simulasi 2 HP dan dokumen arsitektur sistem lengkap untuk materi tanya jawab dengan dosen.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Penyelesaian Revisi Pasca-UTS (14 November)</span>
-      <span class="what">Penyelesaian menyeluruh 10 catatan evaluasi dosen &amp; tim di web admin, API, dan aplikasi mobile.</span>
-      <ul>
-        <li><b>Web Admin (Jizdan):</b> Duplikasi menu navigasi dibersihkan, akun Administrator dipisahkan ke modul kelola tersendiri (memperbaiki galat 404 &amp; kerapian tombol aksi), dan informasi suspend kini menampilkan alasan, nama admin penindak, serta waktu WIB lengkap.</li>
-        <li><b>Backend &amp; SLA (Rangga):</b> Standarisasi HTTP Status Code <code>401 Unauthorized</code> pada middleware dan auth API (masukan Pak Suko), serta penyesuaian SLA verifikasi berkas mitra menjadi 7 hari realistis dengan mekanisme auto-reject kedaluwarsa.</li>
-        <li><b>Antarmuka &amp; Aksi Mobile (Ifa):</b> Bentuk stepper pada layar order selesai diseragamkan bulat (circle), sisa komponen dompet/penarikan saldo dibersihkan total, tombol Pusat Bantuan langsung meluncurkan tautan <code>wa.me</code> dan panggilan <code>tel:</code>, serta penambahan indikator badge merah pada ikon Pesan di navigasi bawah.</li>
-        <li><b>Radar &amp; Alur Inspeksi Mitra (Raskha):</b> Akses radar dikunci saat mitra berstatus luring, status awal radar disetel mode standby/scanning (tidak langsung memunculkan pesanan masuk), dan perbaikan serialisasi form inspeksi on-site saat mengunggah foto bukti.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Penyempurnaan Akhir Tim (16 November)</span>
-      <span class="what">Pemolesan konsistensi UI, UX auth, dan otomatisasi alur pesanan oleh seluruh anggota tim.</span>
-      <ul>
-        <li><b>Backend &amp; Auth (Rangga):</b> Menambahkan placeholder interaktif dan tombol toggle mata <i>show/hide password</i> pada portal login web admin (<code>/admin/login</code>), dilengkapi unit test interaksi formulir.</li>
-        <li><b>Komponen Stepper Reusable (Ifa):</b> Membangun widget bersama <code>OrderStepper</code> dengan bentuk 100% bulat lingkaran (<code>BoxShape.circle</code>) dan margin aman di 4 layar (<i>Menuju Lokasi</i>, <i>Inspeksi</i>, <i>Pembayaran</i>, dan <i>Order Selesai</i>).</li>
-        <li><b>Kontak CS, Badge, &amp; Login Mitra (Rangga):</b> Memperbaiki skema URL WhatsApp (<code>https://wa.me/6281229680104</code>), dialer telepon CS resmi, badge angka notifikasi unread pada tab Pesan navbar, serta toggle kata sandi login mitra.</li>
-        <li><b>Alur Order &amp; Ulasan (Raskha):</b> Tombol terima order langsung mengalihkan navigasi ke layar peta rute mitra, ongkos datang form inspeksi disetel otomatis sistem (Rp 5.000 / read-only), dan penambahan tombol submit ulasan eksplisit di layar rating pengendara.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Stabilitas Skala Teks &amp; Uji E2E 360 dp (16&ndash;19 November)</span>
-      <span class="what">Penguncian skala font lintas perangkat, audit kunci portrait, dan uji alur lengkap di emulator 360 dp.</span>
-      <ul>
-        <li><b>Kunci Skala Teks 0.81 (<code>214e033</code>):</b> Menyamakan faktor skala teks di root <code>MediaQuery</code> agar tampilan tetap konsisten antara Redmi, Infinix, dan emulator meski setelan font sistem diubah.</li>
-        <li><b>Uji E2E Emulator MuMuPlayerGlobal (19 Nov):</b> Menguji alur penuh (login pengendara, buat order, pelacakan OSRM, inspeksi, pembayaran QRIS split 10%/90%, hingga ulasan &amp; garansi) melawan backend Laravel + Ngrok serta membagi 3 temuan bug visual layar <code>360 dp</code> ke Rangga dan Ifa.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Deployment Dokploy, Perbaikan 360 dp &amp; Fitur M3/M5/M7 (20 November)</span>
-      <span class="what">Kesiapan deploy backend PostgreSQL di Dokploy, verifikasi emulator 360 dp, penggabungan fitur chat 2 arah, export admin, live GPS, dan rilis APK terbaru.</span>
-      <ul>
-        <li><b>Docker Compose Dokploy Backend (<code>6daf8e8</code>):</b> Menyiapkan <code>Dockerfile</code> (<code>php:8.4-fpm-alpine</code>, ekstensi <code>sodium</code>, build Vite 8), <code>docker-compose.yml</code> (PostgreSQL 16 + <code>expose: "80"</code>), <code>docker/nginx.conf</code>, <code>docker/supervisord.conf</code>, <code>docker/entrypoint.sh</code> (LF murni + perbaikan symlink <code>public/storage</code>), dan <code>$middleware-&gt;trustProxies(at: '*')</code> di <code>bootstrap/app.php</code>. Lulus uji stack lokal (21 migrasi, aset Vite, proxy HTTPS, akses <code>/storage</code>, dan <code>db:seed --force</code>).</li>
-        <li><b>PR #10 Rangga &amp; PR #11 Ifa + Verifikasi Emulator 360 dp (<code>d963bd3</code>):</b> Rangga (<code>1e7d29f</code>) menambahkan <code>floatingAction</code> dengan <code>Flexible(child: panel)</code> pada <code>DraggableBottomSheet</code> di 4 layar peta + ringkas status <code>'Pemeriksaan Selesai'</code>; Ifa (<code>95c69b1</code>) membungkus nomor invoice dengan <code>FittedBox</code> satu baris. Keduanya lulus uji E2E &amp; regresi visual MuMuPlayerGlobal (360&times;640 dp) hingga pembayaran QRIS split 10%/90% dan garansi.</li>
-        <li><b>API Chat 2 Arah &amp; Export Transaksi Admin (<code>e3dee03</code>):</b> Rangga (<code>7e01e26</code>) menambahkan tabel <code>order_messages</code>, <code>MessageController</code> (<code>GET /api/messages</code>, <code>GET/POST /api/service-requests/{id}/messages</code> dengan otorisasi <code>403</code> &amp; auto <code>read_at</code>), serta <code>MessageApiTest</code>; Ifa (<code>8eee74a</code>) menambahkan <code>exportCsv</code> (<code>fputcsv</code> + UTF-8 BOM + <code>$query-&gt;cursor()</code> + proteksi formula injection), halaman cetak <code>print.blade.php</code>, grid summary responsif, dan <code>AdminTransactionExportTest</code> (total backend <b>178/178 test lulus, 872 asersi</b>).</li>
-        <li><b>PR #12 Raskha &amp; PR #13 Ifa Mobile (<code>619d6f4</code>):</b> Raskha (<code>4d2c32d</code>) mengaktifkan live GPS tracking mitra ke <code>PATCH /api/mitra/status</code>, pemotongan polyline OSRM (<code>RouteSim.remainingFromPoint</code>) dengan reset state per order, serta launcher telepon <code>tel:</code> &amp; navigasi Google Maps; Ifa (<code>c3bfd8f</code>) menyambungkan <code>ChatListScreen</code> &amp; <code>ChatDetailScreen</code> ke API chat dengan polling 4 detik tanpa kedip pesan mock.</li>
-        <li><b>Rilis Mobile &amp; APK (<code>619d6f4</code>):</b> Menggabungkan <code>develop</code> (<code>30e6866</code>) ke <code>kai/main</code> (<code>619d6f4</code>) dengan <code>flutter analyze</code> 0 issue, lalu membangun ulang <code>mogokin-app-release.apk</code> (58,0 MB, MD5 <code>a0b1b787</code>).</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Evaluasi Arsitektur Pak Suko, Optimasi Asset &amp; Polish UI/UX (22&ndash;23 November)</span>
-      <span class="what">Standarisasi REST API &amp; idempotensi transaksi, kebijakan aset vs network image, micro-interactions UI/UX, penyatuan rute admin &amp; email OTP HTML, serta layout drawer responsif Web Admin.</span>
-      <ul>
-        <li><b>Backend PR #9 Rangga (<code>51a61c1</code> &rarr; <code>a37aa15</code>):</b> Menghapus alias duplikat <code>forgot-password</code>/<code>reset-password</code> dengan pengelompokan rute <code>auth</code> &amp; <code>mitra</code> (37 endpoint API), menstandarkan HTTP status code (<code>201 Created</code> pembayaran, <code>409 Conflict</code> duplikat bayar/ulasan, middleware <code>ValidateJsonPayload</code> + handler <code>400 Bad Request</code> JSON), dan membungkus transaksi/kode order dalam <code>DB::transaction</code> + <code>lockForUpdate()</code> anti race-condition.</li>
-        <li><b>Mobile PR #14 Ifa + Fixup (<code>e39ae7b</code>, <code>c6b1a8d</code> &rarr; <code>e7b0bf0</code>):</b> Menjalankan kebijakan aset lokal vs network image: mengompres <code>illustration_hero.png</code> dari 483,3 KB menjadi 48,9 KB, menghapus PNG statis tidak terpakai, memuat foto kendala di <code>InspectionScreen</code> &amp; <code>MitraInspectionScreen</code> via <code>Image.network(AppConfig.fileUrl(...))</code> (placeholder 84&nbsp;px fallback), menyetel default badge unread <code>0</code>, dan menambah 4 widget test inspeksi.</li>
-        <li><b>Backend PR #10 Rangga (<code>3e84302</code> &rarr; <code>e602d9c</code>):</b> Menambahkan CSS micro-interactions pada kartu metrik, tombol, paginasi, baris tabel, transisi konten/alert, fokus keyboard, dan cakupan penuh <code>@media (prefers-reduced-motion: reduce)</code> di Web Admin tanpa library JS berat agar peta Leaflet tetap aman.</li>
-        <li><b>Mobile PR #15 Ifa (<code>4c115d4</code> &rarr; <code>5f486ec</code>):</b> Menambahkan animasi ringan &amp; <code>HapticFeedback</code> native Flutter pada <code>AppButton</code>, bottom navigation pengendara/mitra, <code>OrderStepper</code>, dan <code>AnimatedSwitcher</code> di <code>HomeScreen</code> &amp; <code>PaymentScreen</code> (+2 widget test baru; 14/14 test di 4 suite lulus, <code>flutter analyze</code> 0 issue).</li>
-        <li><b>Backend PR #11 Ifa &amp; PR #12 Rangga + Fixup Tech Lead (<code>ce98a7f</code>, <code>ddd6ebd</code>, <code>399cd72</code> &rarr; <code>6732284</code>):</b> Ifa menyatukan rute duplikat <code>PATCH /admin/users/{id}/toggle</code> ke <code>admin.users.toggle-status</code> dan memindahkan email reset sandi dari <code>Mail::raw</code> ke template HTML <code>OtpVerificationMail</code> (<code>Plus Jakarta Sans</code>, TTL 10 menit); Rangga membuat drawer responsif Web Admin (<code>&le; 1024 px</code>) dengan backdrop blur, hamburger/close, tombol <code>Escape</code>, serta grid metrik adaptif; ditambah fixup fallback redirect &amp; kelas <code>.metrics-grid</code> hingga <b>180/180 test PHP 8.4 lulus (884 asersi)</b> dan seluruh PR Gitea ditutup bersih (<code>0 Open</code> di kedua repo).</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Fondasi SPA Inertia Vue 3, Manajemen Proyek Gitea &amp; Deploy Produksi Azure 24/7 (23&ndash;24 November)</span>
-      <span class="what">Migrasi awal Web Admin ke SPA modern, aktivasi penuh Issues/Kanban/Releases Gitea, serta server produksi 24/7 di VPS Azure Jakarta.</span>
-      <ul>
-        <li><b>Mobile PR #16 Raskha (<code>73137ce</code> &rarr; <code>ac89281</code>):</b> Menyeragamkan latar scaffold, header alur mitra, serta menyinkronkan jarak live GPS (<code>flutter analyze</code> 0 issue, 32/32 test lulus; Release <code>v1.1.0</code>).</li>
-        <li><b>Fondasi Web Admin SPA Fase 1 (<code>7c9a356</code> &rarr; <code>3264379</code>):</b> Memasang <code>inertiajs/inertia-laravel v3</code>, <code>Vue 3.5</code>, <code>@inertiajs/vue3</code>, dan <code>Leaflet</code>; membangun layout bersama <code>AdminLayout.vue</code> (mixed-mode transisi SPA/Blade), komponen reusable (<code>MetricCard</code>, <code>StatusPill</code>, <code>Pagination</code>), serta pilot migrasi modul Administrator (<b>181/181 PHPUnit lulus</b>, Release <code>v1.1-spa-foundation</code>).</li>
-        <li><b>Tata Kelola Gitea Penuh:</b> Mengaktifkan Labels, Milestones (Minggu 14 &amp; Minggu 15), papan Kanban Projects (<code>#4</code> Backend &amp; <code>#5</code> Mobile), dan alur PR Review + Approve/Merge langsung di Gitea UI.</li>
-        <li><b>Server Produksi Azure Jakarta + Dokploy HTTPS:</b> Menyediakan VM <i>Azure for Students</i> (Indonesia Central / Jakarta, Ubuntu 24.04, Docker + Dokploy v0.31.4 + Traefik SSL Let's Encrypt) pada <code>https://mogokin-api.indonesiacentral.cloudapp.azure.com</code>, sehingga seluruh tim dan HP demo kini berbagi satu basis data PostgreSQL 16 produksi 24/7.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">100&thinsp;% Web Admin SPA, Hardening Uji Lapangan 2 HP &amp; Rilis Resmi <code>v1.2.0</code> (24 November)</span>
-      <span class="what">Penuntasan seluruh modul SPA Vue 3, perbaikan bug hasil simulasi 2 HP nyata, sinkronisasi Semantic Versioning, dan publikasi APK resmi di Gitea Releases.</span>
-      <ul>
-        <li><b>Preset Suspend, Rating Mitra &amp; Bugfix Akun (PR #19, #20, #21 Backend; PR #21, #23 Mobile):</b> Ifa menambahkan 6 preset alasan suspend + catatan wajib <i>Lainnya</i> dan rata-rata rating mitra (PR #19 Backend) serta persistensi toggle bukti transfer (PR #21 Mobile); Rangga memperbaiki validasi <code>phone</code> nullable (PR #20 Backend), healthcheck Docker <code>/up</code> + <code>scripts/backup.sh</code> + <code>docs/DEPLOY.md</code> Azure/Dokploy (PR #21 Backend), serta reset state kendaraan otomatis untuk akun baru saat login/register/logout (PR #23 Mobile).</li>
-        <li><b>100&thinsp;% Web Admin SPA Vue 3 (PR #22 Ifa, PR #23 Raskha, PR #24 Rangga):</b> Seluruh sisa modul Web Admin dimigrasi penuh ke Inertia + Vue 3 tanpa konflik: <i>Data Pengguna &amp; Notifikasi</i> (Ifa), <i>Data Bengkel, Verifikasi &amp; Transaksi</i> (Raskha), serta <i>Ringkasan/Overview + Peta Leaflet &amp; Detail Pesanan + Audit Trail</i> (Rangga). Terverifikasi live di Azure dengan <code>0</code> full reload dan <code>0</code> console error (<b>185/185 PHPUnit lulus</b>).</li>
-        <li><b>Hardening Live GPS &amp; Audit Uji Lapangan 2 HP (PR #22 &amp; #25 Mobile; Backend <code>60f4922</code>):</b> Raskha mengaktifkan <i>foreground service</i> GPS 4 detik + <code>ACCESS_BACKGROUND_LOCATION</code> + <code>RUNBOOK_SIMULASI_JALAN.md</code> + default URL Azure 24/7 (PR #22). Hasil uji 2 HP fisik (Redmi Note 9 Pro + Infinix X690B) memicu perbaikan tuntas: penambahan <code>POST /api/service-requests/{id}/cancel</code>, auto-cancel order <code>mencari_montir</code> duplikat, filter penolakan per mitra + TTL radar 60 menit (<b>190/190 PHPUnit lulus, 1.272 asersi</b>), serta integrasi dialog Batalkan Pesanan + <code>dismissedOrderIds</code> persisten + refresh GPS radar di Mobile (PR #25 Raskha).</li>
-        <li><b>Rilis Resmi <code>v1.2.0</code> &amp; <code>CHANGELOG.md</code> (PR #26 Ifa Backend, PR #27 Rangga Mobile):</b> Menyeragamkan Semantic Versioning <code>v1.2.0</code> (Backend <code>routes/api.php</code> &amp; <code>AdminLayout.vue</code>) dan <code>1.2.0+3</code> (Mobile <code>pubspec.yaml</code>, <code>AppConfig</code>, layar akun pengendara/mitra), menerbitkan <code>CHANGELOG.md</code> format <i>Keep a Changelog</i>, serta memublikasikan <b>Gitea Releases <code>v1.2.0</code></b> lengkap dengan unduhan resmi <code>mogokin-app-v1.2.0.apk</code> (20,62 MB, MD5 <code>a7da1ea4</code>).</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Audit Keamanan, Hardening End-to-End, Polish UI/UX &amp; Rilis Resmi <code>v1.3.0</code> (25 November)</span>
-      <span class="what">Penuntasan penuh 15 temuan audit bug &amp; pengujian lapangan lintas Backend dan Mobile, deploy produksi Azure <code>v1.3.0</code>, dan rilis APK <code>v1.3.0+4</code>.</span>
-      <ul>
-        <li><b>Backend Hardening, Security &amp; UX Admin (PR #28, #33, #34, #35, #36, #40, #41):</b> Rangga menuntaskan audit SPA zero-reload (<code>#27</code>), sanitasi DOM popup Leaflet &amp; XML SVG fallback + validasi MIME kendaraan + rate-limit reset OTP (<code>#29</code>), proteksi hapus admin/transaksi + pencabutan token Sanctum &amp; status offline saat suspend + middleware <code>active</code> (<code>#30</code>), penyeragaman timezone WIB + guard query param/route ID + akurasi metrik (<code>#32</code>), perbaikan permanen izin <code>/var/lib/nginx/tmp</code> container Azure + batas foto inspeksi 5&nbsp;MB (<code>#38</code>), serta pemindahan menu Administrator ke dropdown profil <i>Admin MOGOKIN</i> di topbar &amp; bump <code>v1.3.0</code> (<code>#39</code>). Raskha memperketat otorisasi decline/accept/nearby mitra, <code>DB::transaction</code> + <code>lockForUpdate</code> status/inspeksi, fix loop auto-reject verifikasi ulang, dan dukungan <code>POST /api/profile</code> (<code>#31</code>). Total <b>213/213 PHPUnit lulus (1.498 asersi)</b>, Kanban Backend <b>14/14 Done</b>.</li>
-        <li><b>Mobile Polish UI, Alur Bengkel, Auth, Upload &amp; Pop-up Mitra (PR #30, #31, #36, #37, #38, #39, #42, #43):</b> Ifa memoles Beranda pengendara dengan sapaan dinamis, reverse-geocoding Nominatim + tombol refresh GPS, tombol radar pulse, avatar inisial navbar, &amp; transisi halus (<code>#29</code>), memperbaiki gagal 422 tambah kendaraan berfoto &amp; upload foto profil multipart (<code>#32</code>), serta memperkuat lifecycle auth/OTP/logout/role guard (<code>#34</code>). Raskha memisahkan detail sheet bengkel tanpa auto-select, guard bengkel tutup, sync status dibatalkan 5 detik di mitra (<code>#28</code>), memperbaiki deadlock status tiba + subtotal live + cleanup GPS (<code>#33</code>), polling tracking &amp; label riwayat (<code>#35</code>), serta membatasi tombol <i>Bayar Sekarang</i> khusus status <code>menunggu_pembayaran</code> &amp; guard order aktif lama (<code>#40</code>). Rangga mem-backup fitur pop-up panggilan order masuk (polling 5 detik saat Mitra Online) + bump <code>1.3.0+4</code> (<code>#41</code>). Total <code>flutter analyze</code> <b>0 issue</b> &amp; <b>137 test lulus</b>, Kanban Mobile <b>13/14 Done</b>.</li>
-        <li><b>Rilis Resmi <code>v1.3.0</code> &amp; Deploy Live Azure:</b> Backend <code>v1.3.0</code> (<code>cbc61fd</code>) live di Azure Jakarta (deploy Dokploy 22 dtk, <code>0</code> error) dan dirilis di Gitea Releases; Mobile <code>v1.3.0</code> (<code>bf70945</code>) dirilis lengkap dengan unduhan resmi <code>mogokin-app-v1.3.0.apk</code> (20,68 MB, <code>arm64</code>, MD5 <code>131cdee6</code>).</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Multi-Device, Tagihan Komisi 10%, Bukti Bayar, Audit Trail, Bengkel Pilihan &amp; Rilis Resmi <code>v1.4.0</code> (26 November)</span>
-      <span class="what">Penuntasan penuh 20+ issue fitur bisnis, ilustrasi editorial, audit keamanan alur end-to-end, sinkronisasi Figma, deploy Azure <code>v1.4.0</code>, dan rilis APK <code>v1.4.0+5</code> (0 open coding issues).</span>
-      <ul>
-        <li><b>Backend Bisnis, Audit &amp; Hardening Keamanan (PR #54, #57, #58, #59, #60, #61, #68, #69 + #43, #47, #48, #49, #63, #66):</b> Rangga menambahkan login Multi-Device FIFO 3 perangkat + API notifikasi mitra (PR #54), fix deadlock bayar 409 + upload bukti bayar &amp; konfirmasi montir (PR #58), sinyal penolakan semua mitra (PR #59), serta prioritas bengkel pilihan <code>preferred_mitra_id</code> 45 dtk + fallback broadcast (PR #69). Raskha menambahkan ilustrasi Login Admin (PR #57), <i>Audit Trail</i> <code>/admin/aktivitas</code> (PR #60), skema <i>Tagihan Fee Platform 10% Bulanan</i> <code>/admin/komisi</code> (PR #61), serta guard login mitra overdue + verifikasi Online + chat order aktif (PR #68). Jizdan menuntaskan polish Web Admin SPA (peta SOS darurat real-time + Refresh Peta, badge verifikasi, toast stack, modal suspend, label status log; #43, #47, #48, #49) serta guard anti double active order &amp; blokir pembatalan mitra saat <code>menunggu_pembayaran</code> (#63, #66). Total <b>236/236 PHPUnit lulus (1.781 asersi)</b>, <b>32/32 Issue Backend Closed</b>.</li>
-        <li><b>Mobile Polish, Komisi 10%, Bukti Bayar &amp; Sinkron Bengkel Pilihan (PR #55, #59, #61&ndash;#70):</b> Rangga menyamakan Dashboard Mitra + lonceng notifikasi + multi-device sync (PR #55), Login Mitra + audit placeholder (PR #59), anti-loop 409 + upload bukti bayar &amp; konfirmasi montir (PR #64), layar penolakan/timeout pencarian (PR #65), fix pencarian bengkel + bocor chat mock + reset Back (PR #66), dan sinkron <code>preferred_mitra_id</code> (PR #69). Raskha memperbaiki skala layar sempit &amp; cache Beranda (PR #61), filter Pendapatan 90%/10% + Jam Operasional &amp; FAQ Mitra (PR #62), 5 ilustrasi editorial MOGOKIN (PR #63), auto-offline logout + hapus double pop-up + copywriting (PR #67), kartu &amp; layar Tagihan Komisi <code>/mitra/commissions</code> (PR #68), serta bump <code>1.4.0+5</code> (PR #70). Total <code>flutter analyze</code> <b>0 issue</b> &amp; <b>167+ test lulus</b>, <b>28/29 Issue Mobile Closed</b> (<code>0 Open Coding Issues</code>).</li>
-        <li><b>Sinkronisasi Figma &amp; Rilis Resmi <code>v1.4.0</code> Live Azure:</b> Seluruh 3 halaman desain Figma (<i>User</i>, <i>Mitra</i>, <i>Dashboard admin</i>) diselaraskan dengan UI &amp; ilustrasi terbaru. Backend <code>v1.4.0</code> (<code>e9ab61d</code>) live 24/7 di Azure Jakarta (5 migrasi baru lulus otomatis di Batch <code>[2]</code>); Mobile <code>v1.4.0+5</code> (<code>44e50fe</code>) dirilis di Gitea Releases lengkap dengan unduhan resmi <code>mogokin-app-v1.4.0.apk</code> (21,06 MB, <code>arm64</code>, MD5 <code>72bf57d4</code>).</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Rilis Patch <code>v1.4.1</code>, Cron Backup DB Azure &amp; Penataan Kanban Final (27 November)</span>
-      <span class="what">Pemolesan detail riwayat pesanan &amp; chat baca-saja, aktivasi backup PostgreSQL otomatis harian di Azure, pembersihan data uji, dan sinkronisasi papan Kanban kedua repo.</span>
-      <ul>
-        <li><b>Patch UX &amp; API (PR #71 Backend; PR #71, #73, #75 Mobile):</b> Rangga menambahkan <code>service_request_id</code> &amp; ringkasan pelanggan/kendaraan pada <code>GET /api/mitra/earnings</code> (PR #71 Backend), kartu riwayat <code>Order &rarr; Riwayat</code> Mitra dapat diklik membuka detail pesanan lengkap (PR #73 Mobile), serta meratakan kolom kanan <code>Detail Pesanan</code> user (PR #75 Mobile). Raskha menambahkan kartu ringkasan pesanan &amp; banner mode baca-saja pada chat order selesai/dibatalkan (stop polling 4 dtk, selaras Backend #67) serta memperbaiki arah teks FAQ garansi (PR #71 Mobile).</li>
-        <li><b>Operasional Server Azure &amp; Kebersihan DB:</b> Hardening <code>scripts/backup.sh</code> untuk eksekusi cron non-interaktif + deteksi container otomatis, mengaktifkan jadwal <b>cron backup harian 02:00 WIB</b> (retensi 14 hari, terverifikasi <code>gzip -t</code> valid), membersihkan 12 order batal uji lama, dan men-generate 2 tagihan komisi periode <code>2026-11</code> siap demo.</li>
-        <li><b>Rilis <code>v1.4.1</code> &amp; Sinkron Kanban:</b> Backend <code>v1.4.1</code> (<code>4f747c6</code>, PHPUnit 236/236) live di Azure; Mobile <code>v1.4.1</code> (<code>b29450f</code>) dirilis bersama <code>mogokin-app-v1.4.1.apk</code> (21,06 MB, <code>arm64</code>, MD5 <code>0f2781c3</code>) di Gitea Releases &amp; mirror HTTPS Azure. Papan Kanban kedua repo tersinkron bersih (Backend <b>16/16 Done</b>, Mobile <b>18/19 Done</b>).</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Audit Keamanan Lanjutan, Guard Order &amp; Rilis <code>v1.4.2</code> (27 November)</span>
-      <span class="what">Penutupan 8 temuan audit lanjutan di Backend &amp; Mobile seputar keamanan foto, deadlock login komisi overdue, detail rekening Transfer Bank, dan layout 360 dp.</span>
-      <ul>
-        <li><b>Backend Hardening (PR #77&ndash;#80 Jizdan):</b> Perbaikan CSS/pagination/audit log Web Admin (<code>#72</code>), security photo guards &amp; otorisasi decline/verify mitra (<code>#73</code>), flag overdue lock tanpa memblokir login + normalisasi lowercase email + Carbon <code>!Y-m</code> + WIB (<code>#74</code>), serta penyertaan detail rekening mitra pada respons <code>service-requests</code> &amp; pembersihan foto orphan (<code>#75</code>).</li>
-        <li><b>Mobile Hardening (PR #81&ndash;#84 Jizdan):</b> Memperbaiki deadlock login mitra overdue, rute chat mitra, &amp; race condition <code>OnlineToggle</code> (<code>#76</code>), menambahkan guard order aktif pengguna serta menghapus fallback koordinat mock Semarang (<code>#77</code>), menampilkan detail rekening mitra pada metode Transfer Bank + redirect order lunas + <code>AppConfig.fileUrl</code> (<code>#78</code>), serta merapikan <code>MitraDetailRow</code>, status bar terang, &amp; overflow 360 dp (<code>#79</code>). Rilis resmi <code>v1.4.2</code> / <code>v1.4.2+6</code>.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">QRIS Statis Bengkel, Audit Menyeluruh Mobile, Rilis <code>v1.4.3</code> &amp; Desain <code>v1.5.0</code> (28&ndash;29 November)</span>
-      <span class="what">Penambahan fitur QRIS statis bengkel end-to-end, penuntasan 7 PR audit menyeluruh Mobile &amp; 2 PR Backend, deploy Azure <code>v1.4.3</code>, serta perancangan Figma + FLORA AI untuk <code>v1.5.0</code>.</span>
-      <ul>
-        <li><b>Backend <code>v1.4.3</code> (PR #82 &amp; #83 Rangga):</b> Validasi jam operasional <code>close &gt; open</code> pada <code>PUT /api/mitra/operating-hours</code> (<code>#81</code>) dan fitur QRIS statis bengkel <code>POST/DELETE /api/mitra/qris</code> + migrasi <code>users.qris_image</code> (<code>#76</code>). Ditutup bersih di Milestone #17 (2/2) dan dideploy live ke Azure Jakarta.</li>
-        <li><b>Mobile <code>v1.4.3+7</code> (PR #91, #92, #96 Raskha; PR #93, #94, #95, #99 Rangga):</b> Raskha merapikan <code>MitraDocuments</code> &amp; validasi pengaturan (<code>#82</code>), <code>WaitingPayment</code>/<code>MitraOrder</code> 360 dp + menu komisi (<code>#83</code>), dan fitur unggah/zoom/tampil QRIS statis bengkel (<code>#80</code>). Rangga memperbaiki kontras disabled <code>AppButton</code> &amp; status bar reaktif (<code>#85</code>), melengkapi CRUD kendaraan + <code>EditProfileScreen</code> + <code>InputFormatterPlat</code> (<code>#87</code>), memperbaiki chat polling race + badge unread <code>BottomNav</code> + UX riwayat (<code>#88</code>), serta memoles <code>ProblemDetail</code>, <code>RatingScreen</code> SnackBar, <code>HelpCenter</code>, &amp; dialog konfirmasi logout (<code>#86</code>). Ditutup di Milestone #16 (7/7), APK <code>mogokin-v1.4.3+7-release.apk</code> terpasang di Infinix &amp; Redmi.</li>
-        <li><b>Desain &amp; Aset <code>v1.5.0 Live Order Progress Notification</code> (Jizdan):</b> Merancang Spec Board v2 lengkap di Figma (Section <code>623:689</code>, WCAG AA <code>0</code> low-contrast) bersama 7 ilustrasi transparan FLORA AI (<code>256&times;256</code> RGBA untuk <code>drawable-nodpi</code>) dan memublikasikan design handoff ke Issue <code>#84</code> (Backend) serta <code>#97</code>&ndash;<code>#98</code> (Mobile).</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Hotfix Integritas Data, Polish UI Mitra &amp; Rilis Resmi <code>v1.4.4</code> (30 November)</span>
-      <span class="what">Perbaikan temuan kritis pasca-uji perangkat fisik Redmi Note 9 Pro &amp; Infinix X690B, pembersihan order demo basi di DB Azure, deploy <code>v1.4.4</code> live, &amp; APK <code>v1.4.4+8</code>.</span>
-      <ul>
-        <li><b>Proteksi Integritas Data Backend (PR #86 Raskha, Closes <code>#85</code>):</b> Menambahkan guard <code>409 Conflict</code> di <code>VehicleController::destroy()</code> agar penghapusan motor yang pernah dipakai transaksi tidak menghapus permanen riwayat order/pembayaran via <code>cascadeOnDelete()</code>, plus <code>DB::transaction</code> auto-promote <code>is_primary</code> ke kendaraan lain beserta <code>VehicleDeleteGuardTest</code>.</li>
-        <li><b>Guard Pembayaran &amp; Polish UI/Cache Mitra (PR #102 &amp; #103 Raskha, Closes <code>#100</code>, <code>#101</code>):</b> Menyembunyikan kotak unggah bukti &amp; menonaktifkan tombol <i>Konfirmasi Bayar</i> di <code>PaymentScreen</code> saat bengkel belum mengunggah QRIS atau belum mengisi nomor rekening (<code>#100</code>); merapikan simetri penuh <code>OrderStepper</code>, kartu aktif <code>MitraOrderScreen</code>, cache instan <code>cachedMitraCommission</code> di <code>AppStateProvider</code> (format tanggal Indonesia tanpa pop-in telat), serta tata letak baru <code>MitraCommissionScreen</code> nol-overflow di 360 dp (<code>#101</code>).</li>
-        <li><b>Deploy Azure <code>v1.4.4</code> &amp; Rilis APK <code>v1.4.4+8</code>:</b> Membersihkan 3 order demo basi di database produksi Azure (<code>0</code> order nyangkut), men-deploy Backend <code>v1.4.4</code> (<code>dab3823</code>, <code>GET /api</code> terverifikasi <code>1.4.4</code>), serta merilis Mobile <code>v1.4.4+8</code> (<code>c14724f</code>) beserta APK resmi <code>mogokin-v1.4.4+8-release.apk</code> di Gitea Releases.</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Rilis Resmi Backend <code>v1.5.0</code> Live Azure &amp; Mobile <code>v1.5.1+10</code> (30 Nov &ndash; 1 Des)</span>
-      <span class="what">Penuntasan penuh roadmap <code>v1.5.0</code>, crop foto terpusat <code>image_cropper</code>, pengawasan lokasi real-time, promosi <code>develop &rarr; main</code> di kedua repo, &amp; redeploy produksi Dokploy Azure.</span>
-      <ul>
-        <li><b>Live Order Progress Notification &amp; Alur Presisi (PR #98 BE; PR #115&ndash;#121 FE Jizdan):</b> Mengimplementasikan payload FCM <i>data-only</i> <code>order_status_progress</code> di <code>ServiceStatusLogObserver</code> serta notifikasi progres real-time Android ala Alfagift (<i>foreground</i> + isolat <i>background/terminated</i> via plugin lokal <code>mogokin_live_notification</code> &amp; 7 ilustrasi FLORA AI). Ditambah <code>LocationPickerScreen</code> drag-pin presisi, <code>WorkshopScanScreen</code> radar bengkel otomatis pasca pengaduan, animasi <i>Sakuga VFX</i> <code>OnlineToggle</code> + heartbeat GPS 30 detik (<code>#125</code>), kartu kendaraan utama ringkas, serta polling status bengkel 15 detik.</li>
-        <li><b>Paket Penutup UAS Ifa (5 Backend PR #101&ndash;#105 &amp; 2 Mobile PR #128&ndash;#129):</b> Menghilangkan koma desimal pada nominal Web Admin (<code>#87</code>), memberlakukan batas ulasan maksimal 24 jam via API &amp; <code>HistoryDetailScreen</code> (<code>#88</code>/<code>#108</code>), mengunci waktu simulasi <code>AdminOverviewTest</code> agar lulus di semua jam (<code>#92</code>), merapikan responsivitas tab dokumen <code>Verifications/Show.vue</code> (<code>#93</code>), menambah refresh manual/otomatis seluruh tabel Web Admin (<code>#94</code>), serta menstandarkan biaya panggilan <code>Rp10.000</code> di seluruh aplikasi (<code>#110</code>).</li>
-        <li><b>Sinkron Avatar, Edit Profil Bengkel &amp; <code>image_cropper</code> (PR #126, #130 Raskha; PR #127 Rangga):</b> Raskha menyinkronkan avatar foto profil real-time pada Bottom Navbar User &amp; Mitra (<code>#122</code>) lalu menambahkan crop &amp; penyesuaian foto terpusat via <code>image_cropper</code> (preset bulat 1:1 &amp; standar) di <code>AppImagePicker</code> + 5 layar upload foto (<code>#123</code>); Rangga mendesain ulang <code>MitraEditProfileScreen</code> dengan header navy &amp; avatar bulat seragam standar User (<code>#124</code>).</li>
-        <li><b>Peta Web Admin, Tab Pendapatan Mitra, Wiring Foto &amp; Deploy Live (Backend <code>c5bed27</code> <code>v1.5.0</code>; Mobile <code>84f673a</code> <code>v1.5.1+10</code> Jizdan):</b> Memfilter montir approved pada peta sebaran Web Admin + <code>fitBounds</code> + polling 15 detik; mendesain ulang <b>Tab Pendapatan Mitra</b> selaras DNA Dashboard + pintasan Komisi 10%; memasang <code>CircularNetworkAvatar</code> pada daftar bengkel, lacak montir, dan navigasi; melengkapi panduan step-by-step &amp; naskah video promosi di <code>Project-MOGOKIN/docs/</code>; serta mempromosikan penuh kedua repo ke <code>main</code> dan me-redeploy Backend <code>v1.5.0</code> via Dokploy Azure (<code>274/274</code> PHPUnit, <code>/api</code> versi <code>1.5.0</code> live).</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Hardening OTP &amp; Rilis Resmi Backend <code>v1.6.0</code> + Mobile <code>v1.6.0+13</code> (1&ndash;2 Desember)</span>
-      <span class="what">Pembaruan Dokploy <code>v0.31.7</code>, polish Auth/OTP/User/Mitra menyeluruh via Gitea Issues &amp; PRs, logo 74 bank resmi, ilustrasi FLORA Seedream 5.5, deploy Azure <code>v1.6.0</code>, &amp; rilis APK <code>v1.6.0+13</code>.</span>
-      <ul>
-        <li><b>Backend Hardening, Dokploy <code>v0.31.7</code> &amp; Rilis <code>v1.6.0</code> (<code>1df4727</code> / deploy <code>4c01d20</code> Jizdan):</b> Memperbaiki penjagaan <code>remember_token</code> admin antar-sesi (<code>v1.5.1</code>) serta fallback HTTP <code>503</code> + batas timeout SMTP 15 detik pada OTP (<code>#106</code>, <code>v1.5.2</code>); memperbarui server Dokploy ke <code>v0.31.7</code>; serta merilis Backend <code>v1.6.0</code> via PR <code>#108</code> (<code>#107</code> bukti bayar opsional, sinkronisasi lokasi/status montir, &amp; eager-load <code>statusLogs</code> riwayat), PR <code>#110</code> (<code>#109</code> komponen <code>AdminSelect.vue</code>, pembaruan grafik <code>Overview.vue</code>, &amp; preset <code>config/suspend.php</code>), dan PR <code>#114</code>&ndash;<code>#115</code> (README + 4 screenshot produksi <code>v1.6.0</code>). Total <b>278/278 PHPUnit (2.099 asersi)</b> lulus dan live di Azure Jakarta.</li>
-        <li><b>Auth, Logout Sheet &amp; Polish Mobile <code>v1.5.2</code>&ndash;<code>v1.5.3+12</code> (Rangga &amp; Jizdan):</b> Menyatukan alignment kartu kendaraan <code>HomeScreen</code> (PR <code>#134</code>), meredesain modal konfirmasi Keluar menjadi <code>LogoutConfirmationSheet</code> dengan ilustrasi 16:9 (PR <code>#135</code>), dan menyeragamkan seluruh layar Auth/OTP/Lupa Sandi dengan ilustrasi kombinasi 2-langkah (PR <code>#136</code>).</li>
-        <li><b>Mobile <code>v1.6.0+13</code> via Issues &amp; PRs (<code>2b89523</code> / APK <code>5e48c7d</code> Jizdan):</b> Menyelaraskan <b>Live Order Progress Notification</b> Android ke desain Figma + <code>res/raw/keep.xml</code> pelindung R8 (<code>#137</code> / PR <code>#138</code>); menambahkan katalog &amp; <b>logo resmi 74 bank Indonesia</b>, fondasi transisi layar GoRouter (Cupertino, Spring, SharedAxis, Morph), skeleton adaptif, <code>showPhotoZoomDialog</code> terklip rapi, dan 2 ilustrasi baru FLORA AI Seedream 5.5 (<code>#139</code> / PR <code>#140</code>); menyempurnakan <b>OTP 6-kotak + animasi Terverifikasi &amp; Aman</b> + polish layar Mitra (<code>#141</code> / PR <code>#142</code>); menuntaskan audit UX tab Pengendara, timeline instan Detail Riwayat tanpa pop-in telat, dan tombol <i>Butuh Bantuan Lagi? Ke Beranda</i> keluar dari <code>OpenContainer</code> (<code>#143</code> / PR <code>#144</code>); serta memublikasikan APK produksi <code>v1.6.0+13</code> (<code>arm64-v8a</code>, <code>30,02 MB</code>) ke Gitea &amp; GitHub Releases plus README 6 screenshot terbaru (<code>#147</code> / PR <code>#148</code>&ndash;<code>#149</code>).</li>
-      </ul>
-    </li>
-
-    <li class="key">
-      <span class="when">Audit v1.6.2, Rute Jalan Raya OSRM &amp; Rilis Resmi Backend <code>v1.6.3</code> Live Azure + Mobile <code>v1.6.3+16</code> (2&ndash;3 Desember)</span>
-      <span class="what">Seluruh 9 issue batch Audit v1.6.2 + 5 PR UX/OSRM/security + 2 PR test regresi dituntaskan merata oleh keempat anggota tim dan dirilis ke produksi <code>v1.6.3</code> / <code>v1.6.3+16</code>.</span>
-      <ul>
-        <li><b>Stabilisasi <code>v1.6.1</code> &amp; <code>v1.6.2+15</code> (2&ndash;3 Des Pagi):</b> Penambahan fitur Edit Ulasan 24 jam (<code>PUT /api/service-requests/{id}/review</code>), indikator badge <i>unread chat</i> dua arah, komponen modal animasi <code>AdminConfirmModal.vue</code>, redesign profil detail pengguna <code>Users/Show.vue</code>, filter radius 15 km pada fallback <code>all_mitras_declined</code> (BE PR <code>#125</code>), observer FCM <code>afterCommit</code> (BE PR <code>#126</code>), validasi dialog Suspend (BE PR <code>#123</code>), peta SOS + metrik aktif Overview (BE PR <code>#124</code>), serta <code>PopScope</code> 4 layar Mitra (FE PR <code>#168</code>).</li>
-        <li><b>Penuntasan Penuh Audit v1.6.2 &amp; Peningkatan UX/Map (Raskha, Rangga, Ifa, Jizdan):</b>
-          <br>&bull; <b>Backend:</b> Perbaikan <code>z-index</code> <code>AdminSelect.vue</code> di dalam modal + sidebar desktop collapsible (<code>#129</code> / PR <code>#130</code>); blokir mitra overdue komisi <code>403</code> + <code>unread_messages_count</code> endpoint <code>active()</code> (<code>#131</code> / PR <code>#135</code> Raskha); cleanup file bukti komisi lama + ekstensi MIME + rollback DB (<code>#132</code> / PR <code>#134</code> Rangga); penyeragaman modal Tolak &amp; Preview Bukti Setor di <code>Commissions/Index.vue</code> (<code>#133</code> / PR <code>#137</code> Ifa); peta Overview full-width + slide-over sidebar drawer (<code>#136</code> / PR <code>#138</code> Rangga); serta filter mitra overdue publik, <code>reorder</code> <code>statusLogs</code> DESC, &amp; eliminasi N+1 review (PR <code>#139</code> &amp; <code>#141</code> Raskha).
-          <br>&bull; <b>Mobile:</b> Badge unread chat &amp; auto-refresh di <code>WaitingPaymentScreen</code> &amp; <code>MitraOrderScreen</code> (<code>#171</code> / PR <code>#179</code> Raskha); auto-pilih metode bayar tersedia di <code>PaymentScreen</code> (<code>#172</code> / PR <code>#184</code> Ifa); status &amp; banner dibatalkan di <code>InspectionScreen</code> (<code>#173</code> / PR <code>#183</code> Ifa); penyederhanaan mode Edit Ulasan di <code>RatingScreen</code> (<code>#174</code> / PR <code>#182</code> Ifa); sinkron status order berkala di <code>ChatDetailScreen</code> (<code>#175</code> / PR <code>#177</code> Rangga); guard double-submit dokumen Mitra (<code>#176</code> / PR <code>#178</code> Rangga); polish kartu Bengkel Siaga Terdekat di <code>HomeScreen</code> (<code>#180</code> / PR <code>#185</code> Rangga); pemilihan rute jalan raya OSRM tercepat &amp; terefisien + mirror FOSSGIS (<code>#181</code> / PR <code>#187</code> Rangga); dan auto-stop polling radar saat 403 komisi (PR <code>#186</code> &amp; <code>#189</code> Raskha).</li>
-        <li><b>Deploy Produksi &amp; Publikasi Rilis <code>v1.6.3</code> / <code>v1.6.3+16</code>:</b> Backend <code>v1.6.3</code> (<code>4a7f7d5</code>, <code>289/289</code> PHPUnit pada tag &amp; <code>291/291</code> di <code>develop</code>) live di Dokploy Azure Jakarta (<code>/api</code> terverifikasi versi <code>1.6.3</code>); Mobile <code>v1.6.3+16</code> (<code>6de0a58</code>, <code>flutter analyze</code> 0 issue, <code>82</code> suite test, APK <code>69,46 MB</code>) terbit di GitHub &amp; Gitea Releases.</li>
-      </ul>
-    </li>
-
+  <ol class="days" id="timeline-list">
     <li class="key">
       <span class="when">Rilis <code>v1.6.4</code>, Migrasi CI ke GitHub &amp; Penuntasan 9 Temuan Simulasi Lapangan &rarr; Rilis Resmi <code>v1.6.5</code> / <code>v1.6.5+18</code> (3&ndash;4 Desember)</span>
       <span class="what">Pasca-uji coba simulasi lapangan perdana &amp; gangguan <code>HTTP 530</code> pada server Gitea kampus, tim beralih kolaborasi penuh via GitHub, merilis <code>v1.6.4</code>, lalu menuntaskan seluruh 9 issue temuan simulasi dan merilis <code>v1.6.5</code> / <code>v1.6.5+18</code> ke produksi.</span>
@@ -1142,40 +1538,384 @@
           <br>&bull; <b>Mobile Flutter <code>v1.6.7+20</code> (<code>8e9c764</code>, 4 anggota):</b> Perbaikan 4 bug simulasi (pemisahan foto keluhan pengendara vs inspeksi montir full-width, routing OSRM <code>routed-bike</code> non-tol + filter akurasi GPS <code>&gt;40m</code> &amp; hysteresis anti-lonjakan Tol Tembalang, perataan kanan <code>OrderCompleteScreen</code>, sembunyikan koordinat mentah &amp; nama file bukti bayar), pop-up order masuk instan lintas 4 tab Mitra setiap 3 detik + ketukan notifikasi langsung ke <code>/mitra/order-incoming</code>, tema gradien Mitra Teal-Emerald vs Pengendara Crimson, redesign <code>MitraCommissionScreen</code> berilustrasi FLORA AI, kanvas responsif <code>390dp</code> lintas perangkat, dan polish motion (<code>flutter analyze</code> 0 issue, <code>91</code> test suite lulus, APK <code>71,24 MB</code> terbit di GitHub Releases &amp; tersinkron ke Gitea <code>kai</code>).</li>
       </ul>
     </li>
+
+    <li class="key">
+      <span class="when">Audit v1.6.2, Rute Jalan Raya OSRM &amp; Rilis Resmi Backend <code>v1.6.3</code> Live Azure + Mobile <code>v1.6.3+16</code> (2&ndash;3 Desember)</span>
+      <span class="what">Seluruh 9 issue batch Audit v1.6.2 + 5 PR UX/OSRM/security + 2 PR test regresi dituntaskan merata oleh keempat anggota tim dan dirilis ke produksi <code>v1.6.3</code> / <code>v1.6.3+16</code>.</span>
+      <ul>
+        <li><b>Stabilisasi <code>v1.6.1</code> &amp; <code>v1.6.2+15</code> (2&ndash;3 Des Pagi):</b> Penambahan fitur Edit Ulasan 24 jam (<code>PUT /api/service-requests/{id}/review</code>), indikator badge <i>unread chat</i> dua arah, komponen modal animasi <code>AdminConfirmModal.vue</code>, redesign profil detail pengguna <code>Users/Show.vue</code>, filter radius 15 km pada fallback <code>all_mitras_declined</code> (BE PR <code>#125</code>), observer FCM <code>afterCommit</code> (BE PR <code>#126</code>), validasi dialog Suspend (BE PR <code>#123</code>), peta SOS + metrik aktif Overview (BE PR <code>#124</code>), serta <code>PopScope</code> 4 layar Mitra (FE PR <code>#168</code>).</li>
+        <li><b>Penuntasan Penuh Audit v1.6.2 &amp; Peningkatan UX/Map (Raskha, Rangga, Ifa, Jizdan):</b>
+          <br>&bull; <b>Backend:</b> Perbaikan <code>z-index</code> <code>AdminSelect.vue</code> di dalam modal + sidebar desktop collapsible (<code>#129</code> / PR <code>#130</code>); blokir mitra overdue komisi <code>403</code> + <code>unread_messages_count</code> endpoint <code>active()</code> (<code>#131</code> / PR <code>#135</code> Raskha); cleanup file bukti komisi lama + ekstensi MIME + rollback DB (<code>#132</code> / PR <code>#134</code> Rangga); penyeragaman modal Tolak &amp; Preview Bukti Setor di <code>Commissions/Index.vue</code> (<code>#133</code> / PR <code>#137</code> Ifa); peta Overview full-width + slide-over sidebar drawer (<code>#136</code> / PR <code>#138</code> Rangga); serta filter mitra overdue publik, <code>reorder</code> <code>statusLogs</code> DESC, &amp; eliminasi N+1 review (PR <code>#139</code> &amp; <code>#141</code> Raskha).
+          <br>&bull; <b>Mobile:</b> Badge unread chat &amp; auto-refresh di <code>WaitingPaymentScreen</code> &amp; <code>MitraOrderScreen</code> (<code>#171</code> / PR <code>#179</code> Raskha); auto-pilih metode bayar tersedia di <code>PaymentScreen</code> (<code>#172</code> / PR <code>#184</code> Ifa); status &amp; banner dibatalkan di <code>InspectionScreen</code> (<code>#173</code> / PR <code>#183</code> Ifa); penyederhanaan mode Edit Ulasan di <code>RatingScreen</code> (<code>#174</code> / PR <code>#182</code> Ifa); sinkron status order berkala di <code>ChatDetailScreen</code> (<code>#175</code> / PR <code>#177</code> Rangga); guard double-submit dokumen Mitra (<code>#176</code> / PR <code>#178</code> Rangga); polish kartu Bengkel Siaga Terdekat di <code>HomeScreen</code> (<code>#180</code> / PR <code>#185</code> Rangga); pemilihan rute jalan raya OSRM tercepat &amp; terefisien + mirror FOSSGIS (<code>#181</code> / PR <code>#187</code> Rangga); dan auto-stop polling radar saat 403 komisi (PR <code>#186</code> &amp; <code>#189</code> Raskha).</li>
+        <li><b>Deploy Produksi &amp; Publikasi Rilis <code>v1.6.3</code> / <code>v1.6.3+16</code>:</b> Backend <code>v1.6.3</code> (<code>4a7f7d5</code>, <code>289/289</code> PHPUnit pada tag &amp; <code>291/291</code> di <code>develop</code>) live di Dokploy Azure Jakarta (<code>/api</code> terverifikasi versi <code>1.6.3</code>); Mobile <code>v1.6.3+16</code> (<code>6de0a58</code>, <code>flutter analyze</code> 0 issue, <code>82</code> suite test, APK <code>69,46 MB</code>) terbit di GitHub &amp; Gitea Releases.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Hardening OTP &amp; Rilis Resmi Backend <code>v1.6.0</code> + Mobile <code>v1.6.0+13</code> (1&ndash;2 Desember)</span>
+      <span class="what">Pembaruan Dokploy <code>v0.31.7</code>, polish Auth/OTP/User/Mitra menyeluruh via Gitea Issues &amp; PRs, logo 74 bank resmi, ilustrasi FLORA Seedream 5.5, deploy Azure <code>v1.6.0</code>, &amp; rilis APK <code>v1.6.0+13</code>.</span>
+      <ul>
+        <li><b>Backend Hardening, Dokploy <code>v0.31.7</code> &amp; Rilis <code>v1.6.0</code> (<code>1df4727</code> / deploy <code>4c01d20</code> Jizdan):</b> Memperbaiki penjagaan <code>remember_token</code> admin antar-sesi (<code>v1.5.1</code>) serta fallback HTTP <code>503</code> + batas timeout SMTP 15 detik pada OTP (<code>#106</code>, <code>v1.5.2</code>); memperbarui server Dokploy ke <code>v0.31.7</code>; serta merilis Backend <code>v1.6.0</code> via PR <code>#108</code> (<code>#107</code> bukti bayar opsional, sinkronisasi lokasi/status montir, &amp; eager-load <code>statusLogs</code> riwayat), PR <code>#110</code> (<code>#109</code> komponen <code>AdminSelect.vue</code>, pembaruan grafik <code>Overview.vue</code>, &amp; preset <code>config/suspend.php</code>), dan PR <code>#114</code>&ndash;<code>#115</code> (README + 4 screenshot produksi <code>v1.6.0</code>). Total <b>278/278 PHPUnit (2.099 asersi)</b> lulus dan live di Azure Jakarta.</li>
+        <li><b>Auth, Logout Sheet &amp; Polish Mobile <code>v1.5.2</code>&ndash;<code>v1.5.3+12</code> (Rangga &amp; Jizdan):</b> Menyatukan alignment kartu kendaraan <code>HomeScreen</code> (PR <code>#134</code>), meredesain modal konfirmasi Keluar menjadi <code>LogoutConfirmationSheet</code> dengan ilustrasi 16:9 (PR <code>#135</code>), dan menyeragamkan seluruh layar Auth/OTP/Lupa Sandi dengan ilustrasi kombinasi 2-langkah (PR <code>#136</code>).</li>
+        <li><b>Mobile <code>v1.6.0+13</code> via Issues &amp; PRs (<code>2b89523</code> / APK <code>5e48c7d</code> Jizdan):</b> Menyelaraskan <b>Live Order Progress Notification</b> Android ke desain Figma + <code>res/raw/keep.xml</code> pelindung R8 (<code>#137</code> / PR <code>#138</code>); menambahkan katalog &amp; <b>logo resmi 74 bank Indonesia</b>, fondasi transisi layar GoRouter (Cupertino, Spring, SharedAxis, Morph), skeleton adaptif, <code>showPhotoZoomDialog</code> terklip rapi, dan 2 ilustrasi baru FLORA AI Seedream 5.5 (<code>#139</code> / PR <code>#140</code>); menyempurnakan <b>OTP 6-kotak + animasi Terverifikasi &amp; Aman</b> + polish layar Mitra (<code>#141</code> / PR <code>#142</code>); menuntaskan audit UX tab Pengendara, timeline instan Detail Riwayat tanpa pop-in telat, dan tombol <i>Butuh Bantuan Lagi? Ke Beranda</i> keluar dari <code>OpenContainer</code> (<code>#143</code> / PR <code>#144</code>); serta memublikasikan APK produksi <code>v1.6.0+13</code> (<code>arm64-v8a</code>, <code>30,02 MB</code>) ke Gitea &amp; GitHub Releases plus README 6 screenshot terbaru (<code>#147</code> / PR <code>#148</code>&ndash;<code>#149</code>).</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Rilis Resmi Backend <code>v1.5.0</code> Live Azure &amp; Mobile <code>v1.5.1+10</code> (30 Nov &ndash; 1 Des)</span>
+      <span class="what">Penuntasan penuh roadmap <code>v1.5.0</code>, crop foto terpusat <code>image_cropper</code>, pengawasan lokasi real-time, promosi <code>develop &rarr; main</code> di kedua repo, &amp; redeploy produksi Dokploy Azure.</span>
+      <ul>
+        <li><b>Live Order Progress Notification &amp; Alur Presisi (PR #98 BE; PR #115&ndash;#121 FE Jizdan):</b> Mengimplementasikan payload FCM <i>data-only</i> <code>order_status_progress</code> di <code>ServiceStatusLogObserver</code> serta notifikasi progres real-time Android ala Alfagift (<i>foreground</i> + isolat <i>background/terminated</i> via plugin lokal <code>mogokin_live_notification</code> &amp; 7 ilustrasi FLORA AI). Ditambah <code>LocationPickerScreen</code> drag-pin presisi, <code>WorkshopScanScreen</code> radar bengkel otomatis pasca pengaduan, animasi <i>Sakuga VFX</i> <code>OnlineToggle</code> + heartbeat GPS 30 detik (<code>#125</code>), kartu kendaraan utama ringkas, serta polling status bengkel 15 detik.</li>
+        <li><b>Paket Penutup UAS Ifa (5 Backend PR #101&ndash;#105 &amp; 2 Mobile PR #128&ndash;#129):</b> Menghilangkan koma desimal pada nominal Web Admin (<code>#87</code>), memberlakukan batas ulasan maksimal 24 jam via API &amp; <code>HistoryDetailScreen</code> (<code>#88</code>/<code>#108</code>), mengunci waktu simulasi <code>AdminOverviewTest</code> agar lulus di semua jam (<code>#92</code>), merapikan responsivitas tab dokumen <code>Verifications/Show.vue</code> (<code>#93</code>), menambah refresh manual/otomatis seluruh tabel Web Admin (<code>#94</code>), serta menstandarkan biaya panggilan <code>Rp10.000</code> di seluruh aplikasi (<code>#110</code>).</li>
+        <li><b>Sinkron Avatar, Edit Profil Bengkel &amp; <code>image_cropper</code> (PR #126, #130 Raskha; PR #127 Rangga):</b> Raskha menyinkronkan avatar foto profil real-time pada Bottom Navbar User &amp; Mitra (<code>#122</code>) lalu menambahkan crop &amp; penyesuaian foto terpusat via <code>image_cropper</code> (preset bulat 1:1 &amp; standar) di <code>AppImagePicker</code> + 5 layar upload foto (<code>#123</code>); Rangga mendesain ulang <code>MitraEditProfileScreen</code> dengan header navy &amp; avatar bulat seragam standar User (<code>#124</code>).</li>
+        <li><b>Peta Web Admin, Tab Pendapatan Mitra, Wiring Foto &amp; Deploy Live (Backend <code>c5bed27</code> <code>v1.5.0</code>; Mobile <code>84f673a</code> <code>v1.5.1+10</code> Jizdan):</b> Memfilter montir approved pada peta sebaran Web Admin + <code>fitBounds</code> + polling 15 detik; mendesain ulang <b>Tab Pendapatan Mitra</b> selaras DNA Dashboard + pintasan Komisi 10%; memasang <code>CircularNetworkAvatar</code> pada daftar bengkel, lacak montir, dan navigasi; melengkapi panduan step-by-step &amp; naskah video promosi di <code>Project-MOGOKIN/docs/</code>; serta mempromosikan penuh kedua repo ke <code>main</code> dan me-redeploy Backend <code>v1.5.0</code> via Dokploy Azure (<code>274/274</code> PHPUnit, <code>/api</code> versi <code>1.5.0</code> live).</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Hotfix Integritas Data, Polish UI Mitra &amp; Rilis Resmi <code>v1.4.4</code> (30 November)</span>
+      <span class="what">Perbaikan temuan kritis pasca-uji perangkat fisik Redmi Note 9 Pro &amp; Infinix X690B, pembersihan order demo basi di DB Azure, deploy <code>v1.4.4</code> live, &amp; APK <code>v1.4.4+8</code>.</span>
+      <ul>
+        <li><b>Proteksi Integritas Data Backend (PR #86 Raskha, Closes <code>#85</code>):</b> Menambahkan guard <code>409 Conflict</code> di <code>VehicleController::destroy()</code> agar penghapusan motor yang pernah dipakai transaksi tidak menghapus permanen riwayat order/pembayaran via <code>cascadeOnDelete()</code>, plus <code>DB::transaction</code> auto-promote <code>is_primary</code> ke kendaraan lain beserta <code>VehicleDeleteGuardTest</code>.</li>
+        <li><b>Guard Pembayaran &amp; Polish UI/Cache Mitra (PR #102 &amp; #103 Raskha, Closes <code>#100</code>, <code>#101</code>):</b> Menyembunyikan kotak unggah bukti &amp; menonaktifkan tombol <i>Konfirmasi Bayar</i> di <code>PaymentScreen</code> saat bengkel belum mengunggah QRIS atau belum mengisi nomor rekening (<code>#100</code>); merapikan simetri penuh <code>OrderStepper</code>, kartu aktif <code>MitraOrderScreen</code>, cache instan <code>cachedMitraCommission</code> di <code>AppStateProvider</code> (format tanggal Indonesia tanpa pop-in telat), serta tata letak baru <code>MitraCommissionScreen</code> nol-overflow di 360 dp (<code>#101</code>).</li>
+        <li><b>Deploy Azure <code>v1.4.4</code> &amp; Rilis APK <code>v1.4.4+8</code>:</b> Membersihkan 3 order demo basi di database produksi Azure (<code>0</code> order nyangkut), men-deploy Backend <code>v1.4.4</code> (<code>dab3823</code>, <code>GET /api</code> terverifikasi <code>1.4.4</code>), serta merilis Mobile <code>v1.4.4+8</code> (<code>c14724f</code>) beserta APK resmi <code>mogokin-v1.4.4+8-release.apk</code> di Gitea Releases.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">QRIS Statis Bengkel, Audit Menyeluruh Mobile, Rilis <code>v1.4.3</code> &amp; Desain <code>v1.5.0</code> (28&ndash;29 November)</span>
+      <span class="what">Penambahan fitur QRIS statis bengkel end-to-end, penuntasan 7 PR audit menyeluruh Mobile &amp; 2 PR Backend, deploy Azure <code>v1.4.3</code>, serta perancangan Figma + FLORA AI untuk <code>v1.5.0</code>.</span>
+      <ul>
+        <li><b>Backend <code>v1.4.3</code> (PR #82 &amp; #83 Rangga):</b> Validasi jam operasional <code>close &gt; open</code> pada <code>PUT /api/mitra/operating-hours</code> (<code>#81</code>) dan fitur QRIS statis bengkel <code>POST/DELETE /api/mitra/qris</code> + migrasi <code>users.qris_image</code> (<code>#76</code>). Ditutup bersih di Milestone #17 (2/2) dan dideploy live ke Azure Jakarta.</li>
+        <li><b>Mobile <code>v1.4.3+7</code> (PR #91, #92, #96 Raskha; PR #93, #94, #95, #99 Rangga):</b> Raskha merapikan <code>MitraDocuments</code> &amp; validasi pengaturan (<code>#82</code>), <code>WaitingPayment</code>/<code>MitraOrder</code> 360 dp + menu komisi (<code>#83</code>), dan fitur unggah/zoom/tampil QRIS statis bengkel (<code>#80</code>). Rangga memperbaiki kontras disabled <code>AppButton</code> &amp; status bar reaktif (<code>#85</code>), melengkapi CRUD kendaraan + <code>EditProfileScreen</code> + <code>InputFormatterPlat</code> (<code>#87</code>), memperbaiki chat polling race + badge unread <code>BottomNav</code> + UX riwayat (<code>#88</code>), serta memoles <code>ProblemDetail</code>, <code>RatingScreen</code> SnackBar, <code>HelpCenter</code>, &amp; dialog konfirmasi logout (<code>#86</code>). Ditutup di Milestone #16 (7/7), APK <code>mogokin-v1.4.3+7-release.apk</code> terpasang di Infinix &amp; Redmi.</li>
+        <li><b>Desain &amp; Aset <code>v1.5.0 Live Order Progress Notification</code> (Jizdan):</b> Merancang Spec Board v2 lengkap di Figma (Section <code>623:689</code>, WCAG AA <code>0</code> low-contrast) bersama 7 ilustrasi transparan FLORA AI (<code>256&times;256</code> RGBA untuk <code>drawable-nodpi</code>) dan memublikasikan design handoff ke Issue <code>#84</code> (Backend) serta <code>#97</code>&ndash;<code>#98</code> (Mobile).</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Audit Keamanan Lanjutan, Guard Order &amp; Rilis <code>v1.4.2</code> (27 November)</span>
+      <span class="what">Penutupan 8 temuan audit lanjutan di Backend &amp; Mobile seputar keamanan foto, deadlock login komisi overdue, detail rekening Transfer Bank, dan layout 360 dp.</span>
+      <ul>
+        <li><b>Backend Hardening (PR #77&ndash;#80 Jizdan):</b> Perbaikan CSS/pagination/audit log Web Admin (<code>#72</code>), security photo guards &amp; otorisasi decline/verify mitra (<code>#73</code>), flag overdue lock tanpa memblokir login + normalisasi lowercase email + Carbon <code>!Y-m</code> + WIB (<code>#74</code>), serta penyertaan detail rekening mitra pada respons <code>service-requests</code> &amp; pembersihan foto orphan (<code>#75</code>).</li>
+        <li><b>Mobile Hardening (PR #81&ndash;#84 Jizdan):</b> Memperbaiki deadlock login mitra overdue, rute chat mitra, &amp; race condition <code>OnlineToggle</code> (<code>#76</code>), menambahkan guard order aktif pengguna serta menghapus fallback koordinat mock Semarang (<code>#77</code>), menampilkan detail rekening mitra pada metode Transfer Bank + redirect order lunas + <code>AppConfig.fileUrl</code> (<code>#78</code>), serta merapikan <code>MitraDetailRow</code>, status bar terang, &amp; overflow 360 dp (<code>#79</code>). Rilis resmi <code>v1.4.2</code> / <code>v1.4.2+6</code>.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Rilis Patch <code>v1.4.1</code>, Cron Backup DB Azure &amp; Penataan Kanban Final (27 November)</span>
+      <span class="what">Pemolesan detail riwayat pesanan &amp; chat baca-saja, aktivasi backup PostgreSQL otomatis harian di Azure, pembersihan data uji, dan sinkronisasi papan Kanban kedua repo.</span>
+      <ul>
+        <li><b>Patch UX &amp; API (PR #71 Backend; PR #71, #73, #75 Mobile):</b> Rangga menambahkan <code>service_request_id</code> &amp; ringkasan pelanggan/kendaraan pada <code>GET /api/mitra/earnings</code> (PR #71 Backend), kartu riwayat <code>Order &rarr; Riwayat</code> Mitra dapat diklik membuka detail pesanan lengkap (PR #73 Mobile), serta meratakan kolom kanan <code>Detail Pesanan</code> user (PR #75 Mobile). Raskha menambahkan kartu ringkasan pesanan &amp; banner mode baca-saja pada chat order selesai/dibatalkan (stop polling 4 dtk, selaras Backend #67) serta memperbaiki arah teks FAQ garansi (PR #71 Mobile).</li>
+        <li><b>Operasional Server Azure &amp; Kebersihan DB:</b> Hardening <code>scripts/backup.sh</code> untuk eksekusi cron non-interaktif + deteksi container otomatis, mengaktifkan jadwal <b>cron backup harian 02:00 WIB</b> (retensi 14 hari, terverifikasi <code>gzip -t</code> valid), membersihkan 12 order batal uji lama, dan men-generate 2 tagihan komisi periode <code>2026-11</code> siap demo.</li>
+        <li><b>Rilis <code>v1.4.1</code> &amp; Sinkron Kanban:</b> Backend <code>v1.4.1</code> (<code>4f747c6</code>, PHPUnit 236/236) live di Azure; Mobile <code>v1.4.1</code> (<code>b29450f</code>) dirilis bersama <code>mogokin-app-v1.4.1.apk</code> (21,06 MB, <code>arm64</code>, MD5 <code>0f2781c3</code>) di Gitea Releases &amp; mirror HTTPS Azure. Papan Kanban kedua repo tersinkron bersih (Backend <b>16/16 Done</b>, Mobile <b>18/19 Done</b>).</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Multi-Device, Tagihan Komisi 10%, Bukti Bayar, Audit Trail, Bengkel Pilihan &amp; Rilis Resmi <code>v1.4.0</code> (26 November)</span>
+      <span class="what">Penuntasan penuh 20+ issue fitur bisnis, ilustrasi editorial, audit keamanan alur end-to-end, sinkronisasi Figma, deploy Azure <code>v1.4.0</code>, dan rilis APK <code>v1.4.0+5</code> (0 open coding issues).</span>
+      <ul>
+        <li><b>Backend Bisnis, Audit &amp; Hardening Keamanan (PR #54, #57, #58, #59, #60, #61, #68, #69 + #43, #47, #48, #49, #63, #66):</b> Rangga menambahkan login Multi-Device FIFO 3 perangkat + API notifikasi mitra (PR #54), fix deadlock bayar 409 + upload bukti bayar &amp; konfirmasi montir (PR #58), sinyal penolakan semua mitra (PR #59), serta prioritas bengkel pilihan <code>preferred_mitra_id</code> 45 dtk + fallback broadcast (PR #69). Raskha menambahkan ilustrasi Login Admin (PR #57), <i>Audit Trail</i> <code>/admin/aktivitas</code> (PR #60), skema <i>Tagihan Fee Platform 10% Bulanan</i> <code>/admin/komisi</code> (PR #61), serta guard login mitra overdue + verifikasi Online + chat order aktif (PR #68). Jizdan menuntaskan polish Web Admin SPA (peta SOS darurat real-time + Refresh Peta, badge verifikasi, toast stack, modal suspend, label status log; #43, #47, #48, #49) serta guard anti double active order &amp; blokir pembatalan mitra saat <code>menunggu_pembayaran</code> (#63, #66). Total <b>236/236 PHPUnit lulus (1.781 asersi)</b>, <b>32/32 Issue Backend Closed</b>.</li>
+        <li><b>Mobile Polish, Komisi 10%, Bukti Bayar &amp; Sinkron Bengkel Pilihan (PR #55, #59, #61&ndash;#70):</b> Rangga menyamakan Dashboard Mitra + lonceng notifikasi + multi-device sync (PR #55), Login Mitra + audit placeholder (PR #59), anti-loop 409 + upload bukti bayar &amp; konfirmasi montir (PR #64), layar penolakan/timeout pencarian (PR #65), fix pencarian bengkel + bocor chat mock + reset Back (PR #66), dan sinkron <code>preferred_mitra_id</code> (PR #69). Raskha memperbaiki skala layar sempit &amp; cache Beranda (PR #61), filter Pendapatan 90%/10% + Jam Operasional &amp; FAQ Mitra (PR #62), 5 ilustrasi editorial MOGOKIN (PR #63), auto-offline logout + hapus double pop-up + copywriting (PR #67), kartu &amp; layar Tagihan Komisi <code>/mitra/commissions</code> (PR #68), serta bump <code>1.4.0+5</code> (PR #70). Total <code>flutter analyze</code> <b>0 issue</b> &amp; <b>167+ test lulus</b>, <b>28/29 Issue Mobile Closed</b> (<code>0 Open Coding Issues</code>).</li>
+        <li><b>Sinkronisasi Figma &amp; Rilis Resmi <code>v1.4.0</code> Live Azure:</b> Seluruh 3 halaman desain Figma (<i>User</i>, <i>Mitra</i>, <i>Dashboard admin</i>) diselaraskan dengan UI &amp; ilustrasi terbaru. Backend <code>v1.4.0</code> (<code>e9ab61d</code>) live 24/7 di Azure Jakarta (5 migrasi baru lulus otomatis di Batch <code>[2]</code>); Mobile <code>v1.4.0+5</code> (<code>44e50fe</code>) dirilis di Gitea Releases lengkap dengan unduhan resmi <code>mogokin-app-v1.4.0.apk</code> (21,06 MB, <code>arm64</code>, MD5 <code>72bf57d4</code>).</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Audit Keamanan, Hardening End-to-End, Polish UI/UX &amp; Rilis Resmi <code>v1.3.0</code> (25 November)</span>
+      <span class="what">Penuntasan penuh 15 temuan audit bug &amp; pengujian lapangan lintas Backend dan Mobile, deploy produksi Azure <code>v1.3.0</code>, dan rilis APK <code>v1.3.0+4</code>.</span>
+      <ul>
+        <li><b>Backend Hardening, Security &amp; UX Admin (PR #28, #33, #34, #35, #36, #40, #41):</b> Rangga menuntaskan audit SPA zero-reload (<code>#27</code>), sanitasi DOM popup Leaflet &amp; XML SVG fallback + validasi MIME kendaraan + rate-limit reset OTP (<code>#29</code>), proteksi hapus admin/transaksi + pencabutan token Sanctum &amp; status offline saat suspend + middleware <code>active</code> (<code>#30</code>), penyeragaman timezone WIB + guard query param/route ID + akurasi metrik (<code>#32</code>), perbaikan permanen izin <code>/var/lib/nginx/tmp</code> container Azure + batas foto inspeksi 5&nbsp;MB (<code>#38</code>), serta pemindahan menu Administrator ke dropdown profil <i>Admin MOGOKIN</i> di topbar &amp; bump <code>v1.3.0</code> (<code>#39</code>). Raskha memperketat otorisasi decline/accept/nearby mitra, <code>DB::transaction</code> + <code>lockForUpdate</code> status/inspeksi, fix loop auto-reject verifikasi ulang, dan dukungan <code>POST /api/profile</code> (<code>#31</code>). Total <b>213/213 PHPUnit lulus (1.498 asersi)</b>, Kanban Backend <b>14/14 Done</b>.</li>
+        <li><b>Mobile Polish UI, Alur Bengkel, Auth, Upload &amp; Pop-up Mitra (PR #30, #31, #36, #37, #38, #39, #42, #43):</b> Ifa memoles Beranda pengendara dengan sapaan dinamis, reverse-geocoding Nominatim + tombol refresh GPS, tombol radar pulse, avatar inisial navbar, &amp; transisi halus (<code>#29</code>), memperbaiki gagal 422 tambah kendaraan berfoto &amp; upload foto profil multipart (<code>#32</code>), serta memperkuat lifecycle auth/OTP/logout/role guard (<code>#34</code>). Raskha memisahkan detail sheet bengkel tanpa auto-select, guard bengkel tutup, sync status dibatalkan 5 detik di mitra (<code>#28</code>), memperbaiki deadlock status tiba + subtotal live + cleanup GPS (<code>#33</code>), polling tracking &amp; label riwayat (<code>#35</code>), serta membatasi tombol <i>Bayar Sekarang</i> khusus status <code>menunggu_pembayaran</code> &amp; guard order aktif lama (<code>#40</code>). Rangga mem-backup fitur pop-up panggilan order masuk (polling 5 detik saat Mitra Online) + bump <code>1.3.0+4</code> (<code>#41</code>). Total <code>flutter analyze</code> <b>0 issue</b> &amp; <b>137 test lulus</b>, Kanban Mobile <b>13/14 Done</b>.</li>
+        <li><b>Rilis Resmi <code>v1.3.0</code> &amp; Deploy Live Azure:</b> Backend <code>v1.3.0</code> (<code>cbc61fd</code>) live di Azure Jakarta (deploy Dokploy 22 dtk, <code>0</code> error) dan dirilis di Gitea Releases; Mobile <code>v1.3.0</code> (<code>bf70945</code>) dirilis lengkap dengan unduhan resmi <code>mogokin-app-v1.3.0.apk</code> (20,68 MB, <code>arm64</code>, MD5 <code>131cdee6</code>).</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">100&thinsp;% Web Admin SPA, Hardening Uji Lapangan 2 HP &amp; Rilis Resmi <code>v1.2.0</code> (24 November)</span>
+      <span class="what">Penuntasan seluruh modul SPA Vue 3, perbaikan bug hasil simulasi 2 HP nyata, sinkronisasi Semantic Versioning, dan publikasi APK resmi di Gitea Releases.</span>
+      <ul>
+        <li><b>Preset Suspend, Rating Mitra &amp; Bugfix Akun (PR #19, #20, #21 Backend; PR #21, #23 Mobile):</b> Ifa menambahkan 6 preset alasan suspend + catatan wajib <i>Lainnya</i> dan rata-rata rating mitra (PR #19 Backend) serta persistensi toggle bukti transfer (PR #21 Mobile); Rangga memperbaiki validasi <code>phone</code> nullable (PR #20 Backend), healthcheck Docker <code>/up</code> + <code>scripts/backup.sh</code> + <code>docs/DEPLOY.md</code> Azure/Dokploy (PR #21 Backend), serta reset state kendaraan otomatis untuk akun baru saat login/register/logout (PR #23 Mobile).</li>
+        <li><b>100&thinsp;% Web Admin SPA Vue 3 (PR #22 Ifa, PR #23 Raskha, PR #24 Rangga):</b> Seluruh sisa modul Web Admin dimigrasi penuh ke Inertia + Vue 3 tanpa konflik: <i>Data Pengguna &amp; Notifikasi</i> (Ifa), <i>Data Bengkel, Verifikasi &amp; Transaksi</i> (Raskha), serta <i>Ringkasan/Overview + Peta Leaflet &amp; Detail Pesanan + Audit Trail</i> (Rangga). Terverifikasi live di Azure dengan <code>0</code> full reload dan <code>0</code> console error (<b>185/185 PHPUnit lulus</b>).</li>
+        <li><b>Hardening Live GPS &amp; Audit Uji Lapangan 2 HP (PR #22 &amp; #25 Mobile; Backend <code>60f4922</code>):</b> Raskha mengaktifkan <i>foreground service</i> GPS 4 detik + <code>ACCESS_BACKGROUND_LOCATION</code> + <code>RUNBOOK_SIMULASI_JALAN.md</code> + default URL Azure 24/7 (PR #22). Hasil uji 2 HP fisik (Redmi Note 9 Pro + Infinix X690B) memicu perbaikan tuntas: penambahan <code>POST /api/service-requests/{id}/cancel</code>, auto-cancel order <code>mencari_montir</code> duplikat, filter penolakan per mitra + TTL radar 60 menit (<b>190/190 PHPUnit lulus, 1.272 asersi</b>), serta integrasi dialog Batalkan Pesanan + <code>dismissedOrderIds</code> persisten + refresh GPS radar di Mobile (PR #25 Raskha).</li>
+        <li><b>Rilis Resmi <code>v1.2.0</code> &amp; <code>CHANGELOG.md</code> (PR #26 Ifa Backend, PR #27 Rangga Mobile):</b> Menyeragamkan Semantic Versioning <code>v1.2.0</code> (Backend <code>routes/api.php</code> &amp; <code>AdminLayout.vue</code>) dan <code>1.2.0+3</code> (Mobile <code>pubspec.yaml</code>, <code>AppConfig</code>, layar akun pengendara/mitra), menerbitkan <code>CHANGELOG.md</code> format <i>Keep a Changelog</i>, serta memublikasikan <b>Gitea Releases <code>v1.2.0</code></b> lengkap dengan unduhan resmi <code>mogokin-app-v1.2.0.apk</code> (20,62 MB, MD5 <code>a7da1ea4</code>).</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Fondasi SPA Inertia Vue 3, Manajemen Proyek Gitea &amp; Deploy Produksi Azure 24/7 (23&ndash;24 November)</span>
+      <span class="what">Migrasi awal Web Admin ke SPA modern, aktivasi penuh Issues/Kanban/Releases Gitea, serta server produksi 24/7 di VPS Azure Jakarta.</span>
+      <ul>
+        <li><b>Mobile PR #16 Raskha (<code>73137ce</code> &rarr; <code>ac89281</code>):</b> Menyeragamkan latar scaffold, header alur mitra, serta menyinkronkan jarak live GPS (<code>flutter analyze</code> 0 issue, 32/32 test lulus; Release <code>v1.1.0</code>).</li>
+        <li><b>Fondasi Web Admin SPA Fase 1 (<code>7c9a356</code> &rarr; <code>3264379</code>):</b> Memasang <code>inertiajs/inertia-laravel v3</code>, <code>Vue 3.5</code>, <code>@inertiajs/vue3</code>, dan <code>Leaflet</code>; membangun layout bersama <code>AdminLayout.vue</code> (mixed-mode transisi SPA/Blade), komponen reusable (<code>MetricCard</code>, <code>StatusPill</code>, <code>Pagination</code>), serta pilot migrasi modul Administrator (<b>181/181 PHPUnit lulus</b>, Release <code>v1.1-spa-foundation</code>).</li>
+        <li><b>Tata Kelola Gitea Penuh:</b> Mengaktifkan Labels, Milestones (Minggu 14 &amp; Minggu 15), papan Kanban Projects (<code>#4</code> Backend &amp; <code>#5</code> Mobile), dan alur PR Review + Approve/Merge langsung di Gitea UI.</li>
+        <li><b>Server Produksi Azure Jakarta + Dokploy HTTPS:</b> Menyediakan VM <i>Azure for Students</i> (Indonesia Central / Jakarta, Ubuntu 24.04, Docker + Dokploy v0.31.4 + Traefik SSL Let's Encrypt) pada <code>https://mogokin-api.indonesiacentral.cloudapp.azure.com</code>, sehingga seluruh tim dan HP demo kini berbagi satu basis data PostgreSQL 16 produksi 24/7.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Evaluasi Arsitektur Pak Suko, Optimasi Asset &amp; Polish UI/UX (22&ndash;23 November)</span>
+      <span class="what">Standarisasi REST API &amp; idempotensi transaksi, kebijakan aset vs network image, micro-interactions UI/UX, penyatuan rute admin &amp; email OTP HTML, serta layout drawer responsif Web Admin.</span>
+      <ul>
+        <li><b>Backend PR #9 Rangga (<code>51a61c1</code> &rarr; <code>a37aa15</code>):</b> Menghapus alias duplikat <code>forgot-password</code>/<code>reset-password</code> dengan pengelompokan rute <code>auth</code> &amp; <code>mitra</code> (37 endpoint API), menstandarkan HTTP status code (<code>201 Created</code> pembayaran, <code>409 Conflict</code> duplikat bayar/ulasan, middleware <code>ValidateJsonPayload</code> + handler <code>400 Bad Request</code> JSON), dan membungkus transaksi/kode order dalam <code>DB::transaction</code> + <code>lockForUpdate()</code> anti race-condition.</li>
+        <li><b>Mobile PR #14 Ifa + Fixup (<code>e39ae7b</code>, <code>c6b1a8d</code> &rarr; <code>e7b0bf0</code>):</b> Menjalankan kebijakan aset lokal vs network image: mengompres <code>illustration_hero.png</code> dari 483,3 KB menjadi 48,9 KB, menghapus PNG statis tidak terpakai, memuat foto kendala di <code>InspectionScreen</code> &amp; <code>MitraInspectionScreen</code> via <code>Image.network(AppConfig.fileUrl(...))</code> (placeholder 84&nbsp;px fallback), menyetel default badge unread <code>0</code>, dan menambah 4 widget test inspeksi.</li>
+        <li><b>Backend PR #10 Rangga (<code>3e84302</code> &rarr; <code>e602d9c</code>):</b> Menambahkan CSS micro-interactions pada kartu metrik, tombol, paginasi, baris tabel, transisi konten/alert, fokus keyboard, dan cakupan penuh <code>@media (prefers-reduced-motion: reduce)</code> di Web Admin tanpa library JS berat agar peta Leaflet tetap aman.</li>
+        <li><b>Mobile PR #15 Ifa (<code>4c115d4</code> &rarr; <code>5f486ec</code>):</b> Menambahkan animasi ringan &amp; <code>HapticFeedback</code> native Flutter pada <code>AppButton</code>, bottom navigation pengendara/mitra, <code>OrderStepper</code>, dan <code>AnimatedSwitcher</code> di <code>HomeScreen</code> &amp; <code>PaymentScreen</code> (+2 widget test baru; 14/14 test di 4 suite lulus, <code>flutter analyze</code> 0 issue).</li>
+        <li><b>Backend PR #11 Ifa &amp; PR #12 Rangga + Fixup Tech Lead (<code>ce98a7f</code>, <code>ddd6ebd</code>, <code>399cd72</code> &rarr; <code>6732284</code>):</b> Ifa menyatukan rute duplikat <code>PATCH /admin/users/{id}/toggle</code> ke <code>admin.users.toggle-status</code> dan memindahkan email reset sandi dari <code>Mail::raw</code> ke template HTML <code>OtpVerificationMail</code> (<code>Plus Jakarta Sans</code>, TTL 10 menit); Rangga membuat drawer responsif Web Admin (<code>&le; 1024 px</code>) dengan backdrop blur, hamburger/close, tombol <code>Escape</code>, serta grid metrik adaptif; ditambah fixup fallback redirect &amp; kelas <code>.metrics-grid</code> hingga <b>180/180 test PHP 8.4 lulus (884 asersi)</b> dan seluruh PR Gitea ditutup bersih (<code>0 Open</code> di kedua repo).</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Deployment Dokploy, Perbaikan 360 dp &amp; Fitur M3/M5/M7 (20 November)</span>
+      <span class="what">Kesiapan deploy backend PostgreSQL di Dokploy, verifikasi emulator 360 dp, penggabungan fitur chat 2 arah, export admin, live GPS, dan rilis APK terbaru.</span>
+      <ul>
+        <li><b>Docker Compose Dokploy Backend (<code>6daf8e8</code>):</b> Menyiapkan <code>Dockerfile</code> (<code>php:8.4-fpm-alpine</code>, ekstensi <code>sodium</code>, build Vite 8), <code>docker-compose.yml</code> (PostgreSQL 16 + <code>expose: "80"</code>), <code>docker/nginx.conf</code>, <code>docker/supervisord.conf</code>, <code>docker/entrypoint.sh</code> (LF murni + perbaikan symlink <code>public/storage</code>), dan <code>$middleware-&gt;trustProxies(at: '*')</code> di <code>bootstrap/app.php</code>. Lulus uji stack lokal (21 migrasi, aset Vite, proxy HTTPS, akses <code>/storage</code>, dan <code>db:seed --force</code>).</li>
+        <li><b>PR #10 Rangga &amp; PR #11 Ifa + Verifikasi Emulator 360 dp (<code>d963bd3</code>):</b> Rangga (<code>1e7d29f</code>) menambahkan <code>floatingAction</code> dengan <code>Flexible(child: panel)</code> pada <code>DraggableBottomSheet</code> di 4 layar peta + ringkas status <code>'Pemeriksaan Selesai'</code>; Ifa (<code>95c69b1</code>) membungkus nomor invoice dengan <code>FittedBox</code> satu baris. Keduanya lulus uji E2E &amp; regresi visual MuMuPlayerGlobal (360&times;640 dp) hingga pembayaran QRIS split 10%/90% dan garansi.</li>
+        <li><b>API Chat 2 Arah &amp; Export Transaksi Admin (<code>e3dee03</code>):</b> Rangga (<code>7e01e26</code>) menambahkan tabel <code>order_messages</code>, <code>MessageController</code> (<code>GET /api/messages</code>, <code>GET/POST /api/service-requests/{id}/messages</code> dengan otorisasi <code>403</code> &amp; auto <code>read_at</code>), serta <code>MessageApiTest</code>; Ifa (<code>8eee74a</code>) menambahkan <code>exportCsv</code> (<code>fputcsv</code> + UTF-8 BOM + <code>$query-&gt;cursor()</code> + proteksi formula injection), halaman cetak <code>print.blade.php</code>, grid summary responsif, dan <code>AdminTransactionExportTest</code> (total backend <b>178/178 test lulus, 872 asersi</b>).</li>
+        <li><b>PR #12 Raskha &amp; PR #13 Ifa Mobile (<code>619d6f4</code>):</b> Raskha (<code>4d2c32d</code>) mengaktifkan live GPS tracking mitra ke <code>PATCH /api/mitra/status</code>, pemotongan polyline OSRM (<code>RouteSim.remainingFromPoint</code>) dengan reset state per order, serta launcher telepon <code>tel:</code> &amp; navigasi Google Maps; Ifa (<code>c3bfd8f</code>) menyambungkan <code>ChatListScreen</code> &amp; <code>ChatDetailScreen</code> ke API chat dengan polling 4 detik tanpa kedip pesan mock.</li>
+        <li><b>Rilis Mobile &amp; APK (<code>619d6f4</code>):</b> Menggabungkan <code>develop</code> (<code>30e6866</code>) ke <code>kai/main</code> (<code>619d6f4</code>) dengan <code>flutter analyze</code> 0 issue, lalu membangun ulang <code>mogokin-app-release.apk</code> (58,0 MB, MD5 <code>a0b1b787</code>).</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Stabilitas Skala Teks &amp; Uji E2E 360 dp (16&ndash;19 November)</span>
+      <span class="what">Penguncian skala font lintas perangkat, audit kunci portrait, dan uji alur lengkap di emulator 360 dp.</span>
+      <ul>
+        <li><b>Kunci Skala Teks 0.81 (<code>214e033</code>):</b> Menyamakan faktor skala teks di root <code>MediaQuery</code> agar tampilan tetap konsisten antara Redmi, Infinix, dan emulator meski setelan font sistem diubah.</li>
+        <li><b>Uji E2E Emulator MuMuPlayerGlobal (19 Nov):</b> Menguji alur penuh (login pengendara, buat order, pelacakan OSRM, inspeksi, pembayaran QRIS split 10%/90%, hingga ulasan &amp; garansi) melawan backend Laravel + Ngrok serta membagi 3 temuan bug visual layar <code>360 dp</code> ke Rangga dan Ifa.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Penyempurnaan Akhir Tim (16 November)</span>
+      <span class="what">Pemolesan konsistensi UI, UX auth, dan otomatisasi alur pesanan oleh seluruh anggota tim.</span>
+      <ul>
+        <li><b>Backend &amp; Auth (Rangga):</b> Menambahkan placeholder interaktif dan tombol toggle mata <i>show/hide password</i> pada portal login web admin (<code>/admin/login</code>), dilengkapi unit test interaksi formulir.</li>
+        <li><b>Komponen Stepper Reusable (Ifa):</b> Membangun widget bersama <code>OrderStepper</code> dengan bentuk 100% bulat lingkaran (<code>BoxShape.circle</code>) dan margin aman di 4 layar (<i>Menuju Lokasi</i>, <i>Inspeksi</i>, <i>Pembayaran</i>, dan <i>Order Selesai</i>).</li>
+        <li><b>Kontak CS, Badge, &amp; Login Mitra (Rangga):</b> Memperbaiki skema URL WhatsApp (<code>https://wa.me/6281229680104</code>), dialer telepon CS resmi, badge angka notifikasi unread pada tab Pesan navbar, serta toggle kata sandi login mitra.</li>
+        <li><b>Alur Order &amp; Ulasan (Raskha):</b> Tombol terima order langsung mengalihkan navigasi ke layar peta rute mitra, ongkos datang form inspeksi disetel otomatis sistem (Rp 5.000 / read-only), dan penambahan tombol submit ulasan eksplisit di layar rating pengendara.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Penyelesaian Revisi Pasca-UTS (14 November)</span>
+      <span class="what">Penyelesaian menyeluruh 10 catatan evaluasi dosen &amp; tim di web admin, API, dan aplikasi mobile.</span>
+      <ul>
+        <li><b>Web Admin (Jizdan):</b> Duplikasi menu navigasi dibersihkan, akun Administrator dipisahkan ke modul kelola tersendiri (memperbaiki galat 404 &amp; kerapian tombol aksi), dan informasi suspend kini menampilkan alasan, nama admin penindak, serta waktu WIB lengkap.</li>
+        <li><b>Backend &amp; SLA (Rangga):</b> Standarisasi HTTP Status Code <code>401 Unauthorized</code> pada middleware dan auth API (masukan Pak Suko), serta penyesuaian SLA verifikasi berkas mitra menjadi 7 hari realistis dengan mekanisme auto-reject kedaluwarsa.</li>
+        <li><b>Antarmuka &amp; Aksi Mobile (Ifa):</b> Bentuk stepper pada layar order selesai diseragamkan bulat (circle), sisa komponen dompet/penarikan saldo dibersihkan total, tombol Pusat Bantuan langsung meluncurkan tautan <code>wa.me</code> dan panggilan <code>tel:</code>, serta penambahan indikator badge merah pada ikon Pesan di navigasi bawah.</li>
+        <li><b>Radar &amp; Alur Inspeksi Mitra (Raskha):</b> Akses radar dikunci saat mitra berstatus luring, status awal radar disetel mode standby/scanning (tidak langsung memunculkan pesanan masuk), dan perbaikan serialisasi form inspeksi on-site saat mengunggah foto bukti.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Tukar Peran &amp; Penutupan Revisi (12&ndash;13 November)</span>
+      <span class="what">Pemerataan jejak kontribusi tim dan pemolesan pengalaman pengguna.</span>
+      <ul>
+        <li><b>Distribusi Commit Merata:</b> Anggota bertukar repo pengerjaan lewat branch fitur terpisah, sehingga seluruh anggota tim memiliki riwayat commit nyata di backend maupun mobile.</li>
+        <li><b>Penyederhanaan Model Bisnis:</b> Fitur penarikan saldo dompet dihapus total dari backend dan mobile sesuai kesepakatan model bisnis direct-payment.</li>
+        <li><b>Peta Radar Asli &amp; Bottom Sheet:</b> Radar order mitra memakai peta OpenStreetMap asli; panel informasi bawah dapat ditarik naik-turun (draggable) tanpa mengganggu geseran peta.</li>
+        <li><b>Layar Tunggu Halus:</b> Menambahkan layar splash/loading saat aplikasi memeriksa sesi login agar tidak terjadi kedip ke layar login.</li>
+        <li><b>Dokumen Demo Dosen:</b> Menyusun panduan simulasi 2 HP dan dokumen arsitektur sistem lengkap untuk materi tanya jawab dengan dosen.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Revisi UTS Selesai (Tag <code>vUTS-final</code>)</span>
+      <span class="what">Penyelesaian seluruh poin evaluasi dan masukan dosen penguji.</span>
+      <ul>
+        <li><b>Pemilihan Montir Manual:</b> Pengguna dapat memilih bengkel/montir yang diinginkan langsung dari daftar, tidak lagi dipilihkan otomatis oleh sistem.</li>
+        <li><b>Simulasi Penerimaan Mitra:</b> Mitra memiliki opsi menerima atau menolak pesanan darurat lengkap dengan dialog alasan penolakan.</li>
+        <li><b>Suspend Pengguna dengan Catatan:</b> Penonaktifan akun oleh admin mewajibkan pengisian alasan suspend yang tercatat di database beserta nama admin pemroses.</li>
+        <li><b>Perbaikan Zona Waktu:</b> Penyeragaman tipe waktu pembayaran dan status sehingga jam transaksi di riwayat aplikasi tepat waktu lokal (WIB).</li>
+        <li><b>Uji Alur di HP Fisik:</b> Simulasi alur penuh dua order uji di HP Redmi Note 9 Pro sukses dari pemesanan hingga rating bintang 5.</li>
+      </ul>
+    </li>
+
+    <li>
+      <span class="when">Sabtu&ndash;Minggu, 7&ndash;8 November</span>
+      <span class="what">Peta rute jalan raya asli (OSRM) dan evaluasi pra-UTS.</span>
+      <ul>
+        <li><b>Rute Jalan Raya Nyata:</b> Jalur lacak montir menggunakan rute jalan OSRM (mengikuti belokan jalan, bukan garis lurus melayang), animasi motor montir, dan stepper progres 4 tahap.</li>
+        <li><b>Inventarisasi Progres:</b> Menetapkan capaian fungsional realistis 84% dengan mencatat bug non-kritis yang akan disempurnakan pada tahap UAS.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Jumat, 6 November</span>
+      <span class="what">Modul manajemen pengguna di web admin.</span>
+      <ul>
+        <li><b>Kelola Pengguna Admin:</b> Admin dapat memfilter pengguna berdasarkan peran (pengendara, mitra, admin), mencari data, dan mengaktifkan/menonaktifkan akun.</li>
+        <li><b>Verifikasi Database:</b> Penyelarasan role sistem di seluruh controller, blade template, dan database. 164 tes backend lolos.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Kamis, 5 November</span>
+      <span class="what">Daftar bengkel dinamis dan sinkronisasi data riwayat.</span>
+      <ul>
+        <li><b>Daftar Bengkel Real-time:</b> Layar pemilihan bengkel mengambil data mitra aktif langsung dari backend, dilengkapi indikator muat dan penanganan saat bengkel kosong.</li>
+        <li><b>Kelengkapan Riwayat Pesanan:</b> Kartu riwayat order pengendara menampilkan rincian jenis servis dan status pembayaran lunas yang sinkron dengan backend.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Rabu, 4 November</span>
+      <span class="what">Integrasi layanan notifikasi dan arsip tampilan.</span>
+      <ul>
+        <li><b>Layanan FCM (Firebase Cloud Messaging):</b> Arsitektur pengirim notifikasi selesai di backend beserta pusat riwayat notifikasi di dashboard admin.</li>
+        <li><b>Dokumentasi UI:</b> Pengambilan 121 tangkapan layar tampilan antarmuka lengkap untuk keperluan laporan dan presentasi.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Minggu&ndash;Senin, 1&ndash;2 November</span>
+      <span class="what">Penyempurnaan tampilan antarmuka (UI) pasca-review.</span>
+      <ul>
+        <li><b>Peningkatan UI Mobile:</b> Perbaikan tata letak layar lacak montir, kartu rincian estimasi, dan pembaruan struktur halaman profil pengguna agar lebih ergonomis.</li>
+        <li><b>Koreksi Masalah Layar:</b> Mengembalikan opsi &ldquo;Masalah Lainnya&rdquo; pada detail pesanan dan perbaikan penanganan sesi login.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Sabtu, 31 Oktober</span>
+      <span class="what">Pengujian menyeluruh backend dan finalisasi rilis tahap satu.</span>
+      <ul>
+        <li><b>Test Suite Lulus Penuh:</b> 142/142 skenario uji backend (704 asersi) lolos pengujian database native PostgreSQL.</li>
+        <li><b>Keamanan &amp; Alur Auth:</b> Fitur reset sandi OTP aman (kadaluarsa 10 menit, pencabutan token aktif, dan OTP sekali pakai).</li>
+        <li><b>Tag Rilis:</b> Repo backend resmi ditandai rilis <code>v1.0-uts</code>.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Jumat, 30 Oktober</span>
+      <span class="what">Pembekuan fitur dan penggabungan modul pendukung.</span>
+      <ul>
+        <li><b>Lupa Sandi &amp; UI States:</b> Alur reset sandi terintegrasi, tombol lupa sandi aktif, serta penambahan komponen status kosong (Empty State) dan penanganan galat.</li>
+        <li><b>Verifikasi Integritas:</b> Memastikan seluruh fungsi tetap memanggil API asli dan tidak ada kode lama yang sengaja atau tidak sengaja kembali ke data tiruan.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Kamis, 29 Oktober</span>
+      <span class="what">Pengujian alur penuh di HP fisik Redmi Note 9 Pro 100% lolos.</span>
+      <ul>
+        <li><b>Uji Perangkat Fisik Nyata:</b> 11 skenario alur dijalankan langsung di perangkat fisik tanpa mock melawan backend publik via Cloudflare Tunnel.</li>
+        <li><b>Sinkronisasi Sempurna:</b> Transaksi di aplikasi mobile tercatat presisi di dashboard web admin dengan perhitungan bagi hasil 10% platform / 90% mitra tanpa selisih.</li>
+        <li><b>Merge ke Main:</b> Branch alur order resmi di-merge ke branch utama repo dan dipush ke remote penilaian Gitea kampus.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Rabu, 28 Oktober</span>
+      <span class="what">Integrasi profil dan operasional mitra bengkel ke aplikasi.</span>
+      <ul>
+        <li><b>Endpoint Pengaturan Mitra:</b> Fitur simpan rekening bank, jam operasional 7 hari, sakelar darurat 24 jam, dan ulasan rating selesai di backend dan langsung dihubungkan ke UI Flutter.</li>
+        <li><b>Dashboard Pendapatan:</b> Rekap bagi hasil mitra 90% tampil dinamis sesuai data transaksi riil dari server.</li>
+        <li><b>Uji Alur Simulasi (11 Langkah):</b> Seluruh skenario dari order dibuat, diterima mitra, inspeksi, hingga pembayaran QRIS berhasil diuji otomatis tembus ke server tunnel.</li>
+      </ul>
+    </li>
+
+    <li class="key">
+      <span class="when">Selasa, 27 Oktober</span>
+      <span class="what">Integrasi lapisan data alur order mobile ke backend.</span>
+      <ul>
+        <li><b>Layanan Order Selesai:</b> Seluruh fungsi pemesanan di Flutter (buat order, lacak montir, bayar, rating, riwayat) resmi terhubung ke API backend, bukan lagi data tiruan (mock).</li>
+        <li><b>Audit &amp; Pembersihan:</b> Menutup celah DTO dan bug respons API agar aplikasi tidak macet saat data kosong atau jaringan bermasalah.</li>
+      </ul>
+    </li>
   </ol>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img class="logo-img logo-light" src="data:image/png;base64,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" alt="Logo MOGOKIN" width="24" height="20">
+      <img class="logo-img logo-dark" src="data:image/png;base64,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" alt="Logo MOGOKIN" width="24" height="20">
+      <span><b>MOGOKIN</b> &middot; Tim PBL-202601-07 Polines</span>
+    </div>
+    <div class="footer-meta">
+      <span>Pembimbing: Suko Tyas Pernanda, S.ST., M.Cs. &amp; Amran Yobioktabera, S.Kom., M.Kom.</span>
+      <a class="back-top" href="#top">Kembali ke atas</a>
+    </div>
+  </footer>
 </div>
 
 <script>
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var pre = document.getElementById(btn.getAttribute('data-copy'));
-      if (!pre) return;
-      var text = pre.innerText;
-      var done = function (label) {
-        btn.textContent = label;
-        setTimeout(function () { btn.textContent = 'Salin'; }, 2200);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          done('Tersalin');
-        }).catch(function () {
-          select(pre); done('Tekan Ctrl+C');
-        });
-      } else {
-        select(pre); done('Tekan Ctrl+C');
-      }
-    });
-  });
-  function select(el) {
-    try {
-      var range = document.createRange();
-      range.selectNodeContents(el);
-      var sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-    } catch (e) {}
-  }
-</script>
+  (function () {
+    var STORAGE_KEY = "mogokin-timeline-scheme";
+    var meta = document.querySelector('meta[name="color-scheme"]');
+    var themeBtn = document.getElementById("theme-toggle");
 
+    function getSystemScheme() {
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+
+    function getStoredScheme() {
+      try {
+        var val = localStorage.getItem(STORAGE_KEY);
+        return val === "light" || val === "dark" ? val : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function getRenderedScheme() {
+      var stored = getStoredScheme();
+      return stored || getSystemScheme();
+    }
+
+    function syncThemeMeta() {
+      var stored = getStoredScheme();
+      if (meta) meta.content = stored || "light dark";
+      if (themeBtn) {
+        var current = getRenderedScheme();
+        themeBtn.setAttribute(
+          "aria-label",
+          current === "dark" ? "Ganti ke tema terang" : "Ganti ke tema gelap"
+        );
+      }
+    }
+
+    if (themeBtn) {
+      themeBtn.addEventListener("click", function () {
+        var target = getRenderedScheme() === "dark" ? "light" : "dark";
+        var sys = getSystemScheme();
+        try {
+          if (target === sys) {
+            localStorage.removeItem(STORAGE_KEY);
+          } else {
+            localStorage.setItem(STORAGE_KEY, target);
+          }
+        } catch (_) {}
+        if (meta) meta.content = target === sys ? "light dark" : target;
+        syncThemeMeta();
+      });
+    }
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === STORAGE_KEY) syncThemeMeta();
+    });
+    syncThemeMeta();
+
+    // Timeline order toggle (reorders real DOM nodes so Tab & screen-reader order always matches visual order)
+    var orderBtn = document.getElementById("timeline-order-toggle");
+    var orderLabel = document.getElementById("timeline-order-label");
+    var timelineList = document.getElementById("timeline-list");
+    var isNewestFirst = true;
+
+    if (orderBtn && timelineList) {
+      orderBtn.addEventListener("click", function () {
+        var items = Array.prototype.slice.call(timelineList.children);
+        items.reverse().forEach(function (li) {
+          timelineList.appendChild(li);
+        });
+        isNewestFirst = !isNewestFirst;
+        orderBtn.setAttribute("aria-pressed", String(isNewestFirst));
+        if (orderLabel) {
+          orderLabel.textContent = isNewestFirst ? "Urutan: Terbaru Dulu" : "Urutan: Kronologis (27 Okt)";
+        }
+      });
+    }
+  })();
+</script>
 </body>
 </html>
