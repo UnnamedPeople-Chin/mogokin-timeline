@@ -8,8 +8,8 @@
 
   <p>
     <a href="https://unnamedpeople-chin.github.io/mogokin-timeline/"><img src="https://img.shields.io/badge/Live_Timeline-GitHub_Pages-DC2626?style=for-the-badge&logo=github&logoColor=white" alt="Live Timeline on GitHub Pages" /></a>
-    <a href="https://git.informatikapolines.id/kai/mogokin-web-laravel/releases/tag/v1.6.15"><img src="https://img.shields.io/badge/Backend_Release-v1.6.15-16A34A?style=for-the-badge&logo=gitea&logoColor=white" alt="Backend v1.6.15 (Gitea)" /></a>
-    <a href="https://git.informatikapolines.id/kai/mogokin-mobile-flutter/releases/tag/v1.6.13"><img src="https://img.shields.io/badge/Mobile_APK-v1.6.13%2B26-16A34A?style=for-the-badge&logo=gitea&logoColor=white" alt="Mobile v1.6.13+26 Release (Gitea)" /></a>
+    <a href="https://git.informatikapolines.id/kai/mogokin-web-laravel/releases/tag/v1.6.17"><img src="https://img.shields.io/badge/Backend_Release-v1.6.17-16A34A?style=for-the-badge&logo=gitea&logoColor=white" alt="Backend v1.6.17 (Gitea)" /></a>
+    <a href="https://git.informatikapolines.id/kai/mogokin-mobile-flutter/releases/tag/v1.6.14"><img src="https://img.shields.io/badge/Mobile_APK-v1.6.14%2B27-16A34A?style=for-the-badge&logo=gitea&logoColor=white" alt="Mobile v1.6.14+27 Release (Gitea)" /></a>
     <a href="https://www.figma.com/design/O49bK7rqAGgCQ2A5ng9vdm/MOGOKIN?node-id=0-1"><img src="https://img.shields.io/badge/UI%2FUX-Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white" alt="Figma MOGOKIN" /></a>
     <img src="https://img.shields.io/badge/UAS_Progress-98%25-22C55E?style=for-the-badge" alt="UAS Functional Progress 98%" />
   </p>
@@ -18,7 +18,7 @@
 
 ---
 
-## Live Preview (`v1.6.15` / `v1.6.13+26` per 6 Desember 2026)
+## Live Preview (`v1.6.17` / `v1.6.14+27` per 6 Desember 2026)
 
 Open the live page at **[unnamedpeople-chin.github.io/mogokin-timeline](https://unnamedpeople-chin.github.io/mogokin-timeline/)**:
 
@@ -33,18 +33,18 @@ Open the live page at **[unnamedpeople-chin.github.io/mogokin-timeline](https://
 | Resource | Link | Details |
 | :--- | :--- | :--- |
 | **Live Public Timeline** | [unnamedpeople-chin.github.io/mogokin-timeline](https://unnamedpeople-chin.github.io/mogokin-timeline/) | GitHub Pages (Light/Dark theme + A4 Print) |
-| **Android APK Release (`v1.6.13+26`)** | [Gitea Primary (`34.21 MB`, `arm64-v8a`)](https://git.informatikapolines.id/kai/mogokin-mobile-flutter/releases/download/v1.6.13/mogokin-v1.6.13%2B26-release.apk) &middot; [GitHub Mirror](https://github.com/UnnamedPeople-Chin/mogokin-app/releases/download/v1.6.13/mogokin-v1.6.13%2B26-release.apk) | Connected to live Azure 24/7 API |
-| **Web Admin Portal (Azure Live)** | [mogokin-api.indonesiacentral.cloudapp.azure.com](https://mogokin-api.indonesiacentral.cloudapp.azure.com/admin/login) | Live `v1.6.13` (`v1.6.15` siap trigger deploy di Dokploy) |
+| **Android APK Release (`v1.6.14+27`)** | [Gitea Primary (`34.40 MB`, `arm64-v8a`)](https://git.informatikapolines.id/kai/mogokin-mobile-flutter/releases/download/v1.6.14/mogokin-v1.6.14%2B27-release.apk) &middot; [GitHub Mirror](https://github.com/UnnamedPeople-Chin/mogokin-app/releases/download/v1.6.14/mogokin-v1.6.14%2B27-release.apk) | Connected to live Azure 24/7 API |
+| **Web Admin Portal (Azure Live)** | [mogokin-api.indonesiacentral.cloudapp.azure.com](https://mogokin-api.indonesiacentral.cloudapp.azure.com/admin/login) | Live `v1.6.17` deployed on Dokploy Azure |
 | **Figma UI/UX Design System** | [Figma MOGOKIN](https://www.figma.com/design/O49bK7rqAGgCQ2A5ng9vdm/MOGOKIN?node-id=0-1) | Pengendara &amp; Mitra mobile screens |
 | **Google Drive Simulasi Lapangan** | [Folder Simulasi MOGOKIN](https://drive.google.com/drive/folders/1RGNTrlo4llruNVqOFL6RPFulBv8BNnAs?usp=drive_link) | Rekaman Admin, Mitra &amp; User |
-| **Gitea Backend (Primary Polines)** | [kai/mogokin-web-laravel](https://git.informatikapolines.id/kai/mogokin-web-laravel) &middot; [Releases (`v1.6.15`)](https://git.informatikapolines.id/kai/mogokin-web-laravel/releases/tag/v1.6.15) | `377` commits on `main`, Dokploy source |
-| **Gitea Mobile (Primary Polines)** | [kai/mogokin-mobile-flutter](https://git.informatikapolines.id/kai/mogokin-mobile-flutter) &middot; [Releases (`v1.6.13+26`)](https://git.informatikapolines.id/kai/mogokin-mobile-flutter/releases/tag/v1.6.13) | `551` commits on `main`, `102` test suites |
-| **GitHub Releases (Mirrors)** | [Backend `v1.6.15`](https://github.com/nzrlfrrs/MOGOKIN_backend/releases/tag/v1.6.15) &middot; [Mobile `v1.6.13+26`](https://github.com/UnnamedPeople-Chin/mogokin-app/releases/tag/v1.6.13) | Backup mirror &amp; public APK download |
+| **Gitea Backend (Primary Polines)** | [kai/mogokin-web-laravel](https://git.informatikapolines.id/kai/mogokin-web-laravel) &middot; [Releases (`v1.6.17`)](https://git.informatikapolines.id/kai/mogokin-web-laravel/releases/tag/v1.6.17) | `385` commits on `main`, Dokploy source |
+| **Gitea Mobile (Primary Polines)** | [kai/mogokin-mobile-flutter](https://git.informatikapolines.id/kai/mogokin-mobile-flutter) &middot; [Releases (`v1.6.14+27`)](https://git.informatikapolines.id/kai/mogokin-mobile-flutter/releases/tag/v1.6.14) | `555` commits on `main`, `105` test suites |
+| **GitHub Releases (Mirrors)** | [Backend `v1.6.17`](https://github.com/nzrlfrrs/MOGOKIN_backend/releases/tag/v1.6.17) &middot; [Mobile `v1.6.14+27`](https://github.com/UnnamedPeople-Chin/mogokin-app/releases/tag/v1.6.14) | Backup mirror &amp; public APK download |
 
 ---
 
 ## What Is Tracked Here
 - **Quick Shortcuts Hub (`00`)**: 10 direct links to the live APK download, Azure Web Admin SPA, Figma design file, Google Drive field recordings, Gitea primary repos, GitHub mirrors/releases, and live API healthcheck.
-- **Team Commit & PR Ledger (`01`)**: Real `git shortlog -sne main` counts and merged Pull Requests for all 4 PBL members across both `mogokin-web-laravel` (`377` commits on `main`) and `mogokin-mobile-flutter` (`551` commits on `main`).
+- **Team Commit & PR Ledger (`01`)**: Real `git shortlog -sne main` counts and merged Pull Requests for all 4 PBL members across both `mogokin-web-laravel` (`385` commits on `main`) and `mogokin-mobile-flutter` (`555` commits on `main`).
 - **7 RPP Module Matrix (`02`, M1 to M7)**: End-to-end completion status across Backend API, Mobile Flutter, and Web Admin SPA layers (`98%` functional progress, `0` open coding issues, `0` open PRs).
-- **Chronological Release & Audit History (`03`)**: Reorderable timeline (`Terbaru Dulu` / `Kronologis`) from initial API integration (`27 Okt`) through UTS evaluation, Azure 24/7 Dokploy deployment, and `v1.6.15` / `v1.6.13+26` releases (Opsi C Urgent-First Email OTP & Password Reset Redesign, Unified `AuthHeroScaffold` & `AuthLoginView` for Login/Register/Forgot Password, 7 Sunlit FLORA AI Illustrations, `AppNotificationBellButton` + Global `AppMarqueeText`, Guest Navy `HelpCenterScreen`, `MitraDocuments` Skeleton, & Bottom Sheet Swipe-Down Fix per `6 Des 2026`).
+- **Chronological Release & Audit History (`03`)**: Reorderable timeline (`Terbaru Dulu` / `Kronologis`) from initial API integration (`27 Okt`) through UTS evaluation, Azure 24/7 Dokploy deployment, and `v1.6.17` / `v1.6.14+27` releases (Live Azure Backend `v1.6.17` Overview SOS Pin Fix & Mitra Arrival GPS Sync, Data-Only Chat FCM & Demo Cleanup, Mobile `AppCurvedHeader` Parity, WhatsApp Help Logo + `+62 857-7676-0040`, Notification/Chat Deep-Link Routing & Grouped Push, `MitraHistoryDetailScreen`, Directional `LiveNavCursorMarker` Cursors, & Role-Aware `AppSplashView` + `showLoginSuccessOverlay` per `6 Des 2026`).
